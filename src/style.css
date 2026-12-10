@@ -1,0 +1,28 @@
+/* App stylesheet. Poppins is the only typeface (D-03), so frappe-ui's stylesheet (which loads its own font) is not
+   imported; its Tailwind preset still provides the primitives' utilities. */
+@import "@fontsource/poppins/400.css";
+@import "@fontsource/poppins/500.css";
+@import "@fontsource/poppins/600.css";
+@import "./styles/tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+	html,
+	body {
+		font-family: var(--font-sans);
+		color: var(--color-ink);
+		background: var(--color-surface-100);
+	}
+	/* Codes and amounts use tabular figures (D-03 code style). */
+	.tabular {
+		font-variant-numeric: tabular-nums;
+	}
+	/* D-05: the focus ring is a 2 px brand ring offset from the element. */
+	:focus-visible {
+		outline: var(--focus-ring-width) solid var(--color-brand);
+		outline-offset: var(--focus-ring-offset);
+	}
+}

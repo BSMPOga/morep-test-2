@@ -1,0 +1,335 @@
+# Figma inventory (pages 05-18). F|page|frame|annotation|name|size|colour|label (caps or green source)|held-back markers|prototype links (source>dest)
+# S|page|section|title|subtitle
+S|05|22:116|05 Information architecture and shell|One shell for every role: left rail (10 modules, labels always visible), folding module menu of jobs, top bar with Go to (Ctrl+K), New request, My requests, notifications, company switcher and avatar menu.
+F|05|22:119|22:279|IA.1.1 Shell, desktop 1440 — default|1440x900|orange|CAP-01,CAP-27,CAP-23|CAP-01,CAP-27,CAP-23|Primary action>22:302
+F|05|22:302|22:417|IA.1.2 Shell, desktop 1280 folded — default|1280x900|orange|CAP-01,CAP-27,CAP-23|CAP-01,CAP-27,CAP-23|Primary action>22:449
+F|05|22:449|22:588|IA.1.3 Go to (Ctrl+K) open — default|1440x900|orange|CAP-23|CAP-23|Primary action>22:662
+F|05|22:662|22:801|IA.1.4 Avatar menu open — default|1440x900|orange|CAP-08|CAP-08|Primary action>22:859
+F|05|22:859|22:998|IA.1.5 Company switcher open — default|1440x900|red|CAP-27||Primary action>22:1032
+F|05|22:1032|22:1171|IA.1.6 New request menu open — default|1440x900|orange|CAP-05,CAP-21|CAP-05,CAP-21|
+F|05|22:1236|22:1351|IA.1.7 Shell, tablet 1180 — default|1180x820|orange|CAP-01,CAP-27|CAP-01,CAP-27|
+F|05|22:1374|22:1436|IA.1.8 Shell, phone 390 — default|390x844|orange|CAP-01|CAP-01|
+R|05|22:1459|IA.2 Rail per role (● = shown)|2400x347
+R|05|22:1803|IA.3 Role × job map (top jobs per persona)|2000x431
+R|05|22:1881|IA.4 Menu tree (module → group → job)|2400x704
+R|05|22:2080|IA.5 Search scopes, notifications and URLs|2000x486
+S|06|18:2|06 Role homes|13 personas: 7 desktop, 6 phone/tablet. States for a home are shown under Emily.
+F|06|18:5|18:240|HOME.1 Home for Marc (System Manager) — default|1440x900|orange|CAP-05,CAP-11,CAP-02|CAP-05,CAP-11,CAP-02|
+F|06|18:269|18:484|HOME.2 Home for Claire (Finance Manager) — default|1440x900|orange|CAP-16,CAP-19,CAP-24,CAP-03|CAP-16,CAP-19,CAP-24,CAP-03|
+F|06|18:513|18:698|HOME.3 Home for Emily (Accounts) — default|1440x900|orange|CAP-05|CAP-05|
+F|06|18:727|18:941|HOME.4 Home for Raj (Approver) — default|1440x900|orange|CAP-05,CAP-06,CAP-10|CAP-05,CAP-06,CAP-10|
+F|06|18:970|18:1159|HOME.5 Home for Sophie (Purchasing) — default|1440x900|orange|CAP-18|CAP-18|
+F|06|18:1188|18:1376|HOME.6 Home for Jordan (Warehouse) — default|1440x900|orange|CAP-05,CAP-12|CAP-05,CAP-12|
+F|06|18:1405|18:1596|HOME.7 Home for Daniel (Sales) — default|1440x900|orange|CAP-05,CAP-38|CAP-05,CAP-38|
+F|06|19:1019|19:1207|HOME.8 Home for Grace (Sales Manager) — default|1440x900|orange|CAP-05,CAP-38|CAP-05,CAP-38|
+F|06|19:1233|19:1382|HOME.9 Home for Olivia (Projects) — default|1180x820|orange|CAP-10,CAP-11|CAP-10,CAP-11|
+F|06|19:1408|19:1549|HOME.10 Home for Priya (Shop floor lead) — default|1180x820|green|manufacturing-posting.service.ts||
+F|06|19:1575|19:1703|HOME.11 Home for Tom (Shop floor) — default|1180x820|green|manufacturing-posting.service.ts||
+F|06|19:1729|19:1813|HOME.12 Home for Aisha (Site staff) — default|390x844|orange|CAP-05|CAP-05|
+F|06|19:1839|19:1909|HOME.13 Home for Liam (Warehouse) — default|390x844|orange|CAP-09|CAP-09|
+F|06|19:1935|19:2006|HOME.14 Home for Ana (Maintenance) — default|390x844|green|assets/maintenance.ts||
+F|06|19:2032|19:2155|HOME.3 Home for Emily (Accounts) — empty|1440x900|orange|CAP-05||
+F|06|19:2181|19:2308|HOME.3 Home for Emily (Accounts) — loading|1440x900|orange|CAP-05||
+F|06|19:2334|19:2473|HOME.3 Home for Emily (Accounts) — partially filled|1440x900|orange|CAP-05||
+F|06|19:2499|19:2647|HOME.3 Home for Emily (Accounts) — validation error|1440x900|orange|CAP-05||
+F|06|19:2673|19:2828|HOME.3 Home for Emily (Accounts) — blocked by rule|1440x900|red|CAP-27,CAP-05||
+F|06|19:2854|19:3011|HOME.3 Home for Emily (Accounts) — waiting on someone|1440x900|red|CAP-05,CAP-27||
+F|06|19:3037|19:3195|HOME.3 Home for Emily (Accounts) — success|1440x900|orange|CAP-05||
+F|06|19:3221|19:3369|HOME.3 Home for Emily (Accounts) — offline, queued|1440x900|orange|CAP-05,CAP-26||
+S|07|20:2|INBOX.1 Approvals inbox with context and limits|Persona Raj · All states
+F|07|20:5|20:298|INBOX.1 Act on what waits for me — default|1440x900|orange|CAP-05,CAP-06,CAP-08,CAP-09,CAP-10|CAP-05,CAP-06,CAP-08,CAP-09,CAP-10|Action / Filters>20:1269
+F|07|20:333|20:486|INBOX.1 Act on what waits for me — empty|1440x900|orange|CAP-05,CAP-06,CAP-08,CAP-09,CAP-10|CAP-06,CAP-08,CAP-09|
+F|07|20:521|20:669|INBOX.1 Act on what waits for me — loading|1440x900|orange|CAP-05,CAP-06,CAP-08,CAP-09,CAP-10|CAP-08,CAP-09|
+F|07|20:704|20:947|INBOX.1 Act on what waits for me — partially filled|1440x900|orange|CAP-05,CAP-06,CAP-08,CAP-09,CAP-10|CAP-05,CAP-06,CAP-08,CAP-10|
+F|07|20:982|20:1234|INBOX.1 Act on what waits for me — validation error|1440x900|orange|CAP-05,CAP-06,CAP-08,CAP-09,CAP-10|CAP-05,CAP-06,CAP-08,CAP-09,CAP-10|
+F|07|20:1269|20:1519|INBOX.1 Act on what waits for me — blocked by rule|1440x900|red|CAP-06,CAP-05,CAP-08,CAP-09,CAP-10|CAP-05,CAP-06,CAP-08,CAP-09,CAP-10|Action / Send to Claire>20:1837
+F|07|20:1554|20:1802|INBOX.1 Act on what waits for me — waiting on someone|1440x900|red|CAP-05,CAP-06,CAP-08,CAP-09,CAP-10|CAP-05,CAP-06,CAP-08,CAP-09,CAP-10|
+F|07|20:1837|20:2087|INBOX.1 Act on what waits for me — success|1440x900|red|CAP-05,CAP-06,CAP-08,CAP-09,CAP-10|CAP-05,CAP-06,CAP-08,CAP-09,CAP-10|
+F|07|20:2122|20:2374|INBOX.1 Act on what waits for me — offline, queued|1440x900|orange|CAP-05,CAP-06,CAP-08,CAP-09,CAP-10,CAP-26|CAP-05,CAP-06,CAP-08,CAP-09,CAP-10|
+S|07|20:2411|INBOX.2 Delegate approvals|Persona Raj · main and exception states
+F|07|20:2414|20:2587|INBOX.2 Hand over my approvals while away — default|1440x900|red|CAP-08||
+F|07|20:2616|20:2765|INBOX.2 Hand over my approvals while away — validation error|1440x900|red|CAP-08||
+F|07|20:2794|20:2975|INBOX.2 Hand over my approvals while away — blocked by rule|1440x900|red|CAP-08||Action / Ask for an override>20:3004
+F|07|20:3004|20:3183|INBOX.2 Hand over my approvals while away — success|1440x900|red|CAP-08||
+S|07|20:3213|INBOX.3 Approve on the phone|Persona Raj on the go
+F|07|20:3216|20:3297|INBOX.3.1 Approvals on the phone — default|390x844|orange|CAP-05,CAP-10|CAP-05,CAP-10|
+F|07|20:3323|20:3399|INBOX.3.2 Approve on the phone — default|390x844|red|CAP-05,CAP-10|CAP-10|Primary action>20:3425
+F|07|20:3425|20:3479|INBOX.3.3 Approved on the phone — default|390x844|red|CAP-05||
+F|07|20:3506|20:3562|INBOX.3.2 Approve on the phone — offline, queued|390x844|red|CAP-05,CAP-26,CAP-10||
+S|08|10:2|P2P.1 Ask to buy something and get it approved|Research workflow 1 · Persona Aisha (field) and Raj (approver) · Wedge step: Purchase · All states shown under step 1
+F|08|10:5|10:337|P2P.1.1 Ask to buy something — default|1440x900|orange|CAP-05,CAP-10|CAP-05,CAP-10|Action / Check budget>10:1898;Primary action>10:372
+F|08|10:372|10:591|P2P.1.2 Approve a purchase request — default|1440x900|red|CAP-05,CAP-06,CAP-07,CAP-10|CAP-10|Primary action>10:626
+F|08|10:626|10:814|P2P.1.3 Request approved — default|1440x900|red|CAP-05||
+F|08|10:846|10:1058|P2P.1.1 Ask to buy something — empty|1440x900|orange|CAP-05,CAP-10|CAP-05,CAP-10|
+F|08|10:1093|10:1284|P2P.1.1 Ask to buy something — loading|1440x900|orange|CAP-05,CAP-10|CAP-05|
+F|08|10:1319|10:1568|P2P.1.1 Ask to buy something — partially filled|1440x900|orange|CAP-05,CAP-10|CAP-05,CAP-10|
+F|08|10:1603|10:1863|P2P.1.1 Ask to buy something — validation error|1440x900|orange|CAP-05,CAP-10|CAP-05,CAP-10|
+F|08|10:1898|10:2199|P2P.1.1 Ask to buy something — blocked by rule|1440x900|red|CAP-10,CAP-05|CAP-05,CAP-10|Action / Ask Claire for an e>10:2566
+F|08|10:2234|10:2531|P2P.1.1 Ask to buy something — waiting on someone|1440x900|red|CAP-05,CAP-09,CAP-10|CAP-05,CAP-10|
+F|08|10:2566|10:2863|P2P.1.1 Ask to buy something — success|1440x900|red|CAP-05,CAP-10|CAP-05,CAP-10|Primary action>10:372
+F|08|10:2898|10:3199|P2P.1.1 Ask to buy something — offline, queued|1440x900|orange|CAP-05,CAP-10,CAP-26|CAP-05,CAP-10|
+S|08|11:1704|P2P.2 Turn approved requests into purchase orders|Research workflow 2 and 3 · Persona Sophie (Purchasing), Raj (Approver) · All states under step 3
+F|08|11:1707|11:1964|P2P.2.1 Order what was approved — default|1440x900|green|document-handlers.service.ts||Primary action>11:1993
+F|08|11:1993|11:2243|P2P.2.2 Compare supplier quotes — default|1440x900|orange|CAP-32|CAP-32|Primary action>11:2275
+F|08|11:2275|11:2569|P2P.2.3 Create a purchase order — default|1440x900|orange|CAP-06,CAP-32,CAP-18,CAP-10|CAP-32,CAP-18|Action / Save for later>11:3891;Primary action>11:2604
+F|08|11:2604|11:2796|P2P.2.4 Purchase order sent — default|1440x900|orange|CAP-01,CAP-63|CAP-01,CAP-63|
+F|08|11:2822|11:3042|P2P.2.3 Create a purchase order — empty|1440x900|orange|CAP-06,CAP-32,CAP-18,CAP-10|CAP-32,CAP-18|
+F|08|11:3077|11:3276|P2P.2.3 Create a purchase order — loading|1440x900|orange|CAP-06,CAP-32,CAP-18,CAP-10|CAP-32|
+F|08|11:3311|11:3551|P2P.2.3 Create a purchase order — partially filled|1440x900|orange|CAP-06,CAP-32,CAP-18,CAP-10|CAP-32,CAP-18|
+F|08|11:3586|11:3856|P2P.2.3 Create a purchase order — validation error|1440x900|red|CAP-56,CAP-06,CAP-32,CAP-18,CAP-10|CAP-32,CAP-18|
+F|08|11:3891|11:4190|P2P.2.3 Create a purchase order — blocked by rule|1440x900|red|CAP-32,CAP-06,CAP-18,CAP-10|CAP-32,CAP-18|Action / Ask for an override>11:4555
+F|08|11:4225|11:4520|P2P.2.3 Create a purchase order — waiting on someone|1440x900|orange|CAP-06,CAP-09,CAP-32,CAP-18,CAP-10|CAP-06,CAP-32,CAP-18|
+F|08|11:4555|11:4852|P2P.2.3 Create a purchase order — success|1440x900|orange|CAP-01,CAP-10,CAP-06,CAP-32,CAP-18|CAP-32,CAP-18,CAP-10|Primary action>11:2604
+F|08|11:4887|11:5186|P2P.2.3 Create a purchase order — offline, queued|1440x900|orange|CAP-06,CAP-32,CAP-18,CAP-10,CAP-26|CAP-32,CAP-18|
+S|08|12:3522|P2P.3 Receive goods against an order|Research workflow 4 · Persona Jordan (Warehouse) · desktop at the dock office (phone version on page 18) · All states under step 2
+F|08|12:3525|12:3770|P2P.3.1 See what is arriving today — default|1440x900|green|buying-documents.service.ts||Primary action>12:3796
+F|08|12:3796|12:4052|P2P.3.2 Receive goods against an order — default|1440x900|orange|CAP-28,CAP-04|CAP-28,CAP-04|Action / Save for later>12:5313;Primary action>12:4087
+F|08|12:4087|12:4263|P2P.3.3 Goods received — default|1440x900|orange|CAP-28,CAP-01|CAP-28,CAP-01|
+F|08|12:4289|12:4497|P2P.3.2 Receive goods against an order — empty|1440x900|orange|CAP-28,CAP-04|CAP-28|
+F|08|12:4532|12:4725|P2P.3.2 Receive goods against an order — loading|1440x900|orange|CAP-28,CAP-04||
+F|08|12:4760|12:5016|P2P.3.2 Receive goods against an order — partially filled|1440x900|orange|CAP-28,CAP-04|CAP-28,CAP-04|
+F|08|12:5051|12:5278|P2P.3.2 Receive goods against an order — validation error|1440x900|red|CAP-20,CAP-28,CAP-04|CAP-28|
+F|08|12:5313|12:5576|P2P.3.2 Receive goods against an order — blocked by rule|1440x900|orange|CAP-19,CAP-28,CAP-04|CAP-28,CAP-04|Action / Ask for an override>12:5905
+F|08|12:5611|12:5870|P2P.3.2 Receive goods against an order — waiting on someone|1440x900|orange|CAP-09,CAP-01,CAP-28,CAP-04|CAP-28,CAP-04|
+F|08|12:5905|12:6166|P2P.3.2 Receive goods against an order — success|1440x900|orange|CAP-28,CAP-01,CAP-04|CAP-28,CAP-04|Primary action>12:4087
+F|08|12:6201|12:6464|P2P.3.2 Receive goods against an order — offline, queued|1440x900|orange|CAP-28,CAP-04,CAP-26|CAP-28,CAP-04|
+S|08|12:6504|P2P.4 Match a supplier invoice and handle a price difference|Research workflow 5 · Persona Emily (Accounts), Claire (Finance Manager) · AI reads the PDF as a draft with confidence; it never books · All states under step 2
+F|08|12:6507|12:6773|P2P.4.1 Supplier invoices to process — default|1440x900|orange|CAP-21,CAP-01,CAP-19|CAP-21,CAP-01,CAP-19|Primary action>12:6799
+F|08|12:6799|12:7078|P2P.4.2 Match a supplier invoice — default|1440x900|orange|CAP-21,CAP-19,CAP-05|CAP-21,CAP-19,CAP-05|Primary action>12:7113;Action / Ask Lakeshore for c>12:8359
+F|08|12:7113|12:7297|P2P.4.3 Invoice booked — default|1440x900|orange|CAP-21,CAP-05|CAP-21,CAP-05|
+F|08|12:7323|12:7523|P2P.4.2 Match a supplier invoice — empty|1440x900|orange|CAP-21,CAP-19,CAP-05|CAP-19,CAP-05|
+F|08|12:7558|12:7754|P2P.4.2 Match a supplier invoice — loading|1440x900|orange|CAP-21,CAP-19,CAP-05|CAP-19,CAP-05|
+F|08|12:7789|12:8068|P2P.4.2 Match a supplier invoice — partially filled|1440x900|orange|CAP-21,CAP-19,CAP-05|CAP-21,CAP-19,CAP-05|
+F|08|12:8103|12:8324|P2P.4.2 Match a supplier invoice — validation error|1440x900|red|CAP-20,CAP-21,CAP-19,CAP-05|CAP-21,CAP-19,CAP-05|
+F|08|12:8359|12:8645|P2P.4.2 Match a supplier invoice — blocked by rule|1440x900|red|CAP-19,CAP-21,CAP-05|CAP-21,CAP-19,CAP-05|Action / Send to Claire>12:8997
+F|08|12:8680|12:8962|P2P.4.2 Match a supplier invoice — waiting on someone|1440x900|red|CAP-05,CAP-21,CAP-19|CAP-21,CAP-19|
+F|08|12:8997|12:9281|P2P.4.2 Match a supplier invoice — success|1440x900|orange|CAP-05,CAP-19,CAP-21|CAP-21,CAP-19|Primary action>12:7113
+F|08|12:9316|12:9602|P2P.4.2 Match a supplier invoice — offline, queued|1440x900|orange|CAP-21,CAP-19,CAP-05,CAP-26|CAP-21,CAP-19,CAP-05|
+S|08|13:6690|P2P.5 Pay suppliers with two-person control|Research workflow 6 · Persona Emily prepares, Claire approves · CAD, USD and NGN · All states under step 1
+F|08|13:6693|13:7028|P2P.5.1 Pick invoices to pay — default|1440x900|red|CAP-16,CAP-03,CAP-05,CAP-07,CAP-18|CAP-18|Primary action>13:7063;Action / Currency: all>13:8561
+F|08|13:7063|13:7230|P2P.5.2 Approve a payment run — default|1440x900|red|CAP-16,CAP-05,CAP-06,CAP-07||Primary action>13:7256
+F|08|13:7256|13:7422|P2P.5.3 Payments released — default|1440x900|red|CAP-16||
+F|08|13:7448|13:7658|P2P.5.1 Pick invoices to pay — empty|1440x900|red|CAP-16,CAP-03,CAP-05,CAP-07,CAP-18|CAP-18|
+F|08|13:7693|13:7882|P2P.5.1 Pick invoices to pay — loading|1440x900|red|CAP-16,CAP-03,CAP-05,CAP-07,CAP-18||
+F|08|13:7917|13:8247|P2P.5.1 Pick invoices to pay — partially filled|1440x900|red|CAP-16,CAP-03,CAP-05,CAP-07,CAP-18|CAP-18|
+F|08|13:8282|13:8526|P2P.5.1 Pick invoices to pay — validation error|1440x900|red|CAP-16,CAP-03,CAP-05,CAP-07,CAP-18|CAP-18|
+F|08|13:8561|13:8898|P2P.5.1 Pick invoices to pay — blocked by rule|1440x900|red|CAP-16,CAP-03,CAP-05,CAP-07,CAP-18|CAP-18|Action / Ask for an override>13:9301
+F|08|13:8933|13:9266|P2P.5.1 Pick invoices to pay — waiting on someone|1440x900|red|CAP-16,CAP-03,CAP-05,CAP-07,CAP-18|CAP-18|
+F|08|13:9301|13:9636|P2P.5.1 Pick invoices to pay — success|1440x900|red|CAP-16,CAP-03,CAP-05,CAP-07,CAP-18|CAP-18|Primary action>13:7063
+F|08|13:9671|13:10008|P2P.5.1 Pick invoices to pay — offline, queued|1440x900|red|CAP-16,CAP-03,CAP-05,CAP-07,CAP-18|CAP-18|
+S|08|13:10048|P2P.6 Verify a supplier bank change before anyone is paid|Research workflow 7 (fraud control) · Persona Claire · Exception path of P2P.5
+F|08|13:10051|13:10284|P2P.6.1 Verify a supplier bank change — default|1440x900|red|CAP-18,CAP-07||Action / Reject change>13:10551
+F|08|13:10319|13:10516|P2P.6.1 Verify a supplier bank change — validation error|1440x900|red|CAP-18,CAP-07||
+F|08|13:10551|13:10791|P2P.6.1 Verify a supplier bank change — blocked by rule|1440x900|red|CAP-18,CAP-07||Action / Reassign to another>13:10826
+F|08|13:10826|13:11068|P2P.6.1 Verify a supplier bank change — success|1440x900|red|CAP-18,CAP-07||
+S|08|13:11105|P2P.7 Return goods and get the credit|Main states · Persona Jordan, Emily
+F|08|13:11108|13:11301|P2P.7.1 Return goods to a supplier — default|1440x900|green|shared/stock.ts||Primary action>13:11330
+F|08|13:11330|13:11490|P2P.7.2 Book the supplier credit — default|1440x900|green|buying-posting.service.ts||
+S|09|14:2|O2C.1 Quote and take an order with a credit check|Wedge: Order · Persona Daniel (Sales), Claire (credit) · All states under step 2
+F|09|14:5|14:283|O2C.1.1 Quote a customer — default|1440x900|orange|CAP-01|CAP-01|Primary action>14:309
+F|09|14:309|14:631|O2C.1.2 Take a sales order — default|1440x900|orange|CAP-05|CAP-05|Action / Save for later>14:1974;Primary action>14:666
+F|09|14:666|14:850|O2C.1.3 Order confirmed — default|1440x900|orange|CAP-05|CAP-05|
+F|09|14:876|14:1092|O2C.1.2 Take a sales order — empty|1440x900|orange|CAP-05|CAP-05|
+F|09|14:1127|14:1322|O2C.1.2 Take a sales order — loading|1440x900|orange|CAP-05||
+F|09|14:1357|14:1665|O2C.1.2 Take a sales order — partially filled|1440x900|orange|CAP-05|CAP-05|
+F|09|14:1700|14:1939|O2C.1.2 Take a sales order — validation error|1440x900|red|CAP-20,CAP-05|CAP-05|
+F|09|14:1974|14:2295|O2C.1.2 Take a sales order — blocked by rule|1440x900|orange|CAP-05|CAP-05|Action / Ask Claire to appro>14:2684
+F|09|14:2330|14:2649|O2C.1.2 Take a sales order — waiting on someone|1440x900|red|CAP-05|CAP-05|
+F|09|14:2684|14:3002|O2C.1.2 Take a sales order — success|1440x900|orange|CAP-05,CAP-25,CAP-01|CAP-05|Primary action>14:666
+F|09|14:3037|14:3354|O2C.1.2 Take a sales order — offline, queued|1440x900|orange|CAP-05,CAP-26|CAP-05|
+S|09|14:3394|O2C.2 Pick, pack and dispatch|Wedge: Inventory · Persona Jordan (Warehouse) · All states under step 1 (phone version on page 18)
+F|09|14:3397|14:3660|O2C.2.1 Pick an order — default|1440x900|green|pick-list.service.ts||Action / Print pick list>14:4933;Primary action>14:3695
+F|09|14:3695|14:3906|O2C.2.2 Dispatch to the customer — default|1440x900|green|selling-posting.service.ts||
+F|09|14:3938|14:4138|O2C.2.1 Pick an order — empty|1440x900|green|pick-list.service.ts||
+F|09|14:4173|14:4365|O2C.2.1 Pick an order — loading|1440x900|green|pick-list.service.ts||
+F|09|14:4400|14:4644|O2C.2.1 Pick an order — partially filled|1440x900|green|pick-list.service.ts||
+F|09|14:4679|14:4898|O2C.2.1 Pick an order — validation error|1440x900|green|pick-list.service.ts||
+F|09|14:4933|14:5184|O2C.2.1 Pick an order — blocked by rule|1440x900|green|pick-list.service.ts||Action / Short pick 160>14:5501
+F|09|14:5219|14:5466|O2C.2.1 Pick an order — waiting on someone|1440x900|red|CAP-05||
+F|09|14:5501|14:5750|O2C.2.1 Pick an order — success|1440x900|green|pick-list.service.ts||Primary action>14:3695
+F|09|14:5785|14:6036|O2C.2.1 Pick an order — offline, queued|1440x900|orange|CAP-26||
+S|09|15:3157|O2C.3 Invoice what was dispatched|Wedge: Order → bill · Persona Grace (Sales Manager / billing) · All states under step 2
+F|09|15:3160|15:3380|O2C.3.1 Invoice what was dispatched — default|1440x900|orange|CAP-58|CAP-58|Primary action>15:3406
+F|09|15:3406|15:3606|O2C.3.2 Send a customer invoice — default|1440x900|orange|CAP-01|CAP-01|Action / Preview PDF>15:4536
+F|09|15:3638|15:3821|O2C.3.2 Send a customer invoice — empty|1440x900|orange|CAP-01|CAP-01|
+F|09|15:3853|15:4040|O2C.3.2 Send a customer invoice — loading|1440x900|orange|CAP-01|CAP-01|
+F|09|15:4072|15:4270|O2C.3.2 Send a customer invoice — partially filled|1440x900|orange|CAP-01|CAP-01|
+F|09|15:4302|15:4504|O2C.3.2 Send a customer invoice — validation error|1440x900|orange|CAP-01|CAP-01|
+F|09|15:4536|15:4745|O2C.3.2 Send a customer invoice — blocked by rule|1440x900|red|CAP-58,CAP-01|CAP-01|Action / Ask for an override>15:5014
+F|09|15:4777|15:4982|O2C.3.2 Send a customer invoice — waiting on someone|1440x900|red|CAP-05,CAP-58,CAP-01|CAP-01|
+F|09|15:5014|15:5221|O2C.3.2 Send a customer invoice — success|1440x900|orange|CAP-01|CAP-01|
+F|09|15:5253|15:5458|O2C.3.2 Send a customer invoice — offline, queued|1440x900|orange|CAP-01,CAP-26|CAP-01|
+S|09|15:5493|O2C.4 Collect what is owed|Persona Emily (Accounts) · main states
+F|09|15:5496|15:5722|O2C.4.1 Collect what is owed — default|1440x900|orange|CAP-17,CAP-01,CAP-03|CAP-17,CAP-01,CAP-03|Action / Record a payment>15:6208
+F|09|15:5754|15:5911|O2C.4.1 Collect what is owed — empty|1440x900|orange|CAP-17,CAP-01,CAP-03|CAP-17,CAP-01|
+F|09|15:5943|15:6176|O2C.4.1 Collect what is owed — validation error|1440x900|red|CAP-17,CAP-01,CAP-03|CAP-17,CAP-01,CAP-03|
+F|09|15:6208|15:6445|O2C.4.1 Collect what is owed — blocked by rule|1440x900|red|CAP-17,CAP-01,CAP-03|CAP-17,CAP-01,CAP-03|Action / Ask for an override>15:6477
+F|09|15:6477|15:6712|O2C.4.1 Collect what is owed — success|1440x900|red|CAP-17,CAP-01,CAP-03|CAP-17,CAP-03|
+S|09|15:6746|O2C.5 Returns and credit notes|Main states
+F|09|15:6749|15:6940|O2C.5.1 Take back goods and credit the customer — default|1440x900|green|selling-posting.service.ts||Primary action>15:6969
+F|09|15:6969|15:7116|O2C.5.2 Credit issued — default|1440x900|green|selling-posting.service.ts||
+S|09|15:7143|O2C.6 Same job, US company and US$|Shows company switcher, US$ formatting and US sales tax
+F|09|15:7146|15:7322|O2C.6.1 Take an order in the US company — default|1440x900|orange|CAP-27|CAP-27|
+S|10|16:2|INV.1 Move stock between places|Wedge: Inventory · Persona Jordan · All states
+F|10|16:5|16:248|INV.1.1 Move stock — default|1440x900|green|stock-documents.service.ts||Action / Save for later>16:1177
+F|10|16:283|16:454|INV.1.1 Move stock — empty|1440x900|green|stock-documents.service.ts||
+F|10|16:489|16:662|INV.1.1 Move stock — loading|1440x900|green|stock-documents.service.ts||
+F|10|16:697|16:908|INV.1.1 Move stock — partially filled|1440x900|green|stock-documents.service.ts||
+F|10|16:943|16:1142|INV.1.1 Move stock — validation error|1440x900|green|stock-documents.service.ts||
+F|10|16:1177|16:1401|INV.1.1 Move stock — blocked by rule|1440x900|green|stock-documents.service.ts||Action / Move 12 instead>16:1693
+F|10|16:1436|16:1658|INV.1.1 Move stock — waiting on someone|1440x900|red|CAP-05||
+F|10|16:1693|16:1915|INV.1.1 Move stock — success|1440x900|green|stock-documents.service.ts||
+F|10|16:1950|16:2170|INV.1.1 Move stock — offline, queued|1440x900|orange|CAP-26||
+S|10|16:2207|INV.2 Count stock and approve the difference|Persona Liam (counter), Jordan (Stock Manager), Claire · All states
+F|10|16:2210|16:2436|INV.2.1 Count stock — default|1440x900|orange|CAP-05,CAP-04|CAP-05,CAP-04|Action / Blind count on>16:3364
+F|10|16:2471|16:2644|INV.2.1 Count stock — empty|1440x900|orange|CAP-05,CAP-04|CAP-05,CAP-04|
+F|10|16:2679|16:2851|INV.2.1 Count stock — loading|1440x900|orange|CAP-05,CAP-04|CAP-05,CAP-04|
+F|10|16:2886|16:3109|INV.2.1 Count stock — partially filled|1440x900|orange|CAP-05,CAP-04|CAP-05,CAP-04|
+F|10|16:3144|16:3329|INV.2.1 Count stock — validation error|1440x900|orange|CAP-05,CAP-04|CAP-05,CAP-04|
+F|10|16:3364|16:3598|INV.2.1 Count stock — blocked by rule|1440x900|red|CAP-24,CAP-05,CAP-04|CAP-05,CAP-04|Action / Ask for an override>16:3898
+F|10|16:3633|16:3863|INV.2.1 Count stock — waiting on someone|1440x900|red|CAP-05,CAP-07,CAP-04|CAP-05,CAP-04|
+F|10|16:3898|16:4130|INV.2.1 Count stock — success|1440x900|orange|CAP-05,CAP-04|CAP-05,CAP-04|
+F|10|16:4165|16:4395|INV.2.1 Count stock — offline, queued|1440x900|orange|CAP-05,CAP-04,CAP-26|CAP-05,CAP-04|
+S|10|16:4432|INV.3 Reorder before you run out|Persona Jordan (Stock Manager) · main state
+F|10|16:4435|16:4666|INV.3.1 Review reorder suggestions — default|1440x900|red|CAP-12||
+S|10|16:4692|INV.4 Trace a batch, watch valuation updates|Main states
+F|10|16:4695|16:4897|INV.4.1 Trace a batch or serial — default|1440x900|green|stock-reports.service.ts||Primary action>16:4923
+F|10|16:4923|16:5110|INV.4.2 See valuation updates — default|1440x900|red|CAP-15||
+S|11|17:2|R2R.1 Match bank lines|Wedge: Close · Persona Emily · All states
+F|11|17:5|17:280|R2R.1.1 Match bank lines — default|1440x900|orange|CAP-22|CAP-22|Action / Rules>17:1204
+F|11|17:315|17:478|R2R.1.1 Match bank lines — empty|1440x900|orange|CAP-22|CAP-22|
+F|11|17:513|17:678|R2R.1.1 Match bank lines — loading|1440x900|orange|CAP-22||
+F|11|17:713|17:954|R2R.1.1 Match bank lines — partially filled|1440x900|orange|CAP-22|CAP-22|
+F|11|17:989|17:1169|R2R.1.1 Match bank lines — validation error|1440x900|red|CAP-22|CAP-22|
+F|11|17:1204|17:1454|R2R.1.1 Match bank lines — blocked by rule|1440x900|orange|CAP-22|CAP-22|Action / Ask for an override>17:1772
+F|11|17:1489|17:1737|R2R.1.1 Match bank lines — waiting on someone|1440x900|red|CAP-05,CAP-22|CAP-22|
+F|11|17:1772|17:2019|R2R.1.1 Match bank lines — success|1440x900|orange|CAP-22|CAP-22|
+F|11|17:2054|17:2304|R2R.1.1 Match bank lines — offline, queued|1440x900|orange|CAP-22,CAP-26|CAP-22|
+S|11|17:2341|R2R.2 Post a journal with approval|Persona Emily prepares, Claire approves · All states
+F|11|17:2344|17:2559|R2R.2.1 Post a journal — default|1440x900|orange|CAP-05,CAP-57|CAP-05,CAP-57|Action / Reverse on 1 Jan 20>17:3451
+F|11|17:2591|17:2756|R2R.2.1 Post a journal — empty|1440x900|orange|CAP-05,CAP-57|CAP-05,CAP-57|
+F|11|17:2788|17:2952|R2R.2.1 Post a journal — loading|1440x900|orange|CAP-05,CAP-57|CAP-05,CAP-57|
+F|11|17:2984|17:3197|R2R.2.1 Post a journal — partially filled|1440x900|orange|CAP-05,CAP-57|CAP-05,CAP-57|
+F|11|17:3229|17:3419|R2R.2.1 Post a journal — validation error|1440x900|orange|CAP-05,CAP-57|CAP-05,CAP-57|
+F|11|17:3451|17:3671|R2R.2.1 Post a journal — blocked by rule|1440x900|red|CAP-24,CAP-05,CAP-57|CAP-05|Action / Ask for an override>17:3951
+F|11|17:3703|17:3919|R2R.2.1 Post a journal — waiting on someone|1440x900|red|CAP-05,CAP-07,CAP-57||
+F|11|17:3951|17:4169|R2R.2.1 Post a journal — success|1440x900|orange|CAP-05,CAP-57||
+F|11|17:4201|17:4421|R2R.2.1 Post a journal — offline, queued|1440x900|orange|CAP-05,CAP-57,CAP-26|CAP-05,CAP-57|
+S|11|17:4455|R2R.3 Close the month|Wedge: Close · Persona Claire · All states
+F|11|17:4458|17:4707|R2R.3.1 Close the month — default|1440x900|red|CAP-24,CAP-15,CAP-03|CAP-15,CAP-03|Action / Download close pack>17:5648
+F|11|17:4742|17:4912|R2R.3.1 Close the month — empty|1440x900|red|CAP-24,CAP-15,CAP-03||
+F|11|17:4947|17:5107|R2R.3.1 Close the month — loading|1440x900|red|CAP-24,CAP-15,CAP-03||
+F|11|17:5142|17:5391|R2R.3.1 Close the month — partially filled|1440x900|red|CAP-24,CAP-15,CAP-03|CAP-15,CAP-03|
+F|11|17:5426|17:5613|R2R.3.1 Close the month — validation error|1440x900|red|CAP-24,CAP-15,CAP-03||
+F|11|17:5648|17:5908|R2R.3.1 Close the month — blocked by rule|1440x900|red|CAP-24,CAP-15,CAP-03|CAP-15,CAP-03|Action / See valuation updat>17:6234
+F|11|17:5943|17:6199|R2R.3.1 Close the month — waiting on someone|1440x900|red|CAP-24,CAP-15,CAP-03|CAP-15,CAP-03|
+F|11|17:6234|17:6492|R2R.3.1 Close the month — success|1440x900|red|CAP-24,CAP-15,CAP-03|CAP-15,CAP-03|
+F|11|17:6527|17:6783|R2R.3.1 Close the month — offline, queued|1440x900|red|CAP-24,CAP-15,CAP-03|CAP-15,CAP-03|
+S|11|17:6820|R2R.4 Trace a variance to the document|Persona Claire · main state
+F|11|17:6823|17:7036|R2R.4.1 Trace a variance — default|1440x900|red|CAP-10||
+S|11|17:7062|R2R.5 Revalue foreign currency|US$ and NGN example · main state
+F|11|17:7065|17:7255|R2R.5.1 Revalue foreign currency balances — default|1440x900|red|CAP-03||
+S|12|25:2|MFG.1 Plan and release production|Persona Priya · main states (default, blocked)
+F|12|25:5|25:244|MFG.1.1 Plan what to make — default|1440x900|green|document-handlers.service.ts||Primary action>25:270
+F|12|25:270|25:493|MFG.1.2 Release a work order — default|1440x900|green|manufacturing-posting.service.ts||
+S|12|25:526|MFG.2 Run the line and finish|Main states; tablet job card on page 18
+F|12|25:529|25:745|MFG.2.1 Watch the line — default|1440x900|green|manufacturing-posting.service.ts||Primary action>25:771
+F|12|25:771|25:938|MFG.2.2 Finish a work order — default|1440x900|green|stock-documents.service.ts||
+S|12|25:965|MFG.3 Subcontracting|Main states
+F|12|25:968|25:1148|MFG.3.1 Send work to a subcontractor — default|1440x900|green|manufacturing-extended.service.ts||Primary action>25:1177
+F|12|25:1177|25:1364|MFG.3.2 Receive from the subcontractor — default|1440x900|green|manufacturing-extended.service.ts||
+S|12|25:1394|MFG.4 Bills of materials and routings|Main state
+F|12|25:1397|25:1604|MFG.4.1 Define how a product is made — default|1440x900|green|manufacturing-documents.service.ts||
+S|13|26:2|FA.1 Register and depreciate assets|Persona Claire · main states
+F|13|26:5|26:256|FA.1.1 See the asset register — default|1440x900|green|assets-documents.service.ts||Primary action>26:282
+F|13|26:282|26:489|FA.1.2 Register an asset from a purchase — default|1440x900|orange|CAP-59|CAP-59|Primary action>26:518
+F|13|26:518|26:658|FA.1.3 Post depreciation — default|1440x900|green|assets.scheduler.ts||
+S|13|26:689|FA.2 Repair, sell or scrap|Main states (default, blocked)
+F|13|26:692|26:837|FA.2.1 Log a repair — default|1440x900|green|assets-documents.service.ts||Primary action>26:866
+F|13|26:866|26:1023|FA.2.2 Sell or scrap an asset — default|1440x900|green|assets-posting.service.ts||
+S|14|26:1053|PRJ.1 Run a project, approve time, bill|Persona Olivia · main states
+F|14|26:1056|26:1277|PRJ.1.1 Run a project — default|1440x900|orange|CAP-10|CAP-10|Primary action>26:1303
+F|14|26:1303|26:1491|PRJ.1.2 Approve time — default|1440x900|orange|CAP-05|CAP-05|Primary action>26:1520
+F|14|26:1520|26:1659|PRJ.1.3 Bill a project milestone — default|1440x900|green|projects.service.ts||
+S|14|26:1690|PRJ.2 Approve expense claims|HRMS integration · main state
+F|14|26:1693|26:1887|PRJ.2.1 Approve expense claims — default|1440x900|orange|CAP-21,CAP-62|CAP-21,CAP-62|
+S|15|26:1916|CRM.1 Leads and opportunities|Main state
+F|15|26:1919|26:2132|CRM.1.1 Work the pipeline — default|1440x900|red|CAP-13||
+S|15|26:2158|SUP.1 Customer issues and SLA|Main state
+F|15|26:2161|26:2326|SUP.1.1 Resolve a customer issue — default|1440x900|red|CAP-30||
+S|15|26:2352|MNT.1 Maintenance|Main states
+F|15|26:2355|26:2548|MNT.1.1 Plan maintenance — default|1440x900|green|assets/maintenance.ts||Primary action>26:2574
+F|15|26:2574|26:2713|MNT.1.2 Record a maintenance visit — default|1440x900|green|assets/maintenance.ts||
+S|15|26:2740|QA.1 Quality checks and non-conformance|Main states
+F|15|26:2743|26:2959|QA.1.1 Inspect incoming goods — default|1440x900|green|quality.service.ts||Primary action>26:2988
+F|15|26:2988|26:3143|QA.1.2 Raise a non-conformance — default|1440x900|red|CAP-29||
+S|16|30:2|16 Reports|All 194 ERPNext v16 reports are kept, logic unchanged. Morep files them under the question they answer; each opens in the Morep report view with saved views, drill-down to documents and export.
+F|16|30:5|30:239|REP.1.1 Find a report by question — default|1440x900|orange|CAP-11|CAP-11|
+F|16|30:265|30:449|REP.1.2 Run a report — default|1440x900|orange|CAP-60,CAP-02|CAP-60,CAP-02|
+F|16|30:475|30:613|REP.1.3 Ask a question in words — default|1440x900|red|CAP-23||
+R|16|30:639|How are we doing financially? (22)|1300x599
+R|16|30:895|Who owes whom, and when? (19)|1300x536
+R|16|30:1118|What stock do we have and what is it worth? (33)|1300x830
+R|16|30:1495|What are we buying and from whom? (17)|1300x494
+R|16|30:1696|What are we selling and to whom? (38)|1300x935
+R|16|30:2128|What are we making and how well? (26)|1300x703
+R|16|30:2428|What assets do we own? (5)|1300x242
+R|16|30:2497|How are projects going? (5)|1300x242
+R|16|30:2566|How is service going? (7)|1300x284
+R|16|30:2657|Data checks and audits (Marc, Claire, auditor) (22)|1300x599
+S|17|27:2|SET.1 Set up a company|Main state
+F|17|27:5|27:200|SET.1.1 Set up a company — default|1440x900|orange|CAP-33|CAP-33|
+S|17|27:226|SET.2 People, roles and authority|Main states
+F|17|27:229|27:406|SET.2.1 Give a person access — default|1440x900|orange|CAP-07,CAP-04|CAP-07,CAP-04|Primary action>27:432
+F|17|27:432|27:616|SET.2.2 Authority schedule — default|1440x900|red|CAP-06||
+S|17|27:643|SET.3 Migration|Main states (default, blocked)
+F|17|27:646|27:859|SET.3.1 Migrate from the old system — default|1440x900|red|CAP-02||Primary action>27:885
+F|17|27:885|27:1071|SET.3.2 Import and fix rows — default|1440x900|red|CAP-02,CAP-20||
+S|17|27:1098|SET.4 Audit trail and settings|Main states
+F|17|27:1101|27:1276|SET.4.1 See who changed what — default|1440x900|red|CAP-61||Primary action>27:1302
+F|17|27:1302|27:1483|SET.4.2 Module settings — default|1440x900|orange|CAP-13,CAP-30,CAP-50|CAP-13,CAP-30,CAP-50|
+F|17|31:804|31:1079|SET.5.1 Edit setup records — default|1440x1400|orange|CAP-13,CAP-29,CAP-30|CAP-13,CAP-29,CAP-30|
+S|18|20:3588|PHONE.1 Receive goods on the phone (scan-first)|Persona Jordan · 390 × 844 · All states under step 2
+F|18|20:3591|20:3648|PHONE.1.1 Scan to receive — default|390x844|green|buying-documents.service.ts||
+F|18|20:3674|20:3745|PHONE.1.2 Count each line — default|390x844|orange|CAP-28|CAP-28|Action / Photo of damage>20:4244;Primary action>20:3777
+F|18|20:3777|20:3831|PHONE.1.3 Received — default|390x844|orange|CAP-28,CAP-01|CAP-28|
+F|18|20:3857|20:3912|PHONE.1.2 Count each line — empty|390x844|orange|CAP-28||
+F|18|20:3944|20:4003|PHONE.1.2 Count each line — loading|390x844|orange|CAP-28||
+F|18|20:4035|20:4106|PHONE.1.2 Count each line — partially filled|390x844|orange|CAP-28|CAP-28|
+F|18|20:4138|20:4212|PHONE.1.2 Count each line — validation error|390x844|orange|CAP-28||
+F|18|20:4244|20:4322|PHONE.1.2 Count each line — blocked by rule|390x844|orange|CAP-19,CAP-28|CAP-28|Action / Photo of damage>20:4464
+F|18|20:4354|20:4432|PHONE.1.2 Count each line — waiting on someone|390x844|orange|CAP-09,CAP-28|CAP-28|
+F|18|20:4464|20:4540|PHONE.1.2 Count each line — success|390x844|orange|CAP-28|CAP-28|Primary action>20:3777
+F|18|20:4572|20:4650|PHONE.1.2 Count each line — offline, queued|390x844|orange|CAP-28,CAP-26|CAP-28|
+S|18|20:4686|PHONE.2 Count stock on the phone|Persona Liam · All states
+F|18|20:4689|20:4755|PHONE.2.1 Count a bin — default|390x844|orange|CAP-04,CAP-05|CAP-04,CAP-05|
+F|18|20:4784|20:4839|PHONE.2.1 Count a bin — empty|390x844|orange|CAP-04,CAP-05|CAP-04,CAP-05|
+F|18|20:4868|20:4926|PHONE.2.1 Count a bin — loading|390x844|orange|CAP-04,CAP-05|CAP-04,CAP-05|
+F|18|20:4955|20:5019|PHONE.2.1 Count a bin — partially filled|390x844|orange|CAP-04,CAP-05|CAP-05|
+F|18|20:5048|20:5119|PHONE.2.1 Count a bin — validation error|390x844|orange|CAP-04,CAP-05|CAP-04,CAP-05|
+F|18|20:5148|20:5219|PHONE.2.1 Count a bin — blocked by rule|390x844|red|CAP-24,CAP-04,CAP-05|CAP-04,CAP-05|
+F|18|20:5248|20:5319|PHONE.2.1 Count a bin — waiting on someone|390x844|red|CAP-05,CAP-04|CAP-04,CAP-05|
+F|18|20:5348|20:5417|PHONE.2.1 Count a bin — success|390x844|orange|CAP-04,CAP-05|CAP-04,CAP-05|
+F|18|20:5446|20:5517|PHONE.2.1 Count a bin — offline, queued|390x844|orange|CAP-04,CAP-05,CAP-26|CAP-04,CAP-05|
+S|18|20:5546|PHONE.3 Ask for something and track it from site|Persona Aisha
+F|18|20:5549|20:5644|PHONE.3.1 Ask for something from site — default|390x844|orange|CAP-05|CAP-05|Primary action>20:5670
+F|18|20:5670|20:5740|PHONE.3.2 My requests — default|390x844|orange|CAP-05,CAP-09|CAP-05,CAP-09|
+S|18|20:5767|PHONE.4 Snap a receipt (AI reads it, you confirm)|Persona Aisha · AI draft with confidence; nothing posts without the person
+F|18|20:5770|20:5858|PHONE.4.1 Snap a receipt — default|390x844|orange|CAP-21,CAP-01|CAP-21,CAP-01|
+F|18|20:5887|20:5974|PHONE.4.1 Snap a receipt — validation error|390x844|orange|CAP-21,CAP-01|CAP-21,CAP-01|
+F|18|20:6003|20:6090|PHONE.4.1 Snap a receipt — blocked by rule|390x844|red|CAP-62,CAP-21,CAP-01|CAP-21,CAP-01|
+F|18|20:6119|20:6204|PHONE.4.1 Snap a receipt — success|390x844|orange|CAP-21,CAP-01|CAP-21|
+F|18|20:6233|20:6320|PHONE.4.1 Snap a receipt — offline, queued|390x844|orange|CAP-21,CAP-01,CAP-26|CAP-21,CAP-01|
+S|18|20:6349|PHONE.5 Log time from site|Persona Aisha
+F|18|20:6352|20:6410|PHONE.5.1 Log time — default|390x844|green|projects.service.ts||
+S|18|20:6436|PHONE.6 Shop floor tablet: record output|Persona Tom · tablet 1180 × 820
+F|18|20:6439|20:6604|PHONE.6.1 Record output on a job — default|1180x820|green|manufacturing-posting.service.ts||Action / Pause>20:6814
+F|18|20:6633|20:6785|PHONE.6.1 Record output on a job — validation error|1180x820|green|manufacturing-posting.service.ts||
+F|18|20:6814|20:6966|PHONE.6.1 Record output on a job — blocked by rule|1180x820|green|manufacturing-posting.service.ts||Action / Ask for an override>20:6995
+F|18|20:6995|20:7145|PHONE.6.1 Record output on a job — success|1180x820|green|manufacturing-posting.service.ts||
+F|18|20:7174|20:7326|PHONE.6.1 Record output on a job — offline, queued|1180x820|orange|CAP-26||
+S|18|20:7357|PHONE.7 Report a stop and fix it|Persona Tom and Ana
+F|18|20:7360|20:7436|PHONE.7.1 Report a stop — default|390x844|orange|CAP-01|CAP-01|Primary action>20:7462
+F|18|20:7462|20:7522|PHONE.7.2 Fix and close a stop — default|390x844|green|assets-documents.service.ts||
+S|18|20:7549|PHONE.8 Pick an order on the phone|Persona Jordan
+F|18|20:7552|20:7613|PHONE.8.1 Pick on the phone — default|390x844|green|pick-list.service.ts||

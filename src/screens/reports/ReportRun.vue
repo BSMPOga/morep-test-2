@@ -1,0 +1,199 @@
+<script setup lang="ts">
+import { computed, ref, watch } from "vue";
+import { useRoute } from "vue-router";
+import ReportPage from "../../layouts/ReportPage.vue";
+import { useLoad } from "../../layouts/states";
+import {
+	MButton,
+	MCard,
+	MCheckbox,
+	MDateInput,
+	MEmptyState,
+	MField,
+	MInput,
+	MLinkField,
+	MMetricTile,
+	MSelect,
+	MTable,
+} from "../../components/morep";
+import type { TableColumn } from "../../components/morep/MTable.vue";
+import { formatDate, formatDateTime } from "../../shared/format";
+import { isOn } from "../../shared/flags";
+import type { Field } from "../../modules/masters/definitions";
+import {
+	accountsDefinition,
+	catalogEntry,
+	runAccounts,
+	runStock,
+	stockDefinition,
+	type ReportResult,
+} from "./reports.api";
+
+// REP.1.2: run one report. Filters sit above the metric tiles and the table; read-only, so the only action is Run.
+// Save, export and schedule (CAP-60) and drill-down from a figure (CAP-02) are held back behind `reportShare`.
+const route = useRoute();
+const entry = computed(() => catalogEntry(String(route.params.slug)));
+const filters = ref<Record<string, unknown>>({});
+const fields = ref<Field[]>([]);
+const refreshed = ref("");
+
+function reset() {
+	const current = entry.value;
+	if (!current) return;
+	if (current.kind === "accounts") {
+		const definition = accountsDefinition(current);
+		fields.value = definition.filters;
+		filters.value = definition.initial();
+	} else {
+		const definition = stockDefinition(current);
+		fields.value = definition.dates.map((d) => ({ key: d.key, label: d.label, type: "date" }));
+		filters.value = Object.fromEntries(definition.dates.map((d) => [d.key, d.initial()]));
+	}
+}
+
+const { data, state, failure, reload } = useLoad<ReportResult | null>(
+	async () => {
+		const current = entry.value;
+		if (!current) return null;
+		const result =
+			current.kind === "accounts"
+				? await runAccounts(current, filters.value)
+				: await runStock(current, filters.value as Record<string, string>);
+		refreshed.value = formatDateTime(new Date());
+		return result;
+	},
+	(result) => !result || result.table.rows.length === 0,
+);
+
+watch(
+	entry,
+	() => {
+		reset();
+		if (entry.value) void reload();
+	},
+	{ immediate: true },
+);
+
+const columns = computed<TableColumn<Record<string, unknown>>[]>(() =>
+	(data.value?.table.columns ?? []).map((c, index) => ({
+		key: c.key,
+		label: c.label,
+		kind: c.numeric ? "number" : "text",
+		value: (row) => {
+			const cells = (row as { cells: Record<string, unknown> }).cells;
+			const value = cells[c.key] === null || cells[c.key] === undefined ? "" : String(cells[c.key]);
+			return /^\d{4}-\d{2}-\d{2}$/.test(value) ? formatDate(value) : value;
+		},
+		width: index === 0 ? "w-64" : c.numeric ? "w-32" : "w-40",
+	})),
+);
+const rows = computed(
+	() =>
+		(data.value?.table.rows ?? []).map((row, index) => ({ ...row, id: index })) as unknown as Record<
+			string,
+			unknown
+		>[],
+);
+const pageState = computed(() => {
+	if (!entry.value) return "unavailable" as const;
+	return state.value === "loading" || state.value === "empty" ? "default" : state.value;
+});
+const text = (key: string) => String(filters.value[key] ?? "");
+const set = (key: string, value: unknown) => (filters.value = { ...filters.value, [key]: value });
+const optionsOf = (field: Field) => (field.options ?? []).map((value) => ({ value, label: value }));
+</script>
+
+<template>
+	<ReportPage
+		:title="entry?.title ?? 'Report'"
+		:definition="entry ? `${entry.module} · ${entry.definition}` : undefined"
+		:state="pageState"
+		:failure="failure"
+		@retry="reload"
+	>
+		<template #actions>
+			<MButton to="/app/reports">All reports</MButton>
+			<MButton v-if="isOn('reportShare')">Export</MButton>
+			<MButton v-if="isOn('reportShare')" variant="primary">Save view</MButton>
+		</template>
+		<template #filters>
+			<MField
+				v-for="field in fields"
+				:key="field.key"
+				v-slot="f"
+				:label="field.type === 'check' ? '' : field.label"
+			>
+				<MDateInput
+					v-if="field.type === 'date'"
+					:id="f.id"
+					:model-value="text(field.key)"
+					:described-by="f.describedBy"
+					@update:model-value="set(field.key, $event)"
+				/>
+				<MSelect
+					v-else-if="field.type === 'select'"
+					:id="f.id"
+					:model-value="text(field.key)"
+					:options="optionsOf(field)"
+					:described-by="f.describedBy"
+					@update:model-value="set(field.key, $event)"
+				/>
+				<MCheckbox
+					v-else-if="field.type === 'check'"
+					:id="f.id"
+					:model-value="Boolean(filters[field.key])"
+					:label="field.label"
+					@update:model-value="set(field.key, $event)"
+				/>
+				<MLinkField
+					v-else-if="field.type === 'link' && (field.link || field.linkBy)"
+					:id="f.id"
+					:doctype="(field.link ?? (text(field.linkBy ?? '') || 'Customer')) as never"
+					:pick="field.pick"
+					:model-value="text(field.key)"
+					:described-by="f.describedBy"
+					@update:model-value="set(field.key, $event)"
+				/>
+				<MInput
+					v-else
+					:id="f.id"
+					:model-value="text(field.key)"
+					:described-by="f.describedBy"
+					@update:model-value="set(field.key, $event)"
+				/>
+			</MField>
+			<MButton
+				:variant="isOn('reportShare') ? 'secondary' : 'primary'"
+				:loading="state === 'loading'"
+				@click="reload"
+				>Run report</MButton
+			>
+		</template>
+		<template #metrics>
+			<MMetricTile
+				v-for="metric in data?.metrics ?? []"
+				:key="metric.label"
+				:label="metric.label"
+				:value="metric.value"
+				:definition="metric.definition"
+				:refresh="refreshed ? `Refreshed ${refreshed}` : undefined"
+			/>
+			<MMetricTile v-if="state === 'loading' && !data" label="Loading" loading />
+		</template>
+		<MCard title="Result"
+			><MTable
+				:columns="columns"
+				:rows="rows"
+				:loading="state === 'loading'"
+				:caption="entry?.title"
+				row-key="id"
+			>
+				<template #empty>
+					<MEmptyState
+						title="Nothing to show for these filters"
+						reason="No lines match. Widen the dates or clear a filter, then run the report again."
+					/>
+				</template> </MTable
+		></MCard>
+	</ReportPage>
+</template>

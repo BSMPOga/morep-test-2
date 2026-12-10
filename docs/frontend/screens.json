@@ -1,0 +1,7756 @@
+{
+ "fileKey": "icOgMeRvKmXekC7hJDA84w",
+ "generatedBy": "scripts/build-inventory.py",
+ "counts": {
+  "screens": 267,
+  "green": 48,
+  "orange": 141,
+  "red": 78,
+  "links": 85
+ },
+ "expected": {
+  "screens": 267,
+  "green": 48,
+  "orange": 141,
+  "red": 78,
+  "links": 85
+ },
+ "packageOrder": [
+  "foundation",
+  "setup",
+  "buying",
+  "selling",
+  "assets",
+  "stock",
+  "manufacturing",
+  "projects",
+  "accounts",
+  "stock-operations",
+  "inbox",
+  "reports"
+ ],
+ "referenceFrames": [
+  {
+   "page": "05 Information architecture and shell",
+   "id": "22:1459",
+   "name": "IA.2 Rail per role (● = shown)"
+  },
+  {
+   "page": "05 Information architecture and shell",
+   "id": "22:1803",
+   "name": "IA.3 Role × job map (top jobs per persona)"
+  },
+  {
+   "page": "05 Information architecture and shell",
+   "id": "22:1881",
+   "name": "IA.4 Menu tree (module → group → job)"
+  },
+  {
+   "page": "05 Information architecture and shell",
+   "id": "22:2080",
+   "name": "IA.5 Search scopes, notifications and URLs"
+  },
+  {
+   "page": "16 Reports and analytics",
+   "id": "30:639",
+   "name": "How are we doing financially? (22)"
+  },
+  {
+   "page": "16 Reports and analytics",
+   "id": "30:895",
+   "name": "Who owes whom, and when? (19)"
+  },
+  {
+   "page": "16 Reports and analytics",
+   "id": "30:1118",
+   "name": "What stock do we have and what is it worth? (33)"
+  },
+  {
+   "page": "16 Reports and analytics",
+   "id": "30:1495",
+   "name": "What are we buying and from whom? (17)"
+  },
+  {
+   "page": "16 Reports and analytics",
+   "id": "30:1696",
+   "name": "What are we selling and to whom? (38)"
+  },
+  {
+   "page": "16 Reports and analytics",
+   "id": "30:2128",
+   "name": "What are we making and how well? (26)"
+  },
+  {
+   "page": "16 Reports and analytics",
+   "id": "30:2428",
+   "name": "What assets do we own? (5)"
+  },
+  {
+   "page": "16 Reports and analytics",
+   "id": "30:2497",
+   "name": "How are projects going? (5)"
+  },
+  {
+   "page": "16 Reports and analytics",
+   "id": "30:2566",
+   "name": "How is service going? (7)"
+  },
+  {
+   "page": "16 Reports and analytics",
+   "id": "30:2657",
+   "name": "Data checks and audits (Marc, Claire, auditor) (22)"
+  }
+ ],
+ "screens": [
+  {
+   "id": "22:119",
+   "annotation": "22:279",
+   "code": "IA.1.1",
+   "title": "Shell, desktop 1440",
+   "state": "default",
+   "page": "05 Information architecture and shell",
+   "flow": "05 Information architecture and shell",
+   "package": "foundation",
+   "route": "/app/home",
+   "persona": "",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-01",
+    "CAP-27",
+    "CAP-23"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-01",
+    "CAP-27",
+    "CAP-23"
+   ],
+   "links": [
+    {
+     "from": "Primary action",
+     "to": "22:302",
+     "toCode": "IA.1.2 — default"
+    }
+   ],
+   "backendDocs": [
+    "core.md",
+    "setup.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "22:302",
+   "annotation": "22:417",
+   "code": "IA.1.2",
+   "title": "Shell, desktop 1280 folded",
+   "state": "default",
+   "page": "05 Information architecture and shell",
+   "flow": "05 Information architecture and shell",
+   "package": "foundation",
+   "route": "/app/home",
+   "persona": "",
+   "viewport": "1280x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-01",
+    "CAP-27",
+    "CAP-23"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-01",
+    "CAP-27",
+    "CAP-23"
+   ],
+   "links": [
+    {
+     "from": "Primary action",
+     "to": "22:449",
+     "toCode": "IA.1.3 — default"
+    }
+   ],
+   "backendDocs": [
+    "core.md",
+    "setup.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "22:449",
+   "annotation": "22:588",
+   "code": "IA.1.3",
+   "title": "Go to (Ctrl+K) open",
+   "state": "default",
+   "page": "05 Information architecture and shell",
+   "flow": "05 Information architecture and shell",
+   "package": "foundation",
+   "route": "(overlay) Go to",
+   "persona": "",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-23"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-23"
+   ],
+   "links": [
+    {
+     "from": "Primary action",
+     "to": "22:662",
+     "toCode": "IA.1.4 — default"
+    }
+   ],
+   "backendDocs": [
+    "core.md",
+    "setup.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "22:662",
+   "annotation": "22:801",
+   "code": "IA.1.4",
+   "title": "Avatar menu open",
+   "state": "default",
+   "page": "05 Information architecture and shell",
+   "flow": "05 Information architecture and shell",
+   "package": "foundation",
+   "route": "(overlay) Avatar menu",
+   "persona": "",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-08"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-08"
+   ],
+   "links": [
+    {
+     "from": "Primary action",
+     "to": "22:859",
+     "toCode": "IA.1.5 — default"
+    }
+   ],
+   "backendDocs": [
+    "core.md",
+    "setup.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "22:859",
+   "annotation": "22:998",
+   "code": "IA.1.5",
+   "title": "Company switcher open",
+   "state": "default",
+   "page": "05 Information architecture and shell",
+   "flow": "05 Information architecture and shell",
+   "package": "foundation",
+   "route": "(overlay) Company switcher",
+   "persona": "",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-27"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [
+    {
+     "from": "Primary action",
+     "to": "22:1032",
+     "toCode": "IA.1.6 — default"
+    }
+   ],
+   "backendDocs": [
+    "core.md",
+    "setup.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "22:1032",
+   "annotation": "22:1171",
+   "code": "IA.1.6",
+   "title": "New request menu open",
+   "state": "default",
+   "page": "05 Information architecture and shell",
+   "flow": "05 Information architecture and shell",
+   "package": "foundation",
+   "route": "(overlay) New request menu",
+   "persona": "",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05",
+    "CAP-21"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-05",
+    "CAP-21"
+   ],
+   "links": [],
+   "backendDocs": [
+    "core.md",
+    "setup.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "22:1236",
+   "annotation": "22:1351",
+   "code": "IA.1.7",
+   "title": "Shell, tablet 1180",
+   "state": "default",
+   "page": "05 Information architecture and shell",
+   "flow": "05 Information architecture and shell",
+   "package": "foundation",
+   "route": "/app/home",
+   "persona": "",
+   "viewport": "1180x820",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-01",
+    "CAP-27"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-01",
+    "CAP-27"
+   ],
+   "links": [],
+   "backendDocs": [
+    "core.md",
+    "setup.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "22:1374",
+   "annotation": "22:1436",
+   "code": "IA.1.8",
+   "title": "Shell, phone 390",
+   "state": "default",
+   "page": "05 Information architecture and shell",
+   "flow": "05 Information architecture and shell",
+   "package": "foundation",
+   "route": "/app/home",
+   "persona": "",
+   "viewport": "390x844",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-01"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-01"
+   ],
+   "links": [],
+   "backendDocs": [
+    "core.md",
+    "setup.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "18:5",
+   "annotation": "18:240",
+   "code": "HOME.1",
+   "title": "Home for Marc (System Manager)",
+   "state": "default",
+   "page": "06 Role homes",
+   "flow": "06 Role homes",
+   "package": "foundation",
+   "route": "/app/home",
+   "persona": "Marc (System Manager)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05",
+    "CAP-11",
+    "CAP-02"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-05",
+    "CAP-11",
+    "CAP-02"
+   ],
+   "links": [],
+   "backendDocs": [
+    "core.md",
+    "setup.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "18:269",
+   "annotation": "18:484",
+   "code": "HOME.2",
+   "title": "Home for Claire (Finance Manager)",
+   "state": "default",
+   "page": "06 Role homes",
+   "flow": "06 Role homes",
+   "package": "foundation",
+   "route": "/app/home",
+   "persona": "Claire (Finance Manager)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-16",
+    "CAP-19",
+    "CAP-24",
+    "CAP-03"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-16",
+    "CAP-19",
+    "CAP-24",
+    "CAP-03"
+   ],
+   "links": [],
+   "backendDocs": [
+    "core.md",
+    "setup.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "18:513",
+   "annotation": "18:698",
+   "code": "HOME.3",
+   "title": "Home for Emily (Accounts)",
+   "state": "default",
+   "page": "06 Role homes",
+   "flow": "06 Role homes",
+   "package": "foundation",
+   "route": "/app/home",
+   "persona": "Emily (Accounts)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-05"
+   ],
+   "links": [],
+   "backendDocs": [
+    "core.md",
+    "setup.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "18:727",
+   "annotation": "18:941",
+   "code": "HOME.4",
+   "title": "Home for Raj (Approver)",
+   "state": "default",
+   "page": "06 Role homes",
+   "flow": "06 Role homes",
+   "package": "foundation",
+   "route": "/app/home",
+   "persona": "Raj (Approver)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05",
+    "CAP-06",
+    "CAP-10"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-05",
+    "CAP-06",
+    "CAP-10"
+   ],
+   "links": [],
+   "backendDocs": [
+    "core.md",
+    "setup.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "18:970",
+   "annotation": "18:1159",
+   "code": "HOME.5",
+   "title": "Home for Sophie (Purchasing)",
+   "state": "default",
+   "page": "06 Role homes",
+   "flow": "06 Role homes",
+   "package": "foundation",
+   "route": "/app/home",
+   "persona": "Sophie (Purchasing)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-18"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-18"
+   ],
+   "links": [],
+   "backendDocs": [
+    "core.md",
+    "setup.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "18:1188",
+   "annotation": "18:1376",
+   "code": "HOME.6",
+   "title": "Home for Jordan (Warehouse)",
+   "state": "default",
+   "page": "06 Role homes",
+   "flow": "06 Role homes",
+   "package": "foundation",
+   "route": "/app/home",
+   "persona": "Jordan (Warehouse)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05",
+    "CAP-12"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-05",
+    "CAP-12"
+   ],
+   "links": [],
+   "backendDocs": [
+    "core.md",
+    "setup.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "18:1405",
+   "annotation": "18:1596",
+   "code": "HOME.7",
+   "title": "Home for Daniel (Sales)",
+   "state": "default",
+   "page": "06 Role homes",
+   "flow": "06 Role homes",
+   "package": "foundation",
+   "route": "/app/home",
+   "persona": "Daniel (Sales)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05",
+    "CAP-38"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-05",
+    "CAP-38"
+   ],
+   "links": [],
+   "backendDocs": [
+    "core.md",
+    "setup.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "19:1019",
+   "annotation": "19:1207",
+   "code": "HOME.8",
+   "title": "Home for Grace (Sales Manager)",
+   "state": "default",
+   "page": "06 Role homes",
+   "flow": "06 Role homes",
+   "package": "foundation",
+   "route": "/app/home",
+   "persona": "Grace (Sales Manager)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05",
+    "CAP-38"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-05",
+    "CAP-38"
+   ],
+   "links": [],
+   "backendDocs": [
+    "core.md",
+    "setup.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "19:1233",
+   "annotation": "19:1382",
+   "code": "HOME.9",
+   "title": "Home for Olivia (Projects)",
+   "state": "default",
+   "page": "06 Role homes",
+   "flow": "06 Role homes",
+   "package": "foundation",
+   "route": "/app/home",
+   "persona": "Olivia (Projects)",
+   "viewport": "1180x820",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-10",
+    "CAP-11"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-10",
+    "CAP-11"
+   ],
+   "links": [],
+   "backendDocs": [
+    "core.md",
+    "setup.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "19:1408",
+   "annotation": "19:1549",
+   "code": "HOME.10",
+   "title": "Home for Priya (Shop floor lead)",
+   "state": "default",
+   "page": "06 Role homes",
+   "flow": "06 Role homes",
+   "package": "foundation",
+   "route": "/app/home",
+   "persona": "Priya (Shop floor lead)",
+   "viewport": "1180x820",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "manufacturing-posting.service.ts",
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "core.md",
+    "setup.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "19:1575",
+   "annotation": "19:1703",
+   "code": "HOME.11",
+   "title": "Home for Tom (Shop floor)",
+   "state": "default",
+   "page": "06 Role homes",
+   "flow": "06 Role homes",
+   "package": "foundation",
+   "route": "/app/home",
+   "persona": "Tom (Shop floor)",
+   "viewport": "1180x820",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "manufacturing-posting.service.ts",
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "core.md",
+    "setup.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "19:1729",
+   "annotation": "19:1813",
+   "code": "HOME.12",
+   "title": "Home for Aisha (Site staff)",
+   "state": "default",
+   "page": "06 Role homes",
+   "flow": "06 Role homes",
+   "package": "foundation",
+   "route": "/app/home",
+   "persona": "Aisha (Site staff)",
+   "viewport": "390x844",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-05"
+   ],
+   "links": [],
+   "backendDocs": [
+    "core.md",
+    "setup.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "19:1839",
+   "annotation": "19:1909",
+   "code": "HOME.13",
+   "title": "Home for Liam (Warehouse)",
+   "state": "default",
+   "page": "06 Role homes",
+   "flow": "06 Role homes",
+   "package": "foundation",
+   "route": "/app/home",
+   "persona": "Liam (Warehouse)",
+   "viewport": "390x844",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-09"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-09"
+   ],
+   "links": [],
+   "backendDocs": [
+    "core.md",
+    "setup.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "19:1935",
+   "annotation": "19:2006",
+   "code": "HOME.14",
+   "title": "Home for Ana (Maintenance)",
+   "state": "default",
+   "page": "06 Role homes",
+   "flow": "06 Role homes",
+   "package": "foundation",
+   "route": "/app/home",
+   "persona": "Ana (Maintenance)",
+   "viewport": "390x844",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "assets/maintenance.ts",
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "core.md",
+    "setup.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "19:2032",
+   "annotation": "19:2155",
+   "code": "HOME.3",
+   "title": "Home for Emily (Accounts)",
+   "state": "empty",
+   "page": "06 Role homes",
+   "flow": "06 Role homes",
+   "package": "foundation",
+   "route": "/app/home",
+   "persona": "Emily (Accounts)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "core.md",
+    "setup.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "19:2181",
+   "annotation": "19:2308",
+   "code": "HOME.3",
+   "title": "Home for Emily (Accounts)",
+   "state": "loading",
+   "page": "06 Role homes",
+   "flow": "06 Role homes",
+   "package": "foundation",
+   "route": "/app/home",
+   "persona": "Emily (Accounts)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "core.md",
+    "setup.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "19:2334",
+   "annotation": "19:2473",
+   "code": "HOME.3",
+   "title": "Home for Emily (Accounts)",
+   "state": "partially filled",
+   "page": "06 Role homes",
+   "flow": "06 Role homes",
+   "package": "foundation",
+   "route": "/app/home",
+   "persona": "Emily (Accounts)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "core.md",
+    "setup.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "19:2499",
+   "annotation": "19:2647",
+   "code": "HOME.3",
+   "title": "Home for Emily (Accounts)",
+   "state": "validation error",
+   "page": "06 Role homes",
+   "flow": "06 Role homes",
+   "package": "foundation",
+   "route": "/app/home",
+   "persona": "Emily (Accounts)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "core.md",
+    "setup.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "19:2673",
+   "annotation": "19:2828",
+   "code": "HOME.3",
+   "title": "Home for Emily (Accounts)",
+   "state": "blocked by rule",
+   "page": "06 Role homes",
+   "flow": "06 Role homes",
+   "package": "foundation",
+   "route": "/app/home",
+   "persona": "Emily (Accounts)",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-27",
+    "CAP-05"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "core.md",
+    "setup.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "19:2854",
+   "annotation": "19:3011",
+   "code": "HOME.3",
+   "title": "Home for Emily (Accounts)",
+   "state": "waiting on someone",
+   "page": "06 Role homes",
+   "flow": "06 Role homes",
+   "package": "foundation",
+   "route": "/app/home",
+   "persona": "Emily (Accounts)",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-05",
+    "CAP-27"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "core.md",
+    "setup.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "19:3037",
+   "annotation": "19:3195",
+   "code": "HOME.3",
+   "title": "Home for Emily (Accounts)",
+   "state": "success",
+   "page": "06 Role homes",
+   "flow": "06 Role homes",
+   "package": "foundation",
+   "route": "/app/home",
+   "persona": "Emily (Accounts)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "core.md",
+    "setup.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "19:3221",
+   "annotation": "19:3369",
+   "code": "HOME.3",
+   "title": "Home for Emily (Accounts)",
+   "state": "offline, queued",
+   "page": "06 Role homes",
+   "flow": "06 Role homes",
+   "package": "foundation",
+   "route": "/app/home",
+   "persona": "Emily (Accounts)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05",
+    "CAP-26"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "core.md",
+    "setup.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "20:5",
+   "annotation": "20:298",
+   "code": "INBOX.1",
+   "title": "Act on what waits for me",
+   "state": "default",
+   "page": "07 Approvals and exceptions inbox",
+   "flow": "INBOX.1 Approvals inbox with context and limits",
+   "package": "inbox",
+   "route": "/app/home/approvals",
+   "persona": "Raj",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05",
+    "CAP-06",
+    "CAP-08",
+    "CAP-09",
+    "CAP-10"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-05",
+    "CAP-06",
+    "CAP-08",
+    "CAP-09",
+    "CAP-10"
+   ],
+   "links": [
+    {
+     "from": "Action / Filters",
+     "to": "20:1269",
+     "toCode": "INBOX.1 — blocked by rule"
+    }
+   ],
+   "backendDocs": [
+    "core.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "20:333",
+   "annotation": "20:486",
+   "code": "INBOX.1",
+   "title": "Act on what waits for me",
+   "state": "empty",
+   "page": "07 Approvals and exceptions inbox",
+   "flow": "INBOX.1 Approvals inbox with context and limits",
+   "package": "inbox",
+   "route": "/app/home/approvals",
+   "persona": "Raj",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05",
+    "CAP-06",
+    "CAP-08",
+    "CAP-09",
+    "CAP-10"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-06",
+    "CAP-08",
+    "CAP-09"
+   ],
+   "links": [],
+   "backendDocs": [
+    "core.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "20:521",
+   "annotation": "20:669",
+   "code": "INBOX.1",
+   "title": "Act on what waits for me",
+   "state": "loading",
+   "page": "07 Approvals and exceptions inbox",
+   "flow": "INBOX.1 Approvals inbox with context and limits",
+   "package": "inbox",
+   "route": "/app/home/approvals",
+   "persona": "Raj",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05",
+    "CAP-06",
+    "CAP-08",
+    "CAP-09",
+    "CAP-10"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-08",
+    "CAP-09"
+   ],
+   "links": [],
+   "backendDocs": [
+    "core.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "20:704",
+   "annotation": "20:947",
+   "code": "INBOX.1",
+   "title": "Act on what waits for me",
+   "state": "partially filled",
+   "page": "07 Approvals and exceptions inbox",
+   "flow": "INBOX.1 Approvals inbox with context and limits",
+   "package": "inbox",
+   "route": "/app/home/approvals",
+   "persona": "Raj",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05",
+    "CAP-06",
+    "CAP-08",
+    "CAP-09",
+    "CAP-10"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-05",
+    "CAP-06",
+    "CAP-08",
+    "CAP-10"
+   ],
+   "links": [],
+   "backendDocs": [
+    "core.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "20:982",
+   "annotation": "20:1234",
+   "code": "INBOX.1",
+   "title": "Act on what waits for me",
+   "state": "validation error",
+   "page": "07 Approvals and exceptions inbox",
+   "flow": "INBOX.1 Approvals inbox with context and limits",
+   "package": "inbox",
+   "route": "/app/home/approvals",
+   "persona": "Raj",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05",
+    "CAP-06",
+    "CAP-08",
+    "CAP-09",
+    "CAP-10"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-05",
+    "CAP-06",
+    "CAP-08",
+    "CAP-09",
+    "CAP-10"
+   ],
+   "links": [],
+   "backendDocs": [
+    "core.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "20:1269",
+   "annotation": "20:1519",
+   "code": "INBOX.1",
+   "title": "Act on what waits for me",
+   "state": "blocked by rule",
+   "page": "07 Approvals and exceptions inbox",
+   "flow": "INBOX.1 Approvals inbox with context and limits",
+   "package": "inbox",
+   "route": "/app/home/approvals",
+   "persona": "Raj",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-06",
+    "CAP-05",
+    "CAP-08",
+    "CAP-09",
+    "CAP-10"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [
+    {
+     "from": "Action / Send to Claire",
+     "to": "20:1837",
+     "toCode": "INBOX.1 — success"
+    }
+   ],
+   "backendDocs": [
+    "core.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "20:1554",
+   "annotation": "20:1802",
+   "code": "INBOX.1",
+   "title": "Act on what waits for me",
+   "state": "waiting on someone",
+   "page": "07 Approvals and exceptions inbox",
+   "flow": "INBOX.1 Approvals inbox with context and limits",
+   "package": "inbox",
+   "route": "/app/home/approvals",
+   "persona": "Raj",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-05",
+    "CAP-06",
+    "CAP-08",
+    "CAP-09",
+    "CAP-10"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "core.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "20:1837",
+   "annotation": "20:2087",
+   "code": "INBOX.1",
+   "title": "Act on what waits for me",
+   "state": "success",
+   "page": "07 Approvals and exceptions inbox",
+   "flow": "INBOX.1 Approvals inbox with context and limits",
+   "package": "inbox",
+   "route": "/app/home/approvals",
+   "persona": "Raj",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-05",
+    "CAP-06",
+    "CAP-08",
+    "CAP-09",
+    "CAP-10"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "core.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "20:2122",
+   "annotation": "20:2374",
+   "code": "INBOX.1",
+   "title": "Act on what waits for me",
+   "state": "offline, queued",
+   "page": "07 Approvals and exceptions inbox",
+   "flow": "INBOX.1 Approvals inbox with context and limits",
+   "package": "inbox",
+   "route": "/app/home/approvals",
+   "persona": "Raj",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05",
+    "CAP-06",
+    "CAP-08",
+    "CAP-09",
+    "CAP-10",
+    "CAP-26"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-05",
+    "CAP-06",
+    "CAP-08",
+    "CAP-09",
+    "CAP-10"
+   ],
+   "links": [],
+   "backendDocs": [
+    "core.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "20:2414",
+   "annotation": "20:2587",
+   "code": "INBOX.2",
+   "title": "Hand over my approvals while away",
+   "state": "default",
+   "page": "07 Approvals and exceptions inbox",
+   "flow": "INBOX.2 Delegate approvals",
+   "package": "inbox",
+   "route": "/app/home/delegation",
+   "persona": "Raj",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-08"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "core.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "20:2616",
+   "annotation": "20:2765",
+   "code": "INBOX.2",
+   "title": "Hand over my approvals while away",
+   "state": "validation error",
+   "page": "07 Approvals and exceptions inbox",
+   "flow": "INBOX.2 Delegate approvals",
+   "package": "inbox",
+   "route": "/app/home/delegation",
+   "persona": "Raj",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-08"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "core.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "20:2794",
+   "annotation": "20:2975",
+   "code": "INBOX.2",
+   "title": "Hand over my approvals while away",
+   "state": "blocked by rule",
+   "page": "07 Approvals and exceptions inbox",
+   "flow": "INBOX.2 Delegate approvals",
+   "package": "inbox",
+   "route": "/app/home/delegation",
+   "persona": "Raj",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-08"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [
+    {
+     "from": "Action / Ask for an override",
+     "to": "20:3004",
+     "toCode": "INBOX.2 — success"
+    }
+   ],
+   "backendDocs": [
+    "core.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "20:3004",
+   "annotation": "20:3183",
+   "code": "INBOX.2",
+   "title": "Hand over my approvals while away",
+   "state": "success",
+   "page": "07 Approvals and exceptions inbox",
+   "flow": "INBOX.2 Delegate approvals",
+   "package": "inbox",
+   "route": "/app/home/delegation",
+   "persona": "Raj",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-08"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "core.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "20:3216",
+   "annotation": "20:3297",
+   "code": "INBOX.3.1",
+   "title": "Approvals on the phone",
+   "state": "default",
+   "page": "07 Approvals and exceptions inbox",
+   "flow": "INBOX.3 Approve on the phone",
+   "package": "inbox",
+   "route": "/app/home/approvals",
+   "persona": "Raj on the go",
+   "viewport": "390x844",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05",
+    "CAP-10"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-05",
+    "CAP-10"
+   ],
+   "links": [],
+   "backendDocs": [
+    "core.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "20:3323",
+   "annotation": "20:3399",
+   "code": "INBOX.3.2",
+   "title": "Approve on the phone",
+   "state": "default",
+   "page": "07 Approvals and exceptions inbox",
+   "flow": "INBOX.3 Approve on the phone",
+   "package": "inbox",
+   "route": "/app/home/approvals/:id",
+   "persona": "Raj on the go",
+   "viewport": "390x844",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-05",
+    "CAP-10"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [
+    {
+     "from": "Primary action",
+     "to": "20:3425",
+     "toCode": "INBOX.3.3 — default"
+    }
+   ],
+   "backendDocs": [
+    "core.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "20:3425",
+   "annotation": "20:3479",
+   "code": "INBOX.3.3",
+   "title": "Approved on the phone",
+   "state": "default",
+   "page": "07 Approvals and exceptions inbox",
+   "flow": "INBOX.3 Approve on the phone",
+   "package": "inbox",
+   "route": "/app/home/approvals/:id",
+   "persona": "Raj on the go",
+   "viewport": "390x844",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-05"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "core.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "20:3506",
+   "annotation": "20:3562",
+   "code": "INBOX.3.2",
+   "title": "Approve on the phone",
+   "state": "offline, queued",
+   "page": "07 Approvals and exceptions inbox",
+   "flow": "INBOX.3 Approve on the phone",
+   "package": "inbox",
+   "route": "/app/home/approvals/:id",
+   "persona": "Raj on the go",
+   "viewport": "390x844",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-05",
+    "CAP-26",
+    "CAP-10"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "core.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "10:5",
+   "annotation": "10:337",
+   "code": "P2P.1.1",
+   "title": "Ask to buy something",
+   "state": "default",
+   "page": "08 Procure to pay",
+   "flow": "P2P.1 Ask to buy something and get it approved",
+   "package": "buying",
+   "route": "/app/buying/requests/new",
+   "persona": "Aisha (field) and Raj (approver)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05",
+    "CAP-10"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-05",
+    "CAP-10"
+   ],
+   "links": [
+    {
+     "from": "Action / Check budget",
+     "to": "10:1898",
+     "toCode": "P2P.1.1 — blocked by rule"
+    },
+    {
+     "from": "Primary action",
+     "to": "10:372",
+     "toCode": "P2P.1.2 — default"
+    }
+   ],
+   "backendDocs": [
+    "buying.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "10:372",
+   "annotation": "10:591",
+   "code": "P2P.1.2",
+   "title": "Approve a purchase request",
+   "state": "default",
+   "page": "08 Procure to pay",
+   "flow": "P2P.1 Ask to buy something and get it approved",
+   "package": "buying",
+   "route": "/app/buying/requests/:id/approve",
+   "persona": "Aisha (field) and Raj (approver)",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-05",
+    "CAP-06",
+    "CAP-07",
+    "CAP-10"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [
+    {
+     "from": "Primary action",
+     "to": "10:626",
+     "toCode": "P2P.1.3 — default"
+    }
+   ],
+   "backendDocs": [
+    "buying.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "10:626",
+   "annotation": "10:814",
+   "code": "P2P.1.3",
+   "title": "Request approved",
+   "state": "default",
+   "page": "08 Procure to pay",
+   "flow": "P2P.1 Ask to buy something and get it approved",
+   "package": "buying",
+   "route": "/app/buying/requests/:id",
+   "persona": "Aisha (field) and Raj (approver)",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-05"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "buying.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "10:846",
+   "annotation": "10:1058",
+   "code": "P2P.1.1",
+   "title": "Ask to buy something",
+   "state": "empty",
+   "page": "08 Procure to pay",
+   "flow": "P2P.1 Ask to buy something and get it approved",
+   "package": "buying",
+   "route": "/app/buying/requests/new",
+   "persona": "Aisha (field) and Raj (approver)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05",
+    "CAP-10"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-05",
+    "CAP-10"
+   ],
+   "links": [],
+   "backendDocs": [
+    "buying.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "10:1093",
+   "annotation": "10:1284",
+   "code": "P2P.1.1",
+   "title": "Ask to buy something",
+   "state": "loading",
+   "page": "08 Procure to pay",
+   "flow": "P2P.1 Ask to buy something and get it approved",
+   "package": "buying",
+   "route": "/app/buying/requests/new",
+   "persona": "Aisha (field) and Raj (approver)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05",
+    "CAP-10"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-05"
+   ],
+   "links": [],
+   "backendDocs": [
+    "buying.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "10:1319",
+   "annotation": "10:1568",
+   "code": "P2P.1.1",
+   "title": "Ask to buy something",
+   "state": "partially filled",
+   "page": "08 Procure to pay",
+   "flow": "P2P.1 Ask to buy something and get it approved",
+   "package": "buying",
+   "route": "/app/buying/requests/new",
+   "persona": "Aisha (field) and Raj (approver)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05",
+    "CAP-10"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-05",
+    "CAP-10"
+   ],
+   "links": [],
+   "backendDocs": [
+    "buying.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "10:1603",
+   "annotation": "10:1863",
+   "code": "P2P.1.1",
+   "title": "Ask to buy something",
+   "state": "validation error",
+   "page": "08 Procure to pay",
+   "flow": "P2P.1 Ask to buy something and get it approved",
+   "package": "buying",
+   "route": "/app/buying/requests/new",
+   "persona": "Aisha (field) and Raj (approver)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05",
+    "CAP-10"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-05",
+    "CAP-10"
+   ],
+   "links": [],
+   "backendDocs": [
+    "buying.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "10:1898",
+   "annotation": "10:2199",
+   "code": "P2P.1.1",
+   "title": "Ask to buy something",
+   "state": "blocked by rule",
+   "page": "08 Procure to pay",
+   "flow": "P2P.1 Ask to buy something and get it approved",
+   "package": "buying",
+   "route": "/app/buying/requests/new",
+   "persona": "Aisha (field) and Raj (approver)",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-10",
+    "CAP-05"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [
+    {
+     "from": "Action / Ask Claire for an e",
+     "to": "10:2566",
+     "toCode": "P2P.1.1 — success"
+    }
+   ],
+   "backendDocs": [
+    "buying.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "10:2234",
+   "annotation": "10:2531",
+   "code": "P2P.1.1",
+   "title": "Ask to buy something",
+   "state": "waiting on someone",
+   "page": "08 Procure to pay",
+   "flow": "P2P.1 Ask to buy something and get it approved",
+   "package": "buying",
+   "route": "/app/buying/requests/new",
+   "persona": "Aisha (field) and Raj (approver)",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-05",
+    "CAP-09",
+    "CAP-10"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "buying.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "10:2566",
+   "annotation": "10:2863",
+   "code": "P2P.1.1",
+   "title": "Ask to buy something",
+   "state": "success",
+   "page": "08 Procure to pay",
+   "flow": "P2P.1 Ask to buy something and get it approved",
+   "package": "buying",
+   "route": "/app/buying/requests/new",
+   "persona": "Aisha (field) and Raj (approver)",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-05",
+    "CAP-10"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [
+    {
+     "from": "Primary action",
+     "to": "10:372",
+     "toCode": "P2P.1.2 — default"
+    }
+   ],
+   "backendDocs": [
+    "buying.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "10:2898",
+   "annotation": "10:3199",
+   "code": "P2P.1.1",
+   "title": "Ask to buy something",
+   "state": "offline, queued",
+   "page": "08 Procure to pay",
+   "flow": "P2P.1 Ask to buy something and get it approved",
+   "package": "buying",
+   "route": "/app/buying/requests/new",
+   "persona": "Aisha (field) and Raj (approver)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05",
+    "CAP-10",
+    "CAP-26"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-05",
+    "CAP-10"
+   ],
+   "links": [],
+   "backendDocs": [
+    "buying.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "11:1707",
+   "annotation": "11:1964",
+   "code": "P2P.2.1",
+   "title": "Order what was approved",
+   "state": "default",
+   "page": "08 Procure to pay",
+   "flow": "P2P.2 Turn approved requests into purchase orders",
+   "package": "buying",
+   "route": "/app/buying/ready-to-order",
+   "persona": "Sophie (Purchasing), Raj (Approver)",
+   "viewport": "1440x900",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "document-handlers.service.ts",
+   "heldBack": [],
+   "links": [
+    {
+     "from": "Primary action",
+     "to": "11:1993",
+     "toCode": "P2P.2.2 — default"
+    }
+   ],
+   "backendDocs": [
+    "buying.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "11:1993",
+   "annotation": "11:2243",
+   "code": "P2P.2.2",
+   "title": "Compare supplier quotes",
+   "state": "default",
+   "page": "08 Procure to pay",
+   "flow": "P2P.2 Turn approved requests into purchase orders",
+   "package": "buying",
+   "route": "/app/buying/supplier-quotes/compare",
+   "persona": "Sophie (Purchasing), Raj (Approver)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-32"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-32"
+   ],
+   "links": [
+    {
+     "from": "Primary action",
+     "to": "11:2275",
+     "toCode": "P2P.2.3 — default"
+    }
+   ],
+   "backendDocs": [
+    "buying.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "11:2275",
+   "annotation": "11:2569",
+   "code": "P2P.2.3",
+   "title": "Create a purchase order",
+   "state": "default",
+   "page": "08 Procure to pay",
+   "flow": "P2P.2 Turn approved requests into purchase orders",
+   "package": "buying",
+   "route": "/app/buying/purchase-orders/new",
+   "persona": "Sophie (Purchasing), Raj (Approver)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-06",
+    "CAP-32",
+    "CAP-18",
+    "CAP-10"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-32",
+    "CAP-18"
+   ],
+   "links": [
+    {
+     "from": "Action / Save for later",
+     "to": "11:3891",
+     "toCode": "P2P.2.3 — blocked by rule"
+    },
+    {
+     "from": "Primary action",
+     "to": "11:2604",
+     "toCode": "P2P.2.4 — default"
+    }
+   ],
+   "backendDocs": [
+    "buying.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "11:2604",
+   "annotation": "11:2796",
+   "code": "P2P.2.4",
+   "title": "Purchase order sent",
+   "state": "default",
+   "page": "08 Procure to pay",
+   "flow": "P2P.2 Turn approved requests into purchase orders",
+   "package": "buying",
+   "route": "/app/buying/purchase-orders/:id",
+   "persona": "Sophie (Purchasing), Raj (Approver)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-01",
+    "CAP-63"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-01",
+    "CAP-63"
+   ],
+   "links": [],
+   "backendDocs": [
+    "buying.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "11:2822",
+   "annotation": "11:3042",
+   "code": "P2P.2.3",
+   "title": "Create a purchase order",
+   "state": "empty",
+   "page": "08 Procure to pay",
+   "flow": "P2P.2 Turn approved requests into purchase orders",
+   "package": "buying",
+   "route": "/app/buying/purchase-orders/new",
+   "persona": "Sophie (Purchasing), Raj (Approver)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-06",
+    "CAP-32",
+    "CAP-18",
+    "CAP-10"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-32",
+    "CAP-18"
+   ],
+   "links": [],
+   "backendDocs": [
+    "buying.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "11:3077",
+   "annotation": "11:3276",
+   "code": "P2P.2.3",
+   "title": "Create a purchase order",
+   "state": "loading",
+   "page": "08 Procure to pay",
+   "flow": "P2P.2 Turn approved requests into purchase orders",
+   "package": "buying",
+   "route": "/app/buying/purchase-orders/new",
+   "persona": "Sophie (Purchasing), Raj (Approver)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-06",
+    "CAP-32",
+    "CAP-18",
+    "CAP-10"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-32"
+   ],
+   "links": [],
+   "backendDocs": [
+    "buying.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "11:3311",
+   "annotation": "11:3551",
+   "code": "P2P.2.3",
+   "title": "Create a purchase order",
+   "state": "partially filled",
+   "page": "08 Procure to pay",
+   "flow": "P2P.2 Turn approved requests into purchase orders",
+   "package": "buying",
+   "route": "/app/buying/purchase-orders/new",
+   "persona": "Sophie (Purchasing), Raj (Approver)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-06",
+    "CAP-32",
+    "CAP-18",
+    "CAP-10"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-32",
+    "CAP-18"
+   ],
+   "links": [],
+   "backendDocs": [
+    "buying.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "11:3586",
+   "annotation": "11:3856",
+   "code": "P2P.2.3",
+   "title": "Create a purchase order",
+   "state": "validation error",
+   "page": "08 Procure to pay",
+   "flow": "P2P.2 Turn approved requests into purchase orders",
+   "package": "buying",
+   "route": "/app/buying/purchase-orders/new",
+   "persona": "Sophie (Purchasing), Raj (Approver)",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-56",
+    "CAP-06",
+    "CAP-32",
+    "CAP-18",
+    "CAP-10"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "buying.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "11:3891",
+   "annotation": "11:4190",
+   "code": "P2P.2.3",
+   "title": "Create a purchase order",
+   "state": "blocked by rule",
+   "page": "08 Procure to pay",
+   "flow": "P2P.2 Turn approved requests into purchase orders",
+   "package": "buying",
+   "route": "/app/buying/purchase-orders/new",
+   "persona": "Sophie (Purchasing), Raj (Approver)",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-32",
+    "CAP-06",
+    "CAP-18",
+    "CAP-10"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [
+    {
+     "from": "Action / Ask for an override",
+     "to": "11:4555",
+     "toCode": "P2P.2.3 — success"
+    }
+   ],
+   "backendDocs": [
+    "buying.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "11:4225",
+   "annotation": "11:4520",
+   "code": "P2P.2.3",
+   "title": "Create a purchase order",
+   "state": "waiting on someone",
+   "page": "08 Procure to pay",
+   "flow": "P2P.2 Turn approved requests into purchase orders",
+   "package": "buying",
+   "route": "/app/buying/purchase-orders/new",
+   "persona": "Sophie (Purchasing), Raj (Approver)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-06",
+    "CAP-09",
+    "CAP-32",
+    "CAP-18",
+    "CAP-10"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-06",
+    "CAP-32",
+    "CAP-18"
+   ],
+   "links": [],
+   "backendDocs": [
+    "buying.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "11:4555",
+   "annotation": "11:4852",
+   "code": "P2P.2.3",
+   "title": "Create a purchase order",
+   "state": "success",
+   "page": "08 Procure to pay",
+   "flow": "P2P.2 Turn approved requests into purchase orders",
+   "package": "buying",
+   "route": "/app/buying/purchase-orders/new",
+   "persona": "Sophie (Purchasing), Raj (Approver)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-01",
+    "CAP-10",
+    "CAP-06",
+    "CAP-32",
+    "CAP-18"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-32",
+    "CAP-18",
+    "CAP-10"
+   ],
+   "links": [
+    {
+     "from": "Primary action",
+     "to": "11:2604",
+     "toCode": "P2P.2.4 — default"
+    }
+   ],
+   "backendDocs": [
+    "buying.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "11:4887",
+   "annotation": "11:5186",
+   "code": "P2P.2.3",
+   "title": "Create a purchase order",
+   "state": "offline, queued",
+   "page": "08 Procure to pay",
+   "flow": "P2P.2 Turn approved requests into purchase orders",
+   "package": "buying",
+   "route": "/app/buying/purchase-orders/new",
+   "persona": "Sophie (Purchasing), Raj (Approver)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-06",
+    "CAP-32",
+    "CAP-18",
+    "CAP-10",
+    "CAP-26"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-32",
+    "CAP-18"
+   ],
+   "links": [],
+   "backendDocs": [
+    "buying.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "12:3525",
+   "annotation": "12:3770",
+   "code": "P2P.3.1",
+   "title": "See what is arriving today",
+   "state": "default",
+   "page": "08 Procure to pay",
+   "flow": "P2P.3 Receive goods against an order",
+   "package": "stock",
+   "route": "/app/stock/arriving",
+   "persona": "Jordan (Warehouse)",
+   "viewport": "1440x900",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "buying-documents.service.ts",
+   "heldBack": [],
+   "links": [
+    {
+     "from": "Primary action",
+     "to": "12:3796",
+     "toCode": "P2P.3.2 — default"
+    }
+   ],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "12:3796",
+   "annotation": "12:4052",
+   "code": "P2P.3.2",
+   "title": "Receive goods against an order",
+   "state": "default",
+   "page": "08 Procure to pay",
+   "flow": "P2P.3 Receive goods against an order",
+   "package": "stock",
+   "route": "/app/stock/receive/:orderId",
+   "persona": "Jordan (Warehouse)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-28",
+    "CAP-04"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-28",
+    "CAP-04"
+   ],
+   "links": [
+    {
+     "from": "Action / Save for later",
+     "to": "12:5313",
+     "toCode": "P2P.3.2 — blocked by rule"
+    },
+    {
+     "from": "Primary action",
+     "to": "12:4087",
+     "toCode": "P2P.3.3 — default"
+    }
+   ],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "12:4087",
+   "annotation": "12:4263",
+   "code": "P2P.3.3",
+   "title": "Goods received",
+   "state": "default",
+   "page": "08 Procure to pay",
+   "flow": "P2P.3 Receive goods against an order",
+   "package": "stock",
+   "route": "/app/stock/goods-received/:id",
+   "persona": "Jordan (Warehouse)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-28",
+    "CAP-01"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-28",
+    "CAP-01"
+   ],
+   "links": [],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "12:4289",
+   "annotation": "12:4497",
+   "code": "P2P.3.2",
+   "title": "Receive goods against an order",
+   "state": "empty",
+   "page": "08 Procure to pay",
+   "flow": "P2P.3 Receive goods against an order",
+   "package": "stock",
+   "route": "/app/stock/receive/:orderId",
+   "persona": "Jordan (Warehouse)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-28",
+    "CAP-04"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-28"
+   ],
+   "links": [],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "12:4532",
+   "annotation": "12:4725",
+   "code": "P2P.3.2",
+   "title": "Receive goods against an order",
+   "state": "loading",
+   "page": "08 Procure to pay",
+   "flow": "P2P.3 Receive goods against an order",
+   "package": "stock",
+   "route": "/app/stock/receive/:orderId",
+   "persona": "Jordan (Warehouse)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-28",
+    "CAP-04"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "12:4760",
+   "annotation": "12:5016",
+   "code": "P2P.3.2",
+   "title": "Receive goods against an order",
+   "state": "partially filled",
+   "page": "08 Procure to pay",
+   "flow": "P2P.3 Receive goods against an order",
+   "package": "stock",
+   "route": "/app/stock/receive/:orderId",
+   "persona": "Jordan (Warehouse)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-28",
+    "CAP-04"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-28",
+    "CAP-04"
+   ],
+   "links": [],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "12:5051",
+   "annotation": "12:5278",
+   "code": "P2P.3.2",
+   "title": "Receive goods against an order",
+   "state": "validation error",
+   "page": "08 Procure to pay",
+   "flow": "P2P.3 Receive goods against an order",
+   "package": "stock",
+   "route": "/app/stock/receive/:orderId",
+   "persona": "Jordan (Warehouse)",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-20",
+    "CAP-28",
+    "CAP-04"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "12:5313",
+   "annotation": "12:5576",
+   "code": "P2P.3.2",
+   "title": "Receive goods against an order",
+   "state": "blocked by rule",
+   "page": "08 Procure to pay",
+   "flow": "P2P.3 Receive goods against an order",
+   "package": "stock",
+   "route": "/app/stock/receive/:orderId",
+   "persona": "Jordan (Warehouse)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-19",
+    "CAP-28",
+    "CAP-04"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-28",
+    "CAP-04"
+   ],
+   "links": [
+    {
+     "from": "Action / Ask for an override",
+     "to": "12:5905",
+     "toCode": "P2P.3.2 — success"
+    }
+   ],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "12:5611",
+   "annotation": "12:5870",
+   "code": "P2P.3.2",
+   "title": "Receive goods against an order",
+   "state": "waiting on someone",
+   "page": "08 Procure to pay",
+   "flow": "P2P.3 Receive goods against an order",
+   "package": "stock",
+   "route": "/app/stock/receive/:orderId",
+   "persona": "Jordan (Warehouse)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-09",
+    "CAP-01",
+    "CAP-28",
+    "CAP-04"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-28",
+    "CAP-04"
+   ],
+   "links": [],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "12:5905",
+   "annotation": "12:6166",
+   "code": "P2P.3.2",
+   "title": "Receive goods against an order",
+   "state": "success",
+   "page": "08 Procure to pay",
+   "flow": "P2P.3 Receive goods against an order",
+   "package": "stock",
+   "route": "/app/stock/receive/:orderId",
+   "persona": "Jordan (Warehouse)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-28",
+    "CAP-01",
+    "CAP-04"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-28",
+    "CAP-04"
+   ],
+   "links": [
+    {
+     "from": "Primary action",
+     "to": "12:4087",
+     "toCode": "P2P.3.3 — default"
+    }
+   ],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "12:6201",
+   "annotation": "12:6464",
+   "code": "P2P.3.2",
+   "title": "Receive goods against an order",
+   "state": "offline, queued",
+   "page": "08 Procure to pay",
+   "flow": "P2P.3 Receive goods against an order",
+   "package": "stock",
+   "route": "/app/stock/receive/:orderId",
+   "persona": "Jordan (Warehouse)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-28",
+    "CAP-04",
+    "CAP-26"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-28",
+    "CAP-04"
+   ],
+   "links": [],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "12:6507",
+   "annotation": "12:6773",
+   "code": "P2P.4.1",
+   "title": "Supplier invoices to process",
+   "state": "default",
+   "page": "08 Procure to pay",
+   "flow": "P2P.4 Match a supplier invoice and handle a price difference",
+   "package": "accounts",
+   "route": "/app/finance/supplier-invoices",
+   "persona": "Emily (Accounts), Claire (Finance Manager)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-21",
+    "CAP-01",
+    "CAP-19"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-21",
+    "CAP-01",
+    "CAP-19"
+   ],
+   "links": [
+    {
+     "from": "Primary action",
+     "to": "12:6799",
+     "toCode": "P2P.4.2 — default"
+    }
+   ],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "12:6799",
+   "annotation": "12:7078",
+   "code": "P2P.4.2",
+   "title": "Match a supplier invoice",
+   "state": "default",
+   "page": "08 Procure to pay",
+   "flow": "P2P.4 Match a supplier invoice and handle a price difference",
+   "package": "accounts",
+   "route": "/app/finance/supplier-invoices/:id/match",
+   "persona": "Emily (Accounts), Claire (Finance Manager)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-21",
+    "CAP-19",
+    "CAP-05"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-21",
+    "CAP-19",
+    "CAP-05"
+   ],
+   "links": [
+    {
+     "from": "Primary action",
+     "to": "12:7113",
+     "toCode": "P2P.4.3 — default"
+    },
+    {
+     "from": "Action / Ask Lakeshore for c",
+     "to": "12:8359",
+     "toCode": "P2P.4.2 — blocked by rule"
+    }
+   ],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "12:7113",
+   "annotation": "12:7297",
+   "code": "P2P.4.3",
+   "title": "Invoice booked",
+   "state": "default",
+   "page": "08 Procure to pay",
+   "flow": "P2P.4 Match a supplier invoice and handle a price difference",
+   "package": "accounts",
+   "route": "/app/finance/supplier-invoices/:id",
+   "persona": "Emily (Accounts), Claire (Finance Manager)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-21",
+    "CAP-05"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-21",
+    "CAP-05"
+   ],
+   "links": [],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "12:7323",
+   "annotation": "12:7523",
+   "code": "P2P.4.2",
+   "title": "Match a supplier invoice",
+   "state": "empty",
+   "page": "08 Procure to pay",
+   "flow": "P2P.4 Match a supplier invoice and handle a price difference",
+   "package": "accounts",
+   "route": "/app/finance/supplier-invoices/:id/match",
+   "persona": "Emily (Accounts), Claire (Finance Manager)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-21",
+    "CAP-19",
+    "CAP-05"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-19",
+    "CAP-05"
+   ],
+   "links": [],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "12:7558",
+   "annotation": "12:7754",
+   "code": "P2P.4.2",
+   "title": "Match a supplier invoice",
+   "state": "loading",
+   "page": "08 Procure to pay",
+   "flow": "P2P.4 Match a supplier invoice and handle a price difference",
+   "package": "accounts",
+   "route": "/app/finance/supplier-invoices/:id/match",
+   "persona": "Emily (Accounts), Claire (Finance Manager)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-21",
+    "CAP-19",
+    "CAP-05"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-19",
+    "CAP-05"
+   ],
+   "links": [],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "12:7789",
+   "annotation": "12:8068",
+   "code": "P2P.4.2",
+   "title": "Match a supplier invoice",
+   "state": "partially filled",
+   "page": "08 Procure to pay",
+   "flow": "P2P.4 Match a supplier invoice and handle a price difference",
+   "package": "accounts",
+   "route": "/app/finance/supplier-invoices/:id/match",
+   "persona": "Emily (Accounts), Claire (Finance Manager)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-21",
+    "CAP-19",
+    "CAP-05"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-21",
+    "CAP-19",
+    "CAP-05"
+   ],
+   "links": [],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "12:8103",
+   "annotation": "12:8324",
+   "code": "P2P.4.2",
+   "title": "Match a supplier invoice",
+   "state": "validation error",
+   "page": "08 Procure to pay",
+   "flow": "P2P.4 Match a supplier invoice and handle a price difference",
+   "package": "accounts",
+   "route": "/app/finance/supplier-invoices/:id/match",
+   "persona": "Emily (Accounts), Claire (Finance Manager)",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-20",
+    "CAP-21",
+    "CAP-19",
+    "CAP-05"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "12:8359",
+   "annotation": "12:8645",
+   "code": "P2P.4.2",
+   "title": "Match a supplier invoice",
+   "state": "blocked by rule",
+   "page": "08 Procure to pay",
+   "flow": "P2P.4 Match a supplier invoice and handle a price difference",
+   "package": "accounts",
+   "route": "/app/finance/supplier-invoices/:id/match",
+   "persona": "Emily (Accounts), Claire (Finance Manager)",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-19",
+    "CAP-21",
+    "CAP-05"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [
+    {
+     "from": "Action / Send to Claire",
+     "to": "12:8997",
+     "toCode": "P2P.4.2 — success"
+    }
+   ],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "12:8680",
+   "annotation": "12:8962",
+   "code": "P2P.4.2",
+   "title": "Match a supplier invoice",
+   "state": "waiting on someone",
+   "page": "08 Procure to pay",
+   "flow": "P2P.4 Match a supplier invoice and handle a price difference",
+   "package": "accounts",
+   "route": "/app/finance/supplier-invoices/:id/match",
+   "persona": "Emily (Accounts), Claire (Finance Manager)",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-05",
+    "CAP-21",
+    "CAP-19"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "12:8997",
+   "annotation": "12:9281",
+   "code": "P2P.4.2",
+   "title": "Match a supplier invoice",
+   "state": "success",
+   "page": "08 Procure to pay",
+   "flow": "P2P.4 Match a supplier invoice and handle a price difference",
+   "package": "accounts",
+   "route": "/app/finance/supplier-invoices/:id/match",
+   "persona": "Emily (Accounts), Claire (Finance Manager)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05",
+    "CAP-19",
+    "CAP-21"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-21",
+    "CAP-19"
+   ],
+   "links": [
+    {
+     "from": "Primary action",
+     "to": "12:7113",
+     "toCode": "P2P.4.3 — default"
+    }
+   ],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "12:9316",
+   "annotation": "12:9602",
+   "code": "P2P.4.2",
+   "title": "Match a supplier invoice",
+   "state": "offline, queued",
+   "page": "08 Procure to pay",
+   "flow": "P2P.4 Match a supplier invoice and handle a price difference",
+   "package": "accounts",
+   "route": "/app/finance/supplier-invoices/:id/match",
+   "persona": "Emily (Accounts), Claire (Finance Manager)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-21",
+    "CAP-19",
+    "CAP-05",
+    "CAP-26"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-21",
+    "CAP-19",
+    "CAP-05"
+   ],
+   "links": [],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "13:6693",
+   "annotation": "13:7028",
+   "code": "P2P.5.1",
+   "title": "Pick invoices to pay",
+   "state": "default",
+   "page": "08 Procure to pay",
+   "flow": "P2P.5 Pay suppliers with two-person control",
+   "package": "accounts",
+   "route": "/app/finance/pay-suppliers",
+   "persona": "Emily prepares, Claire approves",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-16",
+    "CAP-03",
+    "CAP-05",
+    "CAP-07",
+    "CAP-18"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [
+    {
+     "from": "Primary action",
+     "to": "13:7063",
+     "toCode": "P2P.5.2 — default"
+    },
+    {
+     "from": "Action / Currency: all",
+     "to": "13:8561",
+     "toCode": "P2P.5.1 — blocked by rule"
+    }
+   ],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "13:7063",
+   "annotation": "13:7230",
+   "code": "P2P.5.2",
+   "title": "Approve a payment run",
+   "state": "default",
+   "page": "08 Procure to pay",
+   "flow": "P2P.5 Pay suppliers with two-person control",
+   "package": "accounts",
+   "route": "/app/finance/pay-suppliers/:runId/approve",
+   "persona": "Emily prepares, Claire approves",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-16",
+    "CAP-05",
+    "CAP-06",
+    "CAP-07"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [
+    {
+     "from": "Primary action",
+     "to": "13:7256",
+     "toCode": "P2P.5.3 — default"
+    }
+   ],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "13:7256",
+   "annotation": "13:7422",
+   "code": "P2P.5.3",
+   "title": "Payments released",
+   "state": "default",
+   "page": "08 Procure to pay",
+   "flow": "P2P.5 Pay suppliers with two-person control",
+   "package": "accounts",
+   "route": "/app/finance/pay-suppliers/:runId",
+   "persona": "Emily prepares, Claire approves",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-16"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "13:7448",
+   "annotation": "13:7658",
+   "code": "P2P.5.1",
+   "title": "Pick invoices to pay",
+   "state": "empty",
+   "page": "08 Procure to pay",
+   "flow": "P2P.5 Pay suppliers with two-person control",
+   "package": "accounts",
+   "route": "/app/finance/pay-suppliers",
+   "persona": "Emily prepares, Claire approves",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-16",
+    "CAP-03",
+    "CAP-05",
+    "CAP-07",
+    "CAP-18"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "13:7693",
+   "annotation": "13:7882",
+   "code": "P2P.5.1",
+   "title": "Pick invoices to pay",
+   "state": "loading",
+   "page": "08 Procure to pay",
+   "flow": "P2P.5 Pay suppliers with two-person control",
+   "package": "accounts",
+   "route": "/app/finance/pay-suppliers",
+   "persona": "Emily prepares, Claire approves",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-16",
+    "CAP-03",
+    "CAP-05",
+    "CAP-07",
+    "CAP-18"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "13:7917",
+   "annotation": "13:8247",
+   "code": "P2P.5.1",
+   "title": "Pick invoices to pay",
+   "state": "partially filled",
+   "page": "08 Procure to pay",
+   "flow": "P2P.5 Pay suppliers with two-person control",
+   "package": "accounts",
+   "route": "/app/finance/pay-suppliers",
+   "persona": "Emily prepares, Claire approves",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-16",
+    "CAP-03",
+    "CAP-05",
+    "CAP-07",
+    "CAP-18"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "13:8282",
+   "annotation": "13:8526",
+   "code": "P2P.5.1",
+   "title": "Pick invoices to pay",
+   "state": "validation error",
+   "page": "08 Procure to pay",
+   "flow": "P2P.5 Pay suppliers with two-person control",
+   "package": "accounts",
+   "route": "/app/finance/pay-suppliers",
+   "persona": "Emily prepares, Claire approves",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-16",
+    "CAP-03",
+    "CAP-05",
+    "CAP-07",
+    "CAP-18"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "13:8561",
+   "annotation": "13:8898",
+   "code": "P2P.5.1",
+   "title": "Pick invoices to pay",
+   "state": "blocked by rule",
+   "page": "08 Procure to pay",
+   "flow": "P2P.5 Pay suppliers with two-person control",
+   "package": "accounts",
+   "route": "/app/finance/pay-suppliers",
+   "persona": "Emily prepares, Claire approves",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-16",
+    "CAP-03",
+    "CAP-05",
+    "CAP-07",
+    "CAP-18"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [
+    {
+     "from": "Action / Ask for an override",
+     "to": "13:9301",
+     "toCode": "P2P.5.1 — success"
+    }
+   ],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "13:8933",
+   "annotation": "13:9266",
+   "code": "P2P.5.1",
+   "title": "Pick invoices to pay",
+   "state": "waiting on someone",
+   "page": "08 Procure to pay",
+   "flow": "P2P.5 Pay suppliers with two-person control",
+   "package": "accounts",
+   "route": "/app/finance/pay-suppliers",
+   "persona": "Emily prepares, Claire approves",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-16",
+    "CAP-03",
+    "CAP-05",
+    "CAP-07",
+    "CAP-18"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "13:9301",
+   "annotation": "13:9636",
+   "code": "P2P.5.1",
+   "title": "Pick invoices to pay",
+   "state": "success",
+   "page": "08 Procure to pay",
+   "flow": "P2P.5 Pay suppliers with two-person control",
+   "package": "accounts",
+   "route": "/app/finance/pay-suppliers",
+   "persona": "Emily prepares, Claire approves",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-16",
+    "CAP-03",
+    "CAP-05",
+    "CAP-07",
+    "CAP-18"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [
+    {
+     "from": "Primary action",
+     "to": "13:7063",
+     "toCode": "P2P.5.2 — default"
+    }
+   ],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "13:9671",
+   "annotation": "13:10008",
+   "code": "P2P.5.1",
+   "title": "Pick invoices to pay",
+   "state": "offline, queued",
+   "page": "08 Procure to pay",
+   "flow": "P2P.5 Pay suppliers with two-person control",
+   "package": "accounts",
+   "route": "/app/finance/pay-suppliers",
+   "persona": "Emily prepares, Claire approves",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-16",
+    "CAP-03",
+    "CAP-05",
+    "CAP-07",
+    "CAP-18"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "13:10051",
+   "annotation": "13:10284",
+   "code": "P2P.6.1",
+   "title": "Verify a supplier bank change",
+   "state": "default",
+   "page": "08 Procure to pay",
+   "flow": "P2P.6 Verify a supplier bank change before anyone is paid",
+   "package": "buying",
+   "route": "/app/buying/suppliers/:id/bank-change",
+   "persona": "Claire",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-18",
+    "CAP-07"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [
+    {
+     "from": "Action / Reject change",
+     "to": "13:10551",
+     "toCode": "P2P.6.1 — blocked by rule"
+    }
+   ],
+   "backendDocs": [
+    "buying.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "13:10319",
+   "annotation": "13:10516",
+   "code": "P2P.6.1",
+   "title": "Verify a supplier bank change",
+   "state": "validation error",
+   "page": "08 Procure to pay",
+   "flow": "P2P.6 Verify a supplier bank change before anyone is paid",
+   "package": "buying",
+   "route": "/app/buying/suppliers/:id/bank-change",
+   "persona": "Claire",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-18",
+    "CAP-07"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "buying.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "13:10551",
+   "annotation": "13:10791",
+   "code": "P2P.6.1",
+   "title": "Verify a supplier bank change",
+   "state": "blocked by rule",
+   "page": "08 Procure to pay",
+   "flow": "P2P.6 Verify a supplier bank change before anyone is paid",
+   "package": "buying",
+   "route": "/app/buying/suppliers/:id/bank-change",
+   "persona": "Claire",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-18",
+    "CAP-07"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [
+    {
+     "from": "Action / Reassign to another",
+     "to": "13:10826",
+     "toCode": "P2P.6.1 — success"
+    }
+   ],
+   "backendDocs": [
+    "buying.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "13:10826",
+   "annotation": "13:11068",
+   "code": "P2P.6.1",
+   "title": "Verify a supplier bank change",
+   "state": "success",
+   "page": "08 Procure to pay",
+   "flow": "P2P.6 Verify a supplier bank change before anyone is paid",
+   "package": "buying",
+   "route": "/app/buying/suppliers/:id/bank-change",
+   "persona": "Claire",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-18",
+    "CAP-07"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "buying.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "13:11108",
+   "annotation": "13:11301",
+   "code": "P2P.7.1",
+   "title": "Return goods to a supplier",
+   "state": "default",
+   "page": "08 Procure to pay",
+   "flow": "P2P.7 Return goods and get the credit",
+   "package": "stock",
+   "route": "/app/stock/returns/new",
+   "persona": "Jordan, Emily",
+   "viewport": "1440x900",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "shared/stock.ts",
+   "heldBack": [],
+   "links": [
+    {
+     "from": "Primary action",
+     "to": "13:11330",
+     "toCode": "P2P.7.2 — default"
+    }
+   ],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "13:11330",
+   "annotation": "13:11490",
+   "code": "P2P.7.2",
+   "title": "Book the supplier credit",
+   "state": "default",
+   "page": "08 Procure to pay",
+   "flow": "P2P.7 Return goods and get the credit",
+   "package": "buying",
+   "route": "/app/buying/supplier-credits/new",
+   "persona": "Jordan, Emily",
+   "viewport": "1440x900",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "buying-posting.service.ts",
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "buying.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "14:5",
+   "annotation": "14:283",
+   "code": "O2C.1.1",
+   "title": "Quote a customer",
+   "state": "default",
+   "page": "09 Order to cash",
+   "flow": "O2C.1 Quote and take an order with a credit check",
+   "package": "selling",
+   "route": "/app/sales/quotes/new",
+   "persona": "Daniel (Sales), Claire (credit)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-01"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-01"
+   ],
+   "links": [
+    {
+     "from": "Primary action",
+     "to": "14:309",
+     "toCode": "O2C.1.2 — default"
+    }
+   ],
+   "backendDocs": [
+    "selling.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "14:309",
+   "annotation": "14:631",
+   "code": "O2C.1.2",
+   "title": "Take a sales order",
+   "state": "default",
+   "page": "09 Order to cash",
+   "flow": "O2C.1 Quote and take an order with a credit check",
+   "package": "selling",
+   "route": "/app/sales/orders/new",
+   "persona": "Daniel (Sales), Claire (credit)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-05"
+   ],
+   "links": [
+    {
+     "from": "Action / Save for later",
+     "to": "14:1974",
+     "toCode": "O2C.1.2 — blocked by rule"
+    },
+    {
+     "from": "Primary action",
+     "to": "14:666",
+     "toCode": "O2C.1.3 — default"
+    }
+   ],
+   "backendDocs": [
+    "selling.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "14:666",
+   "annotation": "14:850",
+   "code": "O2C.1.3",
+   "title": "Order confirmed",
+   "state": "default",
+   "page": "09 Order to cash",
+   "flow": "O2C.1 Quote and take an order with a credit check",
+   "package": "selling",
+   "route": "/app/sales/orders/:id",
+   "persona": "Daniel (Sales), Claire (credit)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-05"
+   ],
+   "links": [],
+   "backendDocs": [
+    "selling.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "14:876",
+   "annotation": "14:1092",
+   "code": "O2C.1.2",
+   "title": "Take a sales order",
+   "state": "empty",
+   "page": "09 Order to cash",
+   "flow": "O2C.1 Quote and take an order with a credit check",
+   "package": "selling",
+   "route": "/app/sales/orders/new",
+   "persona": "Daniel (Sales), Claire (credit)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-05"
+   ],
+   "links": [],
+   "backendDocs": [
+    "selling.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "14:1127",
+   "annotation": "14:1322",
+   "code": "O2C.1.2",
+   "title": "Take a sales order",
+   "state": "loading",
+   "page": "09 Order to cash",
+   "flow": "O2C.1 Quote and take an order with a credit check",
+   "package": "selling",
+   "route": "/app/sales/orders/new",
+   "persona": "Daniel (Sales), Claire (credit)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "selling.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "14:1357",
+   "annotation": "14:1665",
+   "code": "O2C.1.2",
+   "title": "Take a sales order",
+   "state": "partially filled",
+   "page": "09 Order to cash",
+   "flow": "O2C.1 Quote and take an order with a credit check",
+   "package": "selling",
+   "route": "/app/sales/orders/new",
+   "persona": "Daniel (Sales), Claire (credit)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-05"
+   ],
+   "links": [],
+   "backendDocs": [
+    "selling.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "14:1700",
+   "annotation": "14:1939",
+   "code": "O2C.1.2",
+   "title": "Take a sales order",
+   "state": "validation error",
+   "page": "09 Order to cash",
+   "flow": "O2C.1 Quote and take an order with a credit check",
+   "package": "selling",
+   "route": "/app/sales/orders/new",
+   "persona": "Daniel (Sales), Claire (credit)",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-20",
+    "CAP-05"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "selling.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "14:1974",
+   "annotation": "14:2295",
+   "code": "O2C.1.2",
+   "title": "Take a sales order",
+   "state": "blocked by rule",
+   "page": "09 Order to cash",
+   "flow": "O2C.1 Quote and take an order with a credit check",
+   "package": "selling",
+   "route": "/app/sales/orders/new",
+   "persona": "Daniel (Sales), Claire (credit)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-05"
+   ],
+   "links": [
+    {
+     "from": "Action / Ask Claire to appro",
+     "to": "14:2684",
+     "toCode": "O2C.1.2 — success"
+    }
+   ],
+   "backendDocs": [
+    "selling.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "14:2330",
+   "annotation": "14:2649",
+   "code": "O2C.1.2",
+   "title": "Take a sales order",
+   "state": "waiting on someone",
+   "page": "09 Order to cash",
+   "flow": "O2C.1 Quote and take an order with a credit check",
+   "package": "selling",
+   "route": "/app/sales/orders/new",
+   "persona": "Daniel (Sales), Claire (credit)",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-05"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "selling.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "14:2684",
+   "annotation": "14:3002",
+   "code": "O2C.1.2",
+   "title": "Take a sales order",
+   "state": "success",
+   "page": "09 Order to cash",
+   "flow": "O2C.1 Quote and take an order with a credit check",
+   "package": "selling",
+   "route": "/app/sales/orders/new",
+   "persona": "Daniel (Sales), Claire (credit)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05",
+    "CAP-25",
+    "CAP-01"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-05"
+   ],
+   "links": [
+    {
+     "from": "Primary action",
+     "to": "14:666",
+     "toCode": "O2C.1.3 — default"
+    }
+   ],
+   "backendDocs": [
+    "selling.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "14:3037",
+   "annotation": "14:3354",
+   "code": "O2C.1.2",
+   "title": "Take a sales order",
+   "state": "offline, queued",
+   "page": "09 Order to cash",
+   "flow": "O2C.1 Quote and take an order with a credit check",
+   "package": "selling",
+   "route": "/app/sales/orders/new",
+   "persona": "Daniel (Sales), Claire (credit)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05",
+    "CAP-26"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-05"
+   ],
+   "links": [],
+   "backendDocs": [
+    "selling.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "14:3397",
+   "annotation": "14:3660",
+   "code": "O2C.2.1",
+   "title": "Pick an order",
+   "state": "default",
+   "page": "09 Order to cash",
+   "flow": "O2C.2 Pick, pack and dispatch",
+   "package": "stock-operations",
+   "route": "/app/stock/pick/:id",
+   "persona": "Jordan (Warehouse)",
+   "viewport": "1440x900",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "pick-list.service.ts",
+   "heldBack": [],
+   "links": [
+    {
+     "from": "Action / Print pick list",
+     "to": "14:4933",
+     "toCode": "O2C.2.1 — blocked by rule"
+    },
+    {
+     "from": "Primary action",
+     "to": "14:3695",
+     "toCode": "O2C.2.2 — default"
+    }
+   ],
+   "backendDocs": [
+    "stock-operations.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "14:3695",
+   "annotation": "14:3906",
+   "code": "O2C.2.2",
+   "title": "Dispatch to the customer",
+   "state": "default",
+   "page": "09 Order to cash",
+   "flow": "O2C.2 Pick, pack and dispatch",
+   "package": "stock-operations",
+   "route": "/app/stock/dispatch/:id",
+   "persona": "Jordan (Warehouse)",
+   "viewport": "1440x900",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "selling-posting.service.ts",
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "stock-operations.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "14:3938",
+   "annotation": "14:4138",
+   "code": "O2C.2.1",
+   "title": "Pick an order",
+   "state": "empty",
+   "page": "09 Order to cash",
+   "flow": "O2C.2 Pick, pack and dispatch",
+   "package": "stock-operations",
+   "route": "/app/stock/pick/:id",
+   "persona": "Jordan (Warehouse)",
+   "viewport": "1440x900",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "pick-list.service.ts",
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "stock-operations.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "14:4173",
+   "annotation": "14:4365",
+   "code": "O2C.2.1",
+   "title": "Pick an order",
+   "state": "loading",
+   "page": "09 Order to cash",
+   "flow": "O2C.2 Pick, pack and dispatch",
+   "package": "stock-operations",
+   "route": "/app/stock/pick/:id",
+   "persona": "Jordan (Warehouse)",
+   "viewport": "1440x900",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "pick-list.service.ts",
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "stock-operations.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "14:4400",
+   "annotation": "14:4644",
+   "code": "O2C.2.1",
+   "title": "Pick an order",
+   "state": "partially filled",
+   "page": "09 Order to cash",
+   "flow": "O2C.2 Pick, pack and dispatch",
+   "package": "stock-operations",
+   "route": "/app/stock/pick/:id",
+   "persona": "Jordan (Warehouse)",
+   "viewport": "1440x900",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "pick-list.service.ts",
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "stock-operations.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "14:4679",
+   "annotation": "14:4898",
+   "code": "O2C.2.1",
+   "title": "Pick an order",
+   "state": "validation error",
+   "page": "09 Order to cash",
+   "flow": "O2C.2 Pick, pack and dispatch",
+   "package": "stock-operations",
+   "route": "/app/stock/pick/:id",
+   "persona": "Jordan (Warehouse)",
+   "viewport": "1440x900",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "pick-list.service.ts",
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "stock-operations.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "14:4933",
+   "annotation": "14:5184",
+   "code": "O2C.2.1",
+   "title": "Pick an order",
+   "state": "blocked by rule",
+   "page": "09 Order to cash",
+   "flow": "O2C.2 Pick, pack and dispatch",
+   "package": "stock-operations",
+   "route": "/app/stock/pick/:id",
+   "persona": "Jordan (Warehouse)",
+   "viewport": "1440x900",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "pick-list.service.ts",
+   "heldBack": [],
+   "links": [
+    {
+     "from": "Action / Short pick 160",
+     "to": "14:5501",
+     "toCode": "O2C.2.1 — success"
+    }
+   ],
+   "backendDocs": [
+    "stock-operations.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "14:5219",
+   "annotation": "14:5466",
+   "code": "O2C.2.1",
+   "title": "Pick an order",
+   "state": "waiting on someone",
+   "page": "09 Order to cash",
+   "flow": "O2C.2 Pick, pack and dispatch",
+   "package": "stock-operations",
+   "route": "/app/stock/pick/:id",
+   "persona": "Jordan (Warehouse)",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-05"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "stock-operations.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "14:5501",
+   "annotation": "14:5750",
+   "code": "O2C.2.1",
+   "title": "Pick an order",
+   "state": "success",
+   "page": "09 Order to cash",
+   "flow": "O2C.2 Pick, pack and dispatch",
+   "package": "stock-operations",
+   "route": "/app/stock/pick/:id",
+   "persona": "Jordan (Warehouse)",
+   "viewport": "1440x900",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "pick-list.service.ts",
+   "heldBack": [],
+   "links": [
+    {
+     "from": "Primary action",
+     "to": "14:3695",
+     "toCode": "O2C.2.2 — default"
+    }
+   ],
+   "backendDocs": [
+    "stock-operations.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "14:5785",
+   "annotation": "14:6036",
+   "code": "O2C.2.1",
+   "title": "Pick an order",
+   "state": "offline, queued",
+   "page": "09 Order to cash",
+   "flow": "O2C.2 Pick, pack and dispatch",
+   "package": "stock-operations",
+   "route": "/app/stock/pick/:id",
+   "persona": "Jordan (Warehouse)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-26"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "stock-operations.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "15:3160",
+   "annotation": "15:3380",
+   "code": "O2C.3.1",
+   "title": "Invoice what was dispatched",
+   "state": "default",
+   "page": "09 Order to cash",
+   "flow": "O2C.3 Invoice what was dispatched",
+   "package": "selling",
+   "route": "/app/sales/ready-to-invoice",
+   "persona": "Grace (Sales Manager / billing)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-58"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-58"
+   ],
+   "links": [
+    {
+     "from": "Primary action",
+     "to": "15:3406",
+     "toCode": "O2C.3.2 — default"
+    }
+   ],
+   "backendDocs": [
+    "selling.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "15:3406",
+   "annotation": "15:3606",
+   "code": "O2C.3.2",
+   "title": "Send a customer invoice",
+   "state": "default",
+   "page": "09 Order to cash",
+   "flow": "O2C.3 Invoice what was dispatched",
+   "package": "selling",
+   "route": "/app/sales/invoices/new",
+   "persona": "Grace (Sales Manager / billing)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-01"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-01"
+   ],
+   "links": [
+    {
+     "from": "Action / Preview PDF",
+     "to": "15:4536",
+     "toCode": "O2C.3.2 — blocked by rule"
+    }
+   ],
+   "backendDocs": [
+    "selling.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "15:3638",
+   "annotation": "15:3821",
+   "code": "O2C.3.2",
+   "title": "Send a customer invoice",
+   "state": "empty",
+   "page": "09 Order to cash",
+   "flow": "O2C.3 Invoice what was dispatched",
+   "package": "selling",
+   "route": "/app/sales/invoices/new",
+   "persona": "Grace (Sales Manager / billing)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-01"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-01"
+   ],
+   "links": [],
+   "backendDocs": [
+    "selling.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "15:3853",
+   "annotation": "15:4040",
+   "code": "O2C.3.2",
+   "title": "Send a customer invoice",
+   "state": "loading",
+   "page": "09 Order to cash",
+   "flow": "O2C.3 Invoice what was dispatched",
+   "package": "selling",
+   "route": "/app/sales/invoices/new",
+   "persona": "Grace (Sales Manager / billing)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-01"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-01"
+   ],
+   "links": [],
+   "backendDocs": [
+    "selling.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "15:4072",
+   "annotation": "15:4270",
+   "code": "O2C.3.2",
+   "title": "Send a customer invoice",
+   "state": "partially filled",
+   "page": "09 Order to cash",
+   "flow": "O2C.3 Invoice what was dispatched",
+   "package": "selling",
+   "route": "/app/sales/invoices/new",
+   "persona": "Grace (Sales Manager / billing)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-01"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-01"
+   ],
+   "links": [],
+   "backendDocs": [
+    "selling.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "15:4302",
+   "annotation": "15:4504",
+   "code": "O2C.3.2",
+   "title": "Send a customer invoice",
+   "state": "validation error",
+   "page": "09 Order to cash",
+   "flow": "O2C.3 Invoice what was dispatched",
+   "package": "selling",
+   "route": "/app/sales/invoices/new",
+   "persona": "Grace (Sales Manager / billing)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-01"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-01"
+   ],
+   "links": [],
+   "backendDocs": [
+    "selling.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "15:4536",
+   "annotation": "15:4745",
+   "code": "O2C.3.2",
+   "title": "Send a customer invoice",
+   "state": "blocked by rule",
+   "page": "09 Order to cash",
+   "flow": "O2C.3 Invoice what was dispatched",
+   "package": "selling",
+   "route": "/app/sales/invoices/new",
+   "persona": "Grace (Sales Manager / billing)",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-58",
+    "CAP-01"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [
+    {
+     "from": "Action / Ask for an override",
+     "to": "15:5014",
+     "toCode": "O2C.3.2 — success"
+    }
+   ],
+   "backendDocs": [
+    "selling.md",
+    "payment-terms.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "15:4777",
+   "annotation": "15:4982",
+   "code": "O2C.3.2",
+   "title": "Send a customer invoice",
+   "state": "waiting on someone",
+   "page": "09 Order to cash",
+   "flow": "O2C.3 Invoice what was dispatched",
+   "package": "selling",
+   "route": "/app/sales/invoices/new",
+   "persona": "Grace (Sales Manager / billing)",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-05",
+    "CAP-58",
+    "CAP-01"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "selling.md",
+    "payment-terms.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "15:5014",
+   "annotation": "15:5221",
+   "code": "O2C.3.2",
+   "title": "Send a customer invoice",
+   "state": "success",
+   "page": "09 Order to cash",
+   "flow": "O2C.3 Invoice what was dispatched",
+   "package": "selling",
+   "route": "/app/sales/invoices/new",
+   "persona": "Grace (Sales Manager / billing)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-01"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-01"
+   ],
+   "links": [],
+   "backendDocs": [
+    "selling.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "15:5253",
+   "annotation": "15:5458",
+   "code": "O2C.3.2",
+   "title": "Send a customer invoice",
+   "state": "offline, queued",
+   "page": "09 Order to cash",
+   "flow": "O2C.3 Invoice what was dispatched",
+   "package": "selling",
+   "route": "/app/sales/invoices/new",
+   "persona": "Grace (Sales Manager / billing)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-01",
+    "CAP-26"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-01"
+   ],
+   "links": [],
+   "backendDocs": [
+    "selling.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "15:5496",
+   "annotation": "15:5722",
+   "code": "O2C.4.1",
+   "title": "Collect what is owed",
+   "state": "default",
+   "page": "09 Order to cash",
+   "flow": "O2C.4 Collect what is owed",
+   "package": "accounts",
+   "route": "/app/finance/collect",
+   "persona": "Emily (Accounts)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-17",
+    "CAP-01",
+    "CAP-03"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-17",
+    "CAP-01",
+    "CAP-03"
+   ],
+   "links": [
+    {
+     "from": "Action / Record a payment",
+     "to": "15:6208",
+     "toCode": "O2C.4.1 — blocked by rule"
+    }
+   ],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "15:5754",
+   "annotation": "15:5911",
+   "code": "O2C.4.1",
+   "title": "Collect what is owed",
+   "state": "empty",
+   "page": "09 Order to cash",
+   "flow": "O2C.4 Collect what is owed",
+   "package": "accounts",
+   "route": "/app/finance/collect",
+   "persona": "Emily (Accounts)",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-17",
+    "CAP-01",
+    "CAP-03"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-17",
+    "CAP-01"
+   ],
+   "links": [],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "15:5943",
+   "annotation": "15:6176",
+   "code": "O2C.4.1",
+   "title": "Collect what is owed",
+   "state": "validation error",
+   "page": "09 Order to cash",
+   "flow": "O2C.4 Collect what is owed",
+   "package": "accounts",
+   "route": "/app/finance/collect",
+   "persona": "Emily (Accounts)",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-17",
+    "CAP-01",
+    "CAP-03"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "15:6208",
+   "annotation": "15:6445",
+   "code": "O2C.4.1",
+   "title": "Collect what is owed",
+   "state": "blocked by rule",
+   "page": "09 Order to cash",
+   "flow": "O2C.4 Collect what is owed",
+   "package": "accounts",
+   "route": "/app/finance/collect",
+   "persona": "Emily (Accounts)",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-17",
+    "CAP-01",
+    "CAP-03"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [
+    {
+     "from": "Action / Ask for an override",
+     "to": "15:6477",
+     "toCode": "O2C.4.1 — success"
+    }
+   ],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "15:6477",
+   "annotation": "15:6712",
+   "code": "O2C.4.1",
+   "title": "Collect what is owed",
+   "state": "success",
+   "page": "09 Order to cash",
+   "flow": "O2C.4 Collect what is owed",
+   "package": "accounts",
+   "route": "/app/finance/collect",
+   "persona": "Emily (Accounts)",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-17",
+    "CAP-01",
+    "CAP-03"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "15:6749",
+   "annotation": "15:6940",
+   "code": "O2C.5.1",
+   "title": "Take back goods and credit the customer",
+   "state": "default",
+   "page": "09 Order to cash",
+   "flow": "O2C.5 Returns and credit notes",
+   "package": "selling",
+   "route": "/app/sales/returns/new",
+   "persona": "",
+   "viewport": "1440x900",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "selling-posting.service.ts",
+   "heldBack": [],
+   "links": [
+    {
+     "from": "Primary action",
+     "to": "15:6969",
+     "toCode": "O2C.5.2 — default"
+    }
+   ],
+   "backendDocs": [
+    "selling.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "15:6969",
+   "annotation": "15:7116",
+   "code": "O2C.5.2",
+   "title": "Credit issued",
+   "state": "default",
+   "page": "09 Order to cash",
+   "flow": "O2C.5 Returns and credit notes",
+   "package": "selling",
+   "route": "/app/sales/credits/:id",
+   "persona": "",
+   "viewport": "1440x900",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "selling-posting.service.ts",
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "selling.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "15:7146",
+   "annotation": "15:7322",
+   "code": "O2C.6.1",
+   "title": "Take an order in the US company",
+   "state": "default",
+   "page": "09 Order to cash",
+   "flow": "O2C.6 Same job, US company and US$",
+   "package": "selling",
+   "route": "/app/sales/orders/new",
+   "persona": "",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-27"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-27"
+   ],
+   "links": [],
+   "backendDocs": [
+    "selling.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "16:5",
+   "annotation": "16:248",
+   "code": "INV.1.1",
+   "title": "Move stock",
+   "state": "default",
+   "page": "10 Inventory and warehouse",
+   "flow": "INV.1 Move stock between places",
+   "package": "stock",
+   "route": "/app/stock/move",
+   "persona": "Jordan",
+   "viewport": "1440x900",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "stock-documents.service.ts",
+   "heldBack": [],
+   "links": [
+    {
+     "from": "Action / Save for later",
+     "to": "16:1177",
+     "toCode": "INV.1.1 — blocked by rule"
+    }
+   ],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "16:283",
+   "annotation": "16:454",
+   "code": "INV.1.1",
+   "title": "Move stock",
+   "state": "empty",
+   "page": "10 Inventory and warehouse",
+   "flow": "INV.1 Move stock between places",
+   "package": "stock",
+   "route": "/app/stock/move",
+   "persona": "Jordan",
+   "viewport": "1440x900",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "stock-documents.service.ts",
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "16:489",
+   "annotation": "16:662",
+   "code": "INV.1.1",
+   "title": "Move stock",
+   "state": "loading",
+   "page": "10 Inventory and warehouse",
+   "flow": "INV.1 Move stock between places",
+   "package": "stock",
+   "route": "/app/stock/move",
+   "persona": "Jordan",
+   "viewport": "1440x900",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "stock-documents.service.ts",
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "16:697",
+   "annotation": "16:908",
+   "code": "INV.1.1",
+   "title": "Move stock",
+   "state": "partially filled",
+   "page": "10 Inventory and warehouse",
+   "flow": "INV.1 Move stock between places",
+   "package": "stock",
+   "route": "/app/stock/move",
+   "persona": "Jordan",
+   "viewport": "1440x900",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "stock-documents.service.ts",
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "16:943",
+   "annotation": "16:1142",
+   "code": "INV.1.1",
+   "title": "Move stock",
+   "state": "validation error",
+   "page": "10 Inventory and warehouse",
+   "flow": "INV.1 Move stock between places",
+   "package": "stock",
+   "route": "/app/stock/move",
+   "persona": "Jordan",
+   "viewport": "1440x900",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "stock-documents.service.ts",
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "16:1177",
+   "annotation": "16:1401",
+   "code": "INV.1.1",
+   "title": "Move stock",
+   "state": "blocked by rule",
+   "page": "10 Inventory and warehouse",
+   "flow": "INV.1 Move stock between places",
+   "package": "stock",
+   "route": "/app/stock/move",
+   "persona": "Jordan",
+   "viewport": "1440x900",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "stock-documents.service.ts",
+   "heldBack": [],
+   "links": [
+    {
+     "from": "Action / Move 12 instead",
+     "to": "16:1693",
+     "toCode": "INV.1.1 — success"
+    }
+   ],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "16:1436",
+   "annotation": "16:1658",
+   "code": "INV.1.1",
+   "title": "Move stock",
+   "state": "waiting on someone",
+   "page": "10 Inventory and warehouse",
+   "flow": "INV.1 Move stock between places",
+   "package": "stock",
+   "route": "/app/stock/move",
+   "persona": "Jordan",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-05"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "16:1693",
+   "annotation": "16:1915",
+   "code": "INV.1.1",
+   "title": "Move stock",
+   "state": "success",
+   "page": "10 Inventory and warehouse",
+   "flow": "INV.1 Move stock between places",
+   "package": "stock",
+   "route": "/app/stock/move",
+   "persona": "Jordan",
+   "viewport": "1440x900",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "stock-documents.service.ts",
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "16:1950",
+   "annotation": "16:2170",
+   "code": "INV.1.1",
+   "title": "Move stock",
+   "state": "offline, queued",
+   "page": "10 Inventory and warehouse",
+   "flow": "INV.1 Move stock between places",
+   "package": "stock",
+   "route": "/app/stock/move",
+   "persona": "Jordan",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-26"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "16:2210",
+   "annotation": "16:2436",
+   "code": "INV.2.1",
+   "title": "Count stock",
+   "state": "default",
+   "page": "10 Inventory and warehouse",
+   "flow": "INV.2 Count stock and approve the difference",
+   "package": "stock",
+   "route": "/app/stock/count",
+   "persona": "Liam (counter), Jordan (Stock Manager), Claire",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05",
+    "CAP-04"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-05",
+    "CAP-04"
+   ],
+   "links": [
+    {
+     "from": "Action / Blind count on",
+     "to": "16:3364",
+     "toCode": "INV.2.1 — blocked by rule"
+    }
+   ],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "16:2471",
+   "annotation": "16:2644",
+   "code": "INV.2.1",
+   "title": "Count stock",
+   "state": "empty",
+   "page": "10 Inventory and warehouse",
+   "flow": "INV.2 Count stock and approve the difference",
+   "package": "stock",
+   "route": "/app/stock/count",
+   "persona": "Liam (counter), Jordan (Stock Manager), Claire",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05",
+    "CAP-04"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-05",
+    "CAP-04"
+   ],
+   "links": [],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "16:2679",
+   "annotation": "16:2851",
+   "code": "INV.2.1",
+   "title": "Count stock",
+   "state": "loading",
+   "page": "10 Inventory and warehouse",
+   "flow": "INV.2 Count stock and approve the difference",
+   "package": "stock",
+   "route": "/app/stock/count",
+   "persona": "Liam (counter), Jordan (Stock Manager), Claire",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05",
+    "CAP-04"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-05",
+    "CAP-04"
+   ],
+   "links": [],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "16:2886",
+   "annotation": "16:3109",
+   "code": "INV.2.1",
+   "title": "Count stock",
+   "state": "partially filled",
+   "page": "10 Inventory and warehouse",
+   "flow": "INV.2 Count stock and approve the difference",
+   "package": "stock",
+   "route": "/app/stock/count",
+   "persona": "Liam (counter), Jordan (Stock Manager), Claire",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05",
+    "CAP-04"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-05",
+    "CAP-04"
+   ],
+   "links": [],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "16:3144",
+   "annotation": "16:3329",
+   "code": "INV.2.1",
+   "title": "Count stock",
+   "state": "validation error",
+   "page": "10 Inventory and warehouse",
+   "flow": "INV.2 Count stock and approve the difference",
+   "package": "stock",
+   "route": "/app/stock/count",
+   "persona": "Liam (counter), Jordan (Stock Manager), Claire",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05",
+    "CAP-04"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-05",
+    "CAP-04"
+   ],
+   "links": [],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "16:3364",
+   "annotation": "16:3598",
+   "code": "INV.2.1",
+   "title": "Count stock",
+   "state": "blocked by rule",
+   "page": "10 Inventory and warehouse",
+   "flow": "INV.2 Count stock and approve the difference",
+   "package": "stock",
+   "route": "/app/stock/count",
+   "persona": "Liam (counter), Jordan (Stock Manager), Claire",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-24",
+    "CAP-05",
+    "CAP-04"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [
+    {
+     "from": "Action / Ask for an override",
+     "to": "16:3898",
+     "toCode": "INV.2.1 — success"
+    }
+   ],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "16:3633",
+   "annotation": "16:3863",
+   "code": "INV.2.1",
+   "title": "Count stock",
+   "state": "waiting on someone",
+   "page": "10 Inventory and warehouse",
+   "flow": "INV.2 Count stock and approve the difference",
+   "package": "stock",
+   "route": "/app/stock/count",
+   "persona": "Liam (counter), Jordan (Stock Manager), Claire",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-05",
+    "CAP-07",
+    "CAP-04"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "16:3898",
+   "annotation": "16:4130",
+   "code": "INV.2.1",
+   "title": "Count stock",
+   "state": "success",
+   "page": "10 Inventory and warehouse",
+   "flow": "INV.2 Count stock and approve the difference",
+   "package": "stock",
+   "route": "/app/stock/count",
+   "persona": "Liam (counter), Jordan (Stock Manager), Claire",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05",
+    "CAP-04"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-05",
+    "CAP-04"
+   ],
+   "links": [],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "16:4165",
+   "annotation": "16:4395",
+   "code": "INV.2.1",
+   "title": "Count stock",
+   "state": "offline, queued",
+   "page": "10 Inventory and warehouse",
+   "flow": "INV.2 Count stock and approve the difference",
+   "package": "stock",
+   "route": "/app/stock/count",
+   "persona": "Liam (counter), Jordan (Stock Manager), Claire",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05",
+    "CAP-04",
+    "CAP-26"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-05",
+    "CAP-04"
+   ],
+   "links": [],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "16:4435",
+   "annotation": "16:4666",
+   "code": "INV.3.1",
+   "title": "Review reorder suggestions",
+   "state": "default",
+   "page": "10 Inventory and warehouse",
+   "flow": "INV.3 Reorder before you run out",
+   "package": "stock",
+   "route": "/app/stock/reorder",
+   "persona": "Jordan (Stock Manager)",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-12"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "16:4695",
+   "annotation": "16:4897",
+   "code": "INV.4.1",
+   "title": "Trace a batch or serial",
+   "state": "default",
+   "page": "10 Inventory and warehouse",
+   "flow": "INV.4 Trace a batch, watch valuation updates",
+   "package": "stock",
+   "route": "/app/stock/trace",
+   "persona": "",
+   "viewport": "1440x900",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "stock-reports.service.ts",
+   "heldBack": [],
+   "links": [
+    {
+     "from": "Primary action",
+     "to": "16:4923",
+     "toCode": "INV.4.2 — default"
+    }
+   ],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "16:4923",
+   "annotation": "16:5110",
+   "code": "INV.4.2",
+   "title": "See valuation updates",
+   "state": "default",
+   "page": "10 Inventory and warehouse",
+   "flow": "INV.4 Trace a batch, watch valuation updates",
+   "package": "stock",
+   "route": "/app/stock/valuation-updates",
+   "persona": "",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-15"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "17:5",
+   "annotation": "17:280",
+   "code": "R2R.1.1",
+   "title": "Match bank lines",
+   "state": "default",
+   "page": "11 Record to report and month end",
+   "flow": "R2R.1 Match bank lines",
+   "package": "accounts",
+   "route": "/app/finance/bank-matching",
+   "persona": "Emily",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-22"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-22"
+   ],
+   "links": [
+    {
+     "from": "Action / Rules",
+     "to": "17:1204",
+     "toCode": "R2R.1.1 — blocked by rule"
+    }
+   ],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "17:315",
+   "annotation": "17:478",
+   "code": "R2R.1.1",
+   "title": "Match bank lines",
+   "state": "empty",
+   "page": "11 Record to report and month end",
+   "flow": "R2R.1 Match bank lines",
+   "package": "accounts",
+   "route": "/app/finance/bank-matching",
+   "persona": "Emily",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-22"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-22"
+   ],
+   "links": [],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "17:513",
+   "annotation": "17:678",
+   "code": "R2R.1.1",
+   "title": "Match bank lines",
+   "state": "loading",
+   "page": "11 Record to report and month end",
+   "flow": "R2R.1 Match bank lines",
+   "package": "accounts",
+   "route": "/app/finance/bank-matching",
+   "persona": "Emily",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-22"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "17:713",
+   "annotation": "17:954",
+   "code": "R2R.1.1",
+   "title": "Match bank lines",
+   "state": "partially filled",
+   "page": "11 Record to report and month end",
+   "flow": "R2R.1 Match bank lines",
+   "package": "accounts",
+   "route": "/app/finance/bank-matching",
+   "persona": "Emily",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-22"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-22"
+   ],
+   "links": [],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "17:989",
+   "annotation": "17:1169",
+   "code": "R2R.1.1",
+   "title": "Match bank lines",
+   "state": "validation error",
+   "page": "11 Record to report and month end",
+   "flow": "R2R.1 Match bank lines",
+   "package": "accounts",
+   "route": "/app/finance/bank-matching",
+   "persona": "Emily",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-22"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "17:1204",
+   "annotation": "17:1454",
+   "code": "R2R.1.1",
+   "title": "Match bank lines",
+   "state": "blocked by rule",
+   "page": "11 Record to report and month end",
+   "flow": "R2R.1 Match bank lines",
+   "package": "accounts",
+   "route": "/app/finance/bank-matching",
+   "persona": "Emily",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-22"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-22"
+   ],
+   "links": [
+    {
+     "from": "Action / Ask for an override",
+     "to": "17:1772",
+     "toCode": "R2R.1.1 — success"
+    }
+   ],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "17:1489",
+   "annotation": "17:1737",
+   "code": "R2R.1.1",
+   "title": "Match bank lines",
+   "state": "waiting on someone",
+   "page": "11 Record to report and month end",
+   "flow": "R2R.1 Match bank lines",
+   "package": "accounts",
+   "route": "/app/finance/bank-matching",
+   "persona": "Emily",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-05",
+    "CAP-22"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "17:1772",
+   "annotation": "17:2019",
+   "code": "R2R.1.1",
+   "title": "Match bank lines",
+   "state": "success",
+   "page": "11 Record to report and month end",
+   "flow": "R2R.1 Match bank lines",
+   "package": "accounts",
+   "route": "/app/finance/bank-matching",
+   "persona": "Emily",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-22"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-22"
+   ],
+   "links": [],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "17:2054",
+   "annotation": "17:2304",
+   "code": "R2R.1.1",
+   "title": "Match bank lines",
+   "state": "offline, queued",
+   "page": "11 Record to report and month end",
+   "flow": "R2R.1 Match bank lines",
+   "package": "accounts",
+   "route": "/app/finance/bank-matching",
+   "persona": "Emily",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-22",
+    "CAP-26"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-22"
+   ],
+   "links": [],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "17:2344",
+   "annotation": "17:2559",
+   "code": "R2R.2.1",
+   "title": "Post a journal",
+   "state": "default",
+   "page": "11 Record to report and month end",
+   "flow": "R2R.2 Post a journal with approval",
+   "package": "accounts",
+   "route": "/app/finance/journals/new",
+   "persona": "Emily prepares, Claire approves",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05",
+    "CAP-57"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-05",
+    "CAP-57"
+   ],
+   "links": [
+    {
+     "from": "Action / Reverse on 1 Jan 20",
+     "to": "17:3451",
+     "toCode": "R2R.2.1 — blocked by rule"
+    }
+   ],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "17:2591",
+   "annotation": "17:2756",
+   "code": "R2R.2.1",
+   "title": "Post a journal",
+   "state": "empty",
+   "page": "11 Record to report and month end",
+   "flow": "R2R.2 Post a journal with approval",
+   "package": "accounts",
+   "route": "/app/finance/journals/new",
+   "persona": "Emily prepares, Claire approves",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05",
+    "CAP-57"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-05",
+    "CAP-57"
+   ],
+   "links": [],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "17:2788",
+   "annotation": "17:2952",
+   "code": "R2R.2.1",
+   "title": "Post a journal",
+   "state": "loading",
+   "page": "11 Record to report and month end",
+   "flow": "R2R.2 Post a journal with approval",
+   "package": "accounts",
+   "route": "/app/finance/journals/new",
+   "persona": "Emily prepares, Claire approves",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05",
+    "CAP-57"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-05",
+    "CAP-57"
+   ],
+   "links": [],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "17:2984",
+   "annotation": "17:3197",
+   "code": "R2R.2.1",
+   "title": "Post a journal",
+   "state": "partially filled",
+   "page": "11 Record to report and month end",
+   "flow": "R2R.2 Post a journal with approval",
+   "package": "accounts",
+   "route": "/app/finance/journals/new",
+   "persona": "Emily prepares, Claire approves",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05",
+    "CAP-57"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-05",
+    "CAP-57"
+   ],
+   "links": [],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "17:3229",
+   "annotation": "17:3419",
+   "code": "R2R.2.1",
+   "title": "Post a journal",
+   "state": "validation error",
+   "page": "11 Record to report and month end",
+   "flow": "R2R.2 Post a journal with approval",
+   "package": "accounts",
+   "route": "/app/finance/journals/new",
+   "persona": "Emily prepares, Claire approves",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05",
+    "CAP-57"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-05",
+    "CAP-57"
+   ],
+   "links": [],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "17:3451",
+   "annotation": "17:3671",
+   "code": "R2R.2.1",
+   "title": "Post a journal",
+   "state": "blocked by rule",
+   "page": "11 Record to report and month end",
+   "flow": "R2R.2 Post a journal with approval",
+   "package": "accounts",
+   "route": "/app/finance/journals/new",
+   "persona": "Emily prepares, Claire approves",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-24",
+    "CAP-05",
+    "CAP-57"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [
+    {
+     "from": "Action / Ask for an override",
+     "to": "17:3951",
+     "toCode": "R2R.2.1 — success"
+    }
+   ],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "17:3703",
+   "annotation": "17:3919",
+   "code": "R2R.2.1",
+   "title": "Post a journal",
+   "state": "waiting on someone",
+   "page": "11 Record to report and month end",
+   "flow": "R2R.2 Post a journal with approval",
+   "package": "accounts",
+   "route": "/app/finance/journals/new",
+   "persona": "Emily prepares, Claire approves",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-05",
+    "CAP-07",
+    "CAP-57"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "17:3951",
+   "annotation": "17:4169",
+   "code": "R2R.2.1",
+   "title": "Post a journal",
+   "state": "success",
+   "page": "11 Record to report and month end",
+   "flow": "R2R.2 Post a journal with approval",
+   "package": "accounts",
+   "route": "/app/finance/journals/new",
+   "persona": "Emily prepares, Claire approves",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05",
+    "CAP-57"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "17:4201",
+   "annotation": "17:4421",
+   "code": "R2R.2.1",
+   "title": "Post a journal",
+   "state": "offline, queued",
+   "page": "11 Record to report and month end",
+   "flow": "R2R.2 Post a journal with approval",
+   "package": "accounts",
+   "route": "/app/finance/journals/new",
+   "persona": "Emily prepares, Claire approves",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05",
+    "CAP-57",
+    "CAP-26"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-05",
+    "CAP-57"
+   ],
+   "links": [],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "17:4458",
+   "annotation": "17:4707",
+   "code": "R2R.3.1",
+   "title": "Close the month",
+   "state": "default",
+   "page": "11 Record to report and month end",
+   "flow": "R2R.3 Close the month",
+   "package": "accounts",
+   "route": "/app/finance/close",
+   "persona": "Claire",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-24",
+    "CAP-15",
+    "CAP-03"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [
+    {
+     "from": "Action / Download close pack",
+     "to": "17:5648",
+     "toCode": "R2R.3.1 — blocked by rule"
+    }
+   ],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "17:4742",
+   "annotation": "17:4912",
+   "code": "R2R.3.1",
+   "title": "Close the month",
+   "state": "empty",
+   "page": "11 Record to report and month end",
+   "flow": "R2R.3 Close the month",
+   "package": "accounts",
+   "route": "/app/finance/close",
+   "persona": "Claire",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-24",
+    "CAP-15",
+    "CAP-03"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "17:4947",
+   "annotation": "17:5107",
+   "code": "R2R.3.1",
+   "title": "Close the month",
+   "state": "loading",
+   "page": "11 Record to report and month end",
+   "flow": "R2R.3 Close the month",
+   "package": "accounts",
+   "route": "/app/finance/close",
+   "persona": "Claire",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-24",
+    "CAP-15",
+    "CAP-03"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "17:5142",
+   "annotation": "17:5391",
+   "code": "R2R.3.1",
+   "title": "Close the month",
+   "state": "partially filled",
+   "page": "11 Record to report and month end",
+   "flow": "R2R.3 Close the month",
+   "package": "accounts",
+   "route": "/app/finance/close",
+   "persona": "Claire",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-24",
+    "CAP-15",
+    "CAP-03"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "17:5426",
+   "annotation": "17:5613",
+   "code": "R2R.3.1",
+   "title": "Close the month",
+   "state": "validation error",
+   "page": "11 Record to report and month end",
+   "flow": "R2R.3 Close the month",
+   "package": "accounts",
+   "route": "/app/finance/close",
+   "persona": "Claire",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-24",
+    "CAP-15",
+    "CAP-03"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "17:5648",
+   "annotation": "17:5908",
+   "code": "R2R.3.1",
+   "title": "Close the month",
+   "state": "blocked by rule",
+   "page": "11 Record to report and month end",
+   "flow": "R2R.3 Close the month",
+   "package": "accounts",
+   "route": "/app/finance/close",
+   "persona": "Claire",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-24",
+    "CAP-15",
+    "CAP-03"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [
+    {
+     "from": "Action / See valuation updat",
+     "to": "17:6234",
+     "toCode": "R2R.3.1 — success"
+    }
+   ],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "17:5943",
+   "annotation": "17:6199",
+   "code": "R2R.3.1",
+   "title": "Close the month",
+   "state": "waiting on someone",
+   "page": "11 Record to report and month end",
+   "flow": "R2R.3 Close the month",
+   "package": "accounts",
+   "route": "/app/finance/close",
+   "persona": "Claire",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-24",
+    "CAP-15",
+    "CAP-03"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "17:6234",
+   "annotation": "17:6492",
+   "code": "R2R.3.1",
+   "title": "Close the month",
+   "state": "success",
+   "page": "11 Record to report and month end",
+   "flow": "R2R.3 Close the month",
+   "package": "accounts",
+   "route": "/app/finance/close",
+   "persona": "Claire",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-24",
+    "CAP-15",
+    "CAP-03"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "17:6527",
+   "annotation": "17:6783",
+   "code": "R2R.3.1",
+   "title": "Close the month",
+   "state": "offline, queued",
+   "page": "11 Record to report and month end",
+   "flow": "R2R.3 Close the month",
+   "package": "accounts",
+   "route": "/app/finance/close",
+   "persona": "Claire",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-24",
+    "CAP-15",
+    "CAP-03"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "17:6823",
+   "annotation": "17:7036",
+   "code": "R2R.4.1",
+   "title": "Trace a variance",
+   "state": "default",
+   "page": "11 Record to report and month end",
+   "flow": "R2R.4 Trace a variance to the document",
+   "package": "accounts",
+   "route": "/app/finance/variance",
+   "persona": "Claire",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-10"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "17:7065",
+   "annotation": "17:7255",
+   "code": "R2R.5.1",
+   "title": "Revalue foreign currency balances",
+   "state": "default",
+   "page": "11 Record to report and month end",
+   "flow": "R2R.5 Revalue foreign currency",
+   "package": "accounts",
+   "route": "/app/finance/revalue",
+   "persona": "",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-03"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "accounts.md",
+    "bank-reconciliation.md",
+    "payment-terms.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "25:5",
+   "annotation": "25:244",
+   "code": "MFG.1.1",
+   "title": "Plan what to make",
+   "state": "default",
+   "page": "12 Manufacturing and subcontracting",
+   "flow": "MFG.1 Plan and release production",
+   "package": "manufacturing",
+   "route": "/app/production/plan",
+   "persona": "Priya",
+   "viewport": "1440x900",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "document-handlers.service.ts",
+   "heldBack": [],
+   "links": [
+    {
+     "from": "Primary action",
+     "to": "25:270",
+     "toCode": "MFG.1.2 — default"
+    }
+   ],
+   "backendDocs": [
+    "manufacturing.md",
+    "manufacturing-extended.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "25:270",
+   "annotation": "25:493",
+   "code": "MFG.1.2",
+   "title": "Release a work order",
+   "state": "default",
+   "page": "12 Manufacturing and subcontracting",
+   "flow": "MFG.1 Plan and release production",
+   "package": "manufacturing",
+   "route": "/app/production/work-orders/:id/release",
+   "persona": "Priya",
+   "viewport": "1440x900",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "manufacturing-posting.service.ts",
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "manufacturing.md",
+    "manufacturing-extended.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "25:529",
+   "annotation": "25:745",
+   "code": "MFG.2.1",
+   "title": "Watch the line",
+   "state": "default",
+   "page": "12 Manufacturing and subcontracting",
+   "flow": "MFG.2 Run the line and finish",
+   "package": "manufacturing",
+   "route": "/app/production/shop-floor",
+   "persona": "",
+   "viewport": "1440x900",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "manufacturing-posting.service.ts",
+   "heldBack": [],
+   "links": [
+    {
+     "from": "Primary action",
+     "to": "25:771",
+     "toCode": "MFG.2.2 — default"
+    }
+   ],
+   "backendDocs": [
+    "manufacturing.md",
+    "manufacturing-extended.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "25:771",
+   "annotation": "25:938",
+   "code": "MFG.2.2",
+   "title": "Finish a work order",
+   "state": "default",
+   "page": "12 Manufacturing and subcontracting",
+   "flow": "MFG.2 Run the line and finish",
+   "package": "manufacturing",
+   "route": "/app/production/work-orders/:id/finish",
+   "persona": "",
+   "viewport": "1440x900",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "stock-documents.service.ts",
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "manufacturing.md",
+    "manufacturing-extended.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "25:968",
+   "annotation": "25:1148",
+   "code": "MFG.3.1",
+   "title": "Send work to a subcontractor",
+   "state": "default",
+   "page": "12 Manufacturing and subcontracting",
+   "flow": "MFG.3 Subcontracting",
+   "package": "manufacturing",
+   "route": "/app/production/subcontracting/send",
+   "persona": "",
+   "viewport": "1440x900",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "manufacturing-extended.service.ts",
+   "heldBack": [],
+   "links": [
+    {
+     "from": "Primary action",
+     "to": "25:1177",
+     "toCode": "MFG.3.2 — default"
+    }
+   ],
+   "backendDocs": [
+    "manufacturing.md",
+    "manufacturing-extended.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "25:1177",
+   "annotation": "25:1364",
+   "code": "MFG.3.2",
+   "title": "Receive from the subcontractor",
+   "state": "default",
+   "page": "12 Manufacturing and subcontracting",
+   "flow": "MFG.3 Subcontracting",
+   "package": "manufacturing",
+   "route": "/app/production/subcontracting/receive",
+   "persona": "",
+   "viewport": "1440x900",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "manufacturing-extended.service.ts",
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "manufacturing.md",
+    "manufacturing-extended.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "25:1397",
+   "annotation": "25:1604",
+   "code": "MFG.4.1",
+   "title": "Define how a product is made",
+   "state": "default",
+   "page": "12 Manufacturing and subcontracting",
+   "flow": "MFG.4 Bills of materials and routings",
+   "package": "manufacturing",
+   "route": "/app/production/boms/new",
+   "persona": "",
+   "viewport": "1440x900",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "manufacturing-documents.service.ts",
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "manufacturing.md",
+    "manufacturing-extended.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "26:5",
+   "annotation": "26:256",
+   "code": "FA.1.1",
+   "title": "See the asset register",
+   "state": "default",
+   "page": "13 Fixed assets",
+   "flow": "FA.1 Register and depreciate assets",
+   "package": "assets",
+   "route": "/app/assets",
+   "persona": "Claire",
+   "viewport": "1440x900",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "assets-documents.service.ts",
+   "heldBack": [],
+   "links": [
+    {
+     "from": "Primary action",
+     "to": "26:282",
+     "toCode": "FA.1.2 — default"
+    }
+   ],
+   "backendDocs": [
+    "assets.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "26:282",
+   "annotation": "26:489",
+   "code": "FA.1.2",
+   "title": "Register an asset from a purchase",
+   "state": "default",
+   "page": "13 Fixed assets",
+   "flow": "FA.1 Register and depreciate assets",
+   "package": "assets",
+   "route": "/app/assets/new",
+   "persona": "Claire",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-59"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-59"
+   ],
+   "links": [
+    {
+     "from": "Primary action",
+     "to": "26:518",
+     "toCode": "FA.1.3 — default"
+    }
+   ],
+   "backendDocs": [
+    "assets.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "26:518",
+   "annotation": "26:658",
+   "code": "FA.1.3",
+   "title": "Post depreciation",
+   "state": "default",
+   "page": "13 Fixed assets",
+   "flow": "FA.1 Register and depreciate assets",
+   "package": "assets",
+   "route": "/app/assets/depreciation",
+   "persona": "Claire",
+   "viewport": "1440x900",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "assets.scheduler.ts",
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "assets.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "26:692",
+   "annotation": "26:837",
+   "code": "FA.2.1",
+   "title": "Log a repair",
+   "state": "default",
+   "page": "13 Fixed assets",
+   "flow": "FA.2 Repair, sell or scrap",
+   "package": "assets",
+   "route": "/app/assets/repairs/new",
+   "persona": "",
+   "viewport": "1440x900",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "assets-documents.service.ts",
+   "heldBack": [],
+   "links": [
+    {
+     "from": "Primary action",
+     "to": "26:866",
+     "toCode": "FA.2.2 — default"
+    }
+   ],
+   "backendDocs": [
+    "assets.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "26:866",
+   "annotation": "26:1023",
+   "code": "FA.2.2",
+   "title": "Sell or scrap an asset",
+   "state": "default",
+   "page": "13 Fixed assets",
+   "flow": "FA.2 Repair, sell or scrap",
+   "package": "assets",
+   "route": "/app/assets/:id/dispose",
+   "persona": "",
+   "viewport": "1440x900",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "assets-posting.service.ts",
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "assets.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "26:1056",
+   "annotation": "26:1277",
+   "code": "PRJ.1.1",
+   "title": "Run a project",
+   "state": "default",
+   "page": "14 Projects, time and expenses",
+   "flow": "PRJ.1 Run a project, approve time, bill",
+   "package": "projects",
+   "route": "/app/projects/:id",
+   "persona": "Olivia",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-10"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-10"
+   ],
+   "links": [
+    {
+     "from": "Primary action",
+     "to": "26:1303",
+     "toCode": "PRJ.1.2 — default"
+    }
+   ],
+   "backendDocs": [
+    "projects.md",
+    "projects-extended.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "26:1303",
+   "annotation": "26:1491",
+   "code": "PRJ.1.2",
+   "title": "Approve time",
+   "state": "default",
+   "page": "14 Projects, time and expenses",
+   "flow": "PRJ.1 Run a project, approve time, bill",
+   "package": "projects",
+   "route": "/app/projects/time/approve",
+   "persona": "Olivia",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-05"
+   ],
+   "links": [
+    {
+     "from": "Primary action",
+     "to": "26:1520",
+     "toCode": "PRJ.1.3 — default"
+    }
+   ],
+   "backendDocs": [
+    "projects.md",
+    "projects-extended.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "26:1520",
+   "annotation": "26:1659",
+   "code": "PRJ.1.3",
+   "title": "Bill a project milestone",
+   "state": "default",
+   "page": "14 Projects, time and expenses",
+   "flow": "PRJ.1 Run a project, approve time, bill",
+   "package": "projects",
+   "route": "/app/projects/:id/bill",
+   "persona": "Olivia",
+   "viewport": "1440x900",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "projects.service.ts",
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "projects.md",
+    "projects-extended.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "26:1693",
+   "annotation": "26:1887",
+   "code": "PRJ.2.1",
+   "title": "Approve expense claims",
+   "state": "default",
+   "page": "14 Projects, time and expenses",
+   "flow": "PRJ.2 Approve expense claims",
+   "package": "projects",
+   "route": "/app/projects/expense-claims",
+   "persona": "",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-21",
+    "CAP-62"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-21",
+    "CAP-62"
+   ],
+   "links": [],
+   "backendDocs": [
+    "projects.md",
+    "projects-extended.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "26:1919",
+   "annotation": "26:2132",
+   "code": "CRM.1.1",
+   "title": "Work the pipeline",
+   "state": "default",
+   "page": "15 CRM, support, maintenance and quality",
+   "flow": "CRM.1 Leads and opportunities",
+   "package": "selling",
+   "route": "/app/sales/pipeline",
+   "persona": "",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-13"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "selling.md",
+    "payment-terms.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "26:2161",
+   "annotation": "26:2326",
+   "code": "SUP.1.1",
+   "title": "Resolve a customer issue",
+   "state": "default",
+   "page": "15 CRM, support, maintenance and quality",
+   "flow": "SUP.1 Customer issues and SLA",
+   "package": "selling",
+   "route": "/app/sales/issues",
+   "persona": "",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-30"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "selling.md",
+    "payment-terms.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "26:2355",
+   "annotation": "26:2548",
+   "code": "MNT.1.1",
+   "title": "Plan maintenance",
+   "state": "default",
+   "page": "15 CRM, support, maintenance and quality",
+   "flow": "MNT.1 Maintenance",
+   "package": "assets",
+   "route": "/app/assets/maintenance",
+   "persona": "",
+   "viewport": "1440x900",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "assets/maintenance.ts",
+   "heldBack": [],
+   "links": [
+    {
+     "from": "Primary action",
+     "to": "26:2574",
+     "toCode": "MNT.1.2 — default"
+    }
+   ],
+   "backendDocs": [
+    "assets.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "26:2574",
+   "annotation": "26:2713",
+   "code": "MNT.1.2",
+   "title": "Record a maintenance visit",
+   "state": "default",
+   "page": "15 CRM, support, maintenance and quality",
+   "flow": "MNT.1 Maintenance",
+   "package": "assets",
+   "route": "/app/assets/maintenance/visits/new",
+   "persona": "",
+   "viewport": "1440x900",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "assets/maintenance.ts",
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "assets.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "26:2743",
+   "annotation": "26:2959",
+   "code": "QA.1.1",
+   "title": "Inspect incoming goods",
+   "state": "default",
+   "page": "15 CRM, support, maintenance and quality",
+   "flow": "QA.1 Quality checks and non-conformance",
+   "package": "stock-operations",
+   "route": "/app/stock/quality/inspect",
+   "persona": "",
+   "viewport": "1440x900",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "quality.service.ts",
+   "heldBack": [],
+   "links": [
+    {
+     "from": "Primary action",
+     "to": "26:2988",
+     "toCode": "QA.1.2 — default"
+    }
+   ],
+   "backendDocs": [
+    "stock-operations.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "26:2988",
+   "annotation": "26:3143",
+   "code": "QA.1.2",
+   "title": "Raise a non-conformance",
+   "state": "default",
+   "page": "15 CRM, support, maintenance and quality",
+   "flow": "QA.1 Quality checks and non-conformance",
+   "package": "stock-operations",
+   "route": "/app/stock/quality/non-conformance/new",
+   "persona": "",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-29"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "stock-operations.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "30:5",
+   "annotation": "30:239",
+   "code": "REP.1.1",
+   "title": "Find a report by question",
+   "state": "default",
+   "page": "16 Reports and analytics",
+   "flow": "16 Reports",
+   "package": "reports",
+   "route": "/app/reports",
+   "persona": "",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-11"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-11"
+   ],
+   "links": [],
+   "backendDocs": [
+    "accounts.md",
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "30:265",
+   "annotation": "30:449",
+   "code": "REP.1.2",
+   "title": "Run a report",
+   "state": "default",
+   "page": "16 Reports and analytics",
+   "flow": "16 Reports",
+   "package": "reports",
+   "route": "/app/reports/:slug",
+   "persona": "",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-60",
+    "CAP-02"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-60",
+    "CAP-02"
+   ],
+   "links": [],
+   "backendDocs": [
+    "accounts.md",
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "30:475",
+   "annotation": "30:613",
+   "code": "REP.1.3",
+   "title": "Ask a question in words",
+   "state": "default",
+   "page": "16 Reports and analytics",
+   "flow": "16 Reports",
+   "package": "reports",
+   "route": "/app/reports/ask",
+   "persona": "",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-23"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "accounts.md",
+    "stock.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "27:5",
+   "annotation": "27:200",
+   "code": "SET.1.1",
+   "title": "Set up a company",
+   "state": "default",
+   "page": "17 Setup, admin and migration",
+   "flow": "SET.1 Set up a company",
+   "package": "setup",
+   "route": "/app/settings/company",
+   "persona": "",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-33"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-33"
+   ],
+   "links": [],
+   "backendDocs": [
+    "setup.md",
+    "core.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "27:229",
+   "annotation": "27:406",
+   "code": "SET.2.1",
+   "title": "Give a person access",
+   "state": "default",
+   "page": "17 Setup, admin and migration",
+   "flow": "SET.2 People, roles and authority",
+   "package": "setup",
+   "route": "/app/settings/people",
+   "persona": "",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-07",
+    "CAP-04"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-07",
+    "CAP-04"
+   ],
+   "links": [
+    {
+     "from": "Primary action",
+     "to": "27:432",
+     "toCode": "SET.2.2 — default"
+    }
+   ],
+   "backendDocs": [
+    "setup.md",
+    "core.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "27:432",
+   "annotation": "27:616",
+   "code": "SET.2.2",
+   "title": "Authority schedule",
+   "state": "default",
+   "page": "17 Setup, admin and migration",
+   "flow": "SET.2 People, roles and authority",
+   "package": "setup",
+   "route": "/app/settings/authority",
+   "persona": "",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-06"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "setup.md",
+    "core.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "27:646",
+   "annotation": "27:859",
+   "code": "SET.3.1",
+   "title": "Migrate from the old system",
+   "state": "default",
+   "page": "17 Setup, admin and migration",
+   "flow": "SET.3 Migration",
+   "package": "setup",
+   "route": "/app/settings/migration",
+   "persona": "",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-02"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [
+    {
+     "from": "Primary action",
+     "to": "27:885",
+     "toCode": "SET.3.2 — default"
+    }
+   ],
+   "backendDocs": [
+    "setup.md",
+    "core.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "27:885",
+   "annotation": "27:1071",
+   "code": "SET.3.2",
+   "title": "Import and fix rows",
+   "state": "default",
+   "page": "17 Setup, admin and migration",
+   "flow": "SET.3 Migration",
+   "package": "setup",
+   "route": "/app/settings/migration/import",
+   "persona": "",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-02",
+    "CAP-20"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "setup.md",
+    "core.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "27:1101",
+   "annotation": "27:1276",
+   "code": "SET.4.1",
+   "title": "See who changed what",
+   "state": "default",
+   "page": "17 Setup, admin and migration",
+   "flow": "SET.4 Audit trail and settings",
+   "package": "setup",
+   "route": "/app/settings/activity",
+   "persona": "",
+   "viewport": "1440x900",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-61"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [
+    {
+     "from": "Primary action",
+     "to": "27:1302",
+     "toCode": "SET.4.2 — default"
+    }
+   ],
+   "backendDocs": [
+    "setup.md",
+    "core.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "27:1302",
+   "annotation": "27:1483",
+   "code": "SET.4.2",
+   "title": "Module settings",
+   "state": "default",
+   "page": "17 Setup, admin and migration",
+   "flow": "SET.4 Audit trail and settings",
+   "package": "setup",
+   "route": "/app/settings/modules",
+   "persona": "",
+   "viewport": "1440x900",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-13",
+    "CAP-30",
+    "CAP-50"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-13",
+    "CAP-30",
+    "CAP-50"
+   ],
+   "links": [],
+   "backendDocs": [
+    "setup.md",
+    "core.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "31:804",
+   "annotation": "31:1079",
+   "code": "SET.5.1",
+   "title": "Edit setup records",
+   "state": "default",
+   "page": "17 Setup, admin and migration",
+   "flow": "SET.4 Audit trail and settings",
+   "package": "setup",
+   "route": "/app/settings/setup-records",
+   "persona": "",
+   "viewport": "1440x1400",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-13",
+    "CAP-29",
+    "CAP-30"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-13",
+    "CAP-29",
+    "CAP-30"
+   ],
+   "links": [],
+   "backendDocs": [
+    "setup.md",
+    "core.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "20:3591",
+   "annotation": "20:3648",
+   "code": "PHONE.1.1",
+   "title": "Scan to receive",
+   "state": "default",
+   "page": "18 Phone and tablet",
+   "flow": "PHONE.1 Receive goods on the phone (scan-first)",
+   "package": "stock",
+   "route": "/app/stock/receive",
+   "persona": "Jordan",
+   "viewport": "390x844",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "buying-documents.service.ts",
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "20:3674",
+   "annotation": "20:3745",
+   "code": "PHONE.1.2",
+   "title": "Count each line",
+   "state": "default",
+   "page": "18 Phone and tablet",
+   "flow": "PHONE.1 Receive goods on the phone (scan-first)",
+   "package": "stock",
+   "route": "/app/stock/receive/:orderId",
+   "persona": "Jordan",
+   "viewport": "390x844",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-28"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-28"
+   ],
+   "links": [
+    {
+     "from": "Action / Photo of damage",
+     "to": "20:4244",
+     "toCode": "PHONE.1.2 — blocked by rule"
+    },
+    {
+     "from": "Primary action",
+     "to": "20:3777",
+     "toCode": "PHONE.1.3 — default"
+    }
+   ],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "20:3777",
+   "annotation": "20:3831",
+   "code": "PHONE.1.3",
+   "title": "Received",
+   "state": "default",
+   "page": "18 Phone and tablet",
+   "flow": "PHONE.1 Receive goods on the phone (scan-first)",
+   "package": "stock",
+   "route": "/app/stock/goods-received/:id",
+   "persona": "Jordan",
+   "viewport": "390x844",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-28",
+    "CAP-01"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-28"
+   ],
+   "links": [],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "20:3857",
+   "annotation": "20:3912",
+   "code": "PHONE.1.2",
+   "title": "Count each line",
+   "state": "empty",
+   "page": "18 Phone and tablet",
+   "flow": "PHONE.1 Receive goods on the phone (scan-first)",
+   "package": "stock",
+   "route": "/app/stock/receive/:orderId",
+   "persona": "Jordan",
+   "viewport": "390x844",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-28"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "20:3944",
+   "annotation": "20:4003",
+   "code": "PHONE.1.2",
+   "title": "Count each line",
+   "state": "loading",
+   "page": "18 Phone and tablet",
+   "flow": "PHONE.1 Receive goods on the phone (scan-first)",
+   "package": "stock",
+   "route": "/app/stock/receive/:orderId",
+   "persona": "Jordan",
+   "viewport": "390x844",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-28"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "20:4035",
+   "annotation": "20:4106",
+   "code": "PHONE.1.2",
+   "title": "Count each line",
+   "state": "partially filled",
+   "page": "18 Phone and tablet",
+   "flow": "PHONE.1 Receive goods on the phone (scan-first)",
+   "package": "stock",
+   "route": "/app/stock/receive/:orderId",
+   "persona": "Jordan",
+   "viewport": "390x844",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-28"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-28"
+   ],
+   "links": [],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "20:4138",
+   "annotation": "20:4212",
+   "code": "PHONE.1.2",
+   "title": "Count each line",
+   "state": "validation error",
+   "page": "18 Phone and tablet",
+   "flow": "PHONE.1 Receive goods on the phone (scan-first)",
+   "package": "stock",
+   "route": "/app/stock/receive/:orderId",
+   "persona": "Jordan",
+   "viewport": "390x844",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-28"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "20:4244",
+   "annotation": "20:4322",
+   "code": "PHONE.1.2",
+   "title": "Count each line",
+   "state": "blocked by rule",
+   "page": "18 Phone and tablet",
+   "flow": "PHONE.1 Receive goods on the phone (scan-first)",
+   "package": "stock",
+   "route": "/app/stock/receive/:orderId",
+   "persona": "Jordan",
+   "viewport": "390x844",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-19",
+    "CAP-28"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-28"
+   ],
+   "links": [
+    {
+     "from": "Action / Photo of damage",
+     "to": "20:4464",
+     "toCode": "PHONE.1.2 — success"
+    }
+   ],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "20:4354",
+   "annotation": "20:4432",
+   "code": "PHONE.1.2",
+   "title": "Count each line",
+   "state": "waiting on someone",
+   "page": "18 Phone and tablet",
+   "flow": "PHONE.1 Receive goods on the phone (scan-first)",
+   "package": "stock",
+   "route": "/app/stock/receive/:orderId",
+   "persona": "Jordan",
+   "viewport": "390x844",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-09",
+    "CAP-28"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-28"
+   ],
+   "links": [],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "20:4464",
+   "annotation": "20:4540",
+   "code": "PHONE.1.2",
+   "title": "Count each line",
+   "state": "success",
+   "page": "18 Phone and tablet",
+   "flow": "PHONE.1 Receive goods on the phone (scan-first)",
+   "package": "stock",
+   "route": "/app/stock/receive/:orderId",
+   "persona": "Jordan",
+   "viewport": "390x844",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-28"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-28"
+   ],
+   "links": [
+    {
+     "from": "Primary action",
+     "to": "20:3777",
+     "toCode": "PHONE.1.3 — default"
+    }
+   ],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "20:4572",
+   "annotation": "20:4650",
+   "code": "PHONE.1.2",
+   "title": "Count each line",
+   "state": "offline, queued",
+   "page": "18 Phone and tablet",
+   "flow": "PHONE.1 Receive goods on the phone (scan-first)",
+   "package": "stock",
+   "route": "/app/stock/receive/:orderId",
+   "persona": "Jordan",
+   "viewport": "390x844",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-28",
+    "CAP-26"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-28"
+   ],
+   "links": [],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "20:4689",
+   "annotation": "20:4755",
+   "code": "PHONE.2.1",
+   "title": "Count a bin",
+   "state": "default",
+   "page": "18 Phone and tablet",
+   "flow": "PHONE.2 Count stock on the phone",
+   "package": "stock",
+   "route": "/app/stock/count",
+   "persona": "Liam",
+   "viewport": "390x844",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-04",
+    "CAP-05"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-04",
+    "CAP-05"
+   ],
+   "links": [],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "20:4784",
+   "annotation": "20:4839",
+   "code": "PHONE.2.1",
+   "title": "Count a bin",
+   "state": "empty",
+   "page": "18 Phone and tablet",
+   "flow": "PHONE.2 Count stock on the phone",
+   "package": "stock",
+   "route": "/app/stock/count",
+   "persona": "Liam",
+   "viewport": "390x844",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-04",
+    "CAP-05"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-04",
+    "CAP-05"
+   ],
+   "links": [],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "20:4868",
+   "annotation": "20:4926",
+   "code": "PHONE.2.1",
+   "title": "Count a bin",
+   "state": "loading",
+   "page": "18 Phone and tablet",
+   "flow": "PHONE.2 Count stock on the phone",
+   "package": "stock",
+   "route": "/app/stock/count",
+   "persona": "Liam",
+   "viewport": "390x844",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-04",
+    "CAP-05"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-04",
+    "CAP-05"
+   ],
+   "links": [],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "20:4955",
+   "annotation": "20:5019",
+   "code": "PHONE.2.1",
+   "title": "Count a bin",
+   "state": "partially filled",
+   "page": "18 Phone and tablet",
+   "flow": "PHONE.2 Count stock on the phone",
+   "package": "stock",
+   "route": "/app/stock/count",
+   "persona": "Liam",
+   "viewport": "390x844",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-04",
+    "CAP-05"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-05"
+   ],
+   "links": [],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "20:5048",
+   "annotation": "20:5119",
+   "code": "PHONE.2.1",
+   "title": "Count a bin",
+   "state": "validation error",
+   "page": "18 Phone and tablet",
+   "flow": "PHONE.2 Count stock on the phone",
+   "package": "stock",
+   "route": "/app/stock/count",
+   "persona": "Liam",
+   "viewport": "390x844",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-04",
+    "CAP-05"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-04",
+    "CAP-05"
+   ],
+   "links": [],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "20:5148",
+   "annotation": "20:5219",
+   "code": "PHONE.2.1",
+   "title": "Count a bin",
+   "state": "blocked by rule",
+   "page": "18 Phone and tablet",
+   "flow": "PHONE.2 Count stock on the phone",
+   "package": "stock",
+   "route": "/app/stock/count",
+   "persona": "Liam",
+   "viewport": "390x844",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-24",
+    "CAP-04",
+    "CAP-05"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "20:5248",
+   "annotation": "20:5319",
+   "code": "PHONE.2.1",
+   "title": "Count a bin",
+   "state": "waiting on someone",
+   "page": "18 Phone and tablet",
+   "flow": "PHONE.2 Count stock on the phone",
+   "package": "stock",
+   "route": "/app/stock/count",
+   "persona": "Liam",
+   "viewport": "390x844",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-05",
+    "CAP-04"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "20:5348",
+   "annotation": "20:5417",
+   "code": "PHONE.2.1",
+   "title": "Count a bin",
+   "state": "success",
+   "page": "18 Phone and tablet",
+   "flow": "PHONE.2 Count stock on the phone",
+   "package": "stock",
+   "route": "/app/stock/count",
+   "persona": "Liam",
+   "viewport": "390x844",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-04",
+    "CAP-05"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-04",
+    "CAP-05"
+   ],
+   "links": [],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "20:5446",
+   "annotation": "20:5517",
+   "code": "PHONE.2.1",
+   "title": "Count a bin",
+   "state": "offline, queued",
+   "page": "18 Phone and tablet",
+   "flow": "PHONE.2 Count stock on the phone",
+   "package": "stock",
+   "route": "/app/stock/count",
+   "persona": "Liam",
+   "viewport": "390x844",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-04",
+    "CAP-05",
+    "CAP-26"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-04",
+    "CAP-05"
+   ],
+   "links": [],
+   "backendDocs": [
+    "stock.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "20:5549",
+   "annotation": "20:5644",
+   "code": "PHONE.3.1",
+   "title": "Ask for something from site",
+   "state": "default",
+   "page": "18 Phone and tablet",
+   "flow": "PHONE.3 Ask for something and track it from site",
+   "package": "buying",
+   "route": "/app/buying/requests/new",
+   "persona": "Aisha",
+   "viewport": "390x844",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-05"
+   ],
+   "links": [
+    {
+     "from": "Primary action",
+     "to": "20:5670",
+     "toCode": "PHONE.3.2 — default"
+    }
+   ],
+   "backendDocs": [
+    "buying.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "20:5670",
+   "annotation": "20:5740",
+   "code": "PHONE.3.2",
+   "title": "My requests",
+   "state": "default",
+   "page": "18 Phone and tablet",
+   "flow": "PHONE.3 Ask for something and track it from site",
+   "package": "buying",
+   "route": "/app/home/my-requests",
+   "persona": "Aisha",
+   "viewport": "390x844",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-05",
+    "CAP-09"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-05",
+    "CAP-09"
+   ],
+   "links": [],
+   "backendDocs": [
+    "buying.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "20:5770",
+   "annotation": "20:5858",
+   "code": "PHONE.4.1",
+   "title": "Snap a receipt",
+   "state": "default",
+   "page": "18 Phone and tablet",
+   "flow": "PHONE.4 Snap a receipt (AI reads it, you confirm)",
+   "package": "projects",
+   "route": "/app/projects/expense-claims/new",
+   "persona": "Aisha",
+   "viewport": "390x844",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-21",
+    "CAP-01"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-21",
+    "CAP-01"
+   ],
+   "links": [],
+   "backendDocs": [
+    "projects.md",
+    "projects-extended.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "20:5887",
+   "annotation": "20:5974",
+   "code": "PHONE.4.1",
+   "title": "Snap a receipt",
+   "state": "validation error",
+   "page": "18 Phone and tablet",
+   "flow": "PHONE.4 Snap a receipt (AI reads it, you confirm)",
+   "package": "projects",
+   "route": "/app/projects/expense-claims/new",
+   "persona": "Aisha",
+   "viewport": "390x844",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-21",
+    "CAP-01"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-21",
+    "CAP-01"
+   ],
+   "links": [],
+   "backendDocs": [
+    "projects.md",
+    "projects-extended.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "20:6003",
+   "annotation": "20:6090",
+   "code": "PHONE.4.1",
+   "title": "Snap a receipt",
+   "state": "blocked by rule",
+   "page": "18 Phone and tablet",
+   "flow": "PHONE.4 Snap a receipt (AI reads it, you confirm)",
+   "package": "projects",
+   "route": "/app/projects/expense-claims/new",
+   "persona": "Aisha",
+   "viewport": "390x844",
+   "readiness": "red",
+   "capabilities": [
+    "CAP-62",
+    "CAP-21",
+    "CAP-01"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "projects.md",
+    "projects-extended.md"
+   ],
+   "status": "shell"
+  },
+  {
+   "id": "20:6119",
+   "annotation": "20:6204",
+   "code": "PHONE.4.1",
+   "title": "Snap a receipt",
+   "state": "success",
+   "page": "18 Phone and tablet",
+   "flow": "PHONE.4 Snap a receipt (AI reads it, you confirm)",
+   "package": "projects",
+   "route": "/app/projects/expense-claims/new",
+   "persona": "Aisha",
+   "viewport": "390x844",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-21",
+    "CAP-01"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-21"
+   ],
+   "links": [],
+   "backendDocs": [
+    "projects.md",
+    "projects-extended.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "20:6233",
+   "annotation": "20:6320",
+   "code": "PHONE.4.1",
+   "title": "Snap a receipt",
+   "state": "offline, queued",
+   "page": "18 Phone and tablet",
+   "flow": "PHONE.4 Snap a receipt (AI reads it, you confirm)",
+   "package": "projects",
+   "route": "/app/projects/expense-claims/new",
+   "persona": "Aisha",
+   "viewport": "390x844",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-21",
+    "CAP-01",
+    "CAP-26"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-21",
+    "CAP-01"
+   ],
+   "links": [],
+   "backendDocs": [
+    "projects.md",
+    "projects-extended.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "20:6352",
+   "annotation": "20:6410",
+   "code": "PHONE.5.1",
+   "title": "Log time",
+   "state": "default",
+   "page": "18 Phone and tablet",
+   "flow": "PHONE.5 Log time from site",
+   "package": "projects",
+   "route": "/app/projects/time/new",
+   "persona": "Aisha",
+   "viewport": "390x844",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "projects.service.ts",
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "projects.md",
+    "projects-extended.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "20:6439",
+   "annotation": "20:6604",
+   "code": "PHONE.6.1",
+   "title": "Record output on a job",
+   "state": "default",
+   "page": "18 Phone and tablet",
+   "flow": "PHONE.6 Shop floor tablet: record output",
+   "package": "manufacturing",
+   "route": "/app/production/job-cards/:id",
+   "persona": "Tom",
+   "viewport": "1180x820",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "manufacturing-posting.service.ts",
+   "heldBack": [],
+   "links": [
+    {
+     "from": "Action / Pause",
+     "to": "20:6814",
+     "toCode": "PHONE.6.1 — blocked by rule"
+    }
+   ],
+   "backendDocs": [
+    "manufacturing.md",
+    "manufacturing-extended.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "20:6633",
+   "annotation": "20:6785",
+   "code": "PHONE.6.1",
+   "title": "Record output on a job",
+   "state": "validation error",
+   "page": "18 Phone and tablet",
+   "flow": "PHONE.6 Shop floor tablet: record output",
+   "package": "manufacturing",
+   "route": "/app/production/job-cards/:id",
+   "persona": "Tom",
+   "viewport": "1180x820",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "manufacturing-posting.service.ts",
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "manufacturing.md",
+    "manufacturing-extended.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "20:6814",
+   "annotation": "20:6966",
+   "code": "PHONE.6.1",
+   "title": "Record output on a job",
+   "state": "blocked by rule",
+   "page": "18 Phone and tablet",
+   "flow": "PHONE.6 Shop floor tablet: record output",
+   "package": "manufacturing",
+   "route": "/app/production/job-cards/:id",
+   "persona": "Tom",
+   "viewport": "1180x820",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "manufacturing-posting.service.ts",
+   "heldBack": [],
+   "links": [
+    {
+     "from": "Action / Ask for an override",
+     "to": "20:6995",
+     "toCode": "PHONE.6.1 — success"
+    }
+   ],
+   "backendDocs": [
+    "manufacturing.md",
+    "manufacturing-extended.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "20:6995",
+   "annotation": "20:7145",
+   "code": "PHONE.6.1",
+   "title": "Record output on a job",
+   "state": "success",
+   "page": "18 Phone and tablet",
+   "flow": "PHONE.6 Shop floor tablet: record output",
+   "package": "manufacturing",
+   "route": "/app/production/job-cards/:id",
+   "persona": "Tom",
+   "viewport": "1180x820",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "manufacturing-posting.service.ts",
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "manufacturing.md",
+    "manufacturing-extended.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "20:7174",
+   "annotation": "20:7326",
+   "code": "PHONE.6.1",
+   "title": "Record output on a job",
+   "state": "offline, queued",
+   "page": "18 Phone and tablet",
+   "flow": "PHONE.6 Shop floor tablet: record output",
+   "package": "manufacturing",
+   "route": "/app/production/job-cards/:id",
+   "persona": "Tom",
+   "viewport": "1180x820",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-26"
+   ],
+   "greenSource": null,
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "manufacturing.md",
+    "manufacturing-extended.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "20:7360",
+   "annotation": "20:7436",
+   "code": "PHONE.7.1",
+   "title": "Report a stop",
+   "state": "default",
+   "page": "18 Phone and tablet",
+   "flow": "PHONE.7 Report a stop and fix it",
+   "package": "manufacturing",
+   "route": "/app/production/stops/new",
+   "persona": "Tom and Ana",
+   "viewport": "390x844",
+   "readiness": "orange",
+   "capabilities": [
+    "CAP-01"
+   ],
+   "greenSource": null,
+   "heldBack": [
+    "CAP-01"
+   ],
+   "links": [
+    {
+     "from": "Primary action",
+     "to": "20:7462",
+     "toCode": "PHONE.7.2 — default"
+    }
+   ],
+   "backendDocs": [
+    "manufacturing.md",
+    "manufacturing-extended.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "20:7462",
+   "annotation": "20:7522",
+   "code": "PHONE.7.2",
+   "title": "Fix and close a stop",
+   "state": "default",
+   "page": "18 Phone and tablet",
+   "flow": "PHONE.7 Report a stop and fix it",
+   "package": "assets",
+   "route": "/app/assets/stops/:id",
+   "persona": "Tom and Ana",
+   "viewport": "390x844",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "assets-documents.service.ts",
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "assets.md"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "20:7552",
+   "annotation": "20:7613",
+   "code": "PHONE.8.1",
+   "title": "Pick on the phone",
+   "state": "default",
+   "page": "18 Phone and tablet",
+   "flow": "PHONE.8 Pick an order on the phone",
+   "package": "stock-operations",
+   "route": "/app/stock/pick/:id",
+   "persona": "Jordan",
+   "viewport": "390x844",
+   "readiness": "green",
+   "capabilities": [],
+   "greenSource": "pick-list.service.ts",
+   "heldBack": [],
+   "links": [],
+   "backendDocs": [
+    "stock-operations.md"
+   ],
+   "status": "done"
+  }
+ ]
+}

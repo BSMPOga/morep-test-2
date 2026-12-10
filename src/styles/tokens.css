@@ -1,0 +1,58 @@
+/*
+ * Morep design tokens, from the Figma variables (collections "Morep / Color" and "Morep / Dimension"), text styles and
+ * effect styles on page 02 Foundations. Light mode only (the design has one mode). Tailwind reads these through
+ * tailwind.config.js; components never hard-code a colour, size, spacing or radius.
+ * Proposed tokens (D-01, D-02, D-04, D-26) are included; they need design-system owner sign-off.
+ */
+:root {
+	/* Colour */
+	--color-surface-100: #f5f8fc; /* Page background */
+	--color-surface-0: #ffffff; /* Cards, forms, tables; text on brand/navy */
+	--color-ink: #1a2233; /* Primary text and icons, 15:1 on surface-0 */
+	--color-muted: #556275; /* Secondary text, 6.2:1 */
+	--color-line: #dbe3ee; /* Dividers only */
+	--color-line-strong: #8592a6; /* Input borders, 3.2:1 */
+	--color-brand: #0052a4; /* Primary action, links, focus ring, selected */
+	--color-brand-strong: #003f80; /* Hover/pressed of brand */
+	--color-brand-tint: #e6f0fb; /* Selected, My work today, info */
+	--color-navy: #012e70; /* Logo, login backdrop; never buttons */
+	--color-success: #1e7b45; /* Done, matched, paid; with check + word */
+	--color-warning: #c97a12; /* Fill only, ink text 4.7:1 */
+	--color-danger: #b3261e; /* Blocking/destructive text, icon, border; 6.5:1 (D-01) */
+	--color-danger-tint: #f9dad8; /* Proposed (D-01): blocked banner/chip background */
+	--color-success-tint: #e4f3ea; /* Proposed (D-02): matched/paid chip background */
+	--color-warning-tint: #fbefdc; /* Proposed (D-02): needs-attention banner background */
+
+	/* Spacing */
+	--space-1: 4px;
+	--space-2: 8px;
+	--space-4: 16px;
+	--space-8: 32px;
+
+	/* Radius */
+	--radius-sm: 6px;
+	--radius-md: 10px;
+	--radius-lg: 16px;
+
+	/* Sizes (D-04) */
+	--size-control: 40px;
+	--size-list-row: 36px;
+	--size-table-row: 44px;
+	--size-touch: 48px;
+	--size-rail: 80px;
+	--size-menu: 232px;
+	--size-side: 360px;
+	--size-tab: 72px;
+	--size-content: 1128px;
+
+	/* Type: Poppins everywhere, no monospace (D-03) */
+	--font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+
+	/* Elevation (D-26): overlays only; cards are flat with a 1 px border */
+	--shadow-overlay: 0 8px 24px 0 rgb(1 46 112 / 0.16);
+	--color-scrim: rgb(26 34 51 / 0.4);
+
+	/* Focus (D-05): 2 px brand ring offset 4 px */
+	--focus-ring-width: 2px;
+	--focus-ring-offset: 4px;
+}
