@@ -1,0 +1,134 @@
+/* App stylesheet. Poppins is the only typeface (D-03), so frappe-ui's stylesheet (which loads its own font) is not
+   imported; its Tailwind preset still provides the primitives' utilities. */
+@import "@fontsource/poppins/400.css";
+@import "@fontsource/poppins/500.css";
+@import "@fontsource/poppins/600.css";
+@import "./styles/tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.table-scroll-region {
+	contain: layout;
+}
+
+.app-table-scroll {
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	overflow-x: auto;
+	border: 1px solid var(--color-line);
+	border-radius: var(--radius-md);
+	background: var(--color-surface-0);
+	contain: layout;
+}
+
+.app-table {
+	width: max-content;
+	min-width: 100%;
+	border-collapse: collapse;
+	font-size: 14px;
+}
+
+.app-table th {
+	min-width: 8rem;
+	padding: 10px 12px;
+	background: var(--color-surface-100);
+	color: var(--color-muted);
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.4;
+	text-align: left;
+	vertical-align: middle;
+	white-space: nowrap;
+}
+
+.app-table th.text-center {
+	text-align: center;
+}
+
+.app-table th.text-end {
+	text-align: end;
+}
+
+.app-table td {
+	min-width: 8rem;
+	padding: 10px 12px;
+	color: var(--color-ink);
+	vertical-align: middle;
+}
+
+.app-table .table-column-narrow {
+	width: 3rem;
+	min-width: 3rem;
+}
+
+.app-table .table-column-compact {
+	min-width: 6rem;
+}
+
+.app-table .table-column-wide {
+	min-width: 12rem;
+}
+
+.app-table td[colspan] {
+	padding: 24px;
+	text-align: center;
+}
+
+.app-table tbody tr {
+	border-top: 1px solid var(--color-line);
+}
+
+.app-table tbody tr:hover {
+	background: var(--color-surface-100);
+}
+
+.top-search {
+	width: var(--size-search-tablet);
+}
+
+.request-panel {
+	width: var(--size-request-panel);
+}
+
+.top-bar-grid {
+	grid-template-columns: 1fr var(--size-search) 1fr;
+}
+
+@media (max-width: 1439px) {
+	.top-bar-grid {
+		grid-template-columns: 1fr var(--size-search-tablet) 1fr;
+	}
+}
+
+@media (min-width: 1440px) {
+	.top-search {
+		width: var(--size-search);
+	}
+}
+
+@media (min-width: 768px) and (max-width: 1439px) {
+	.request-panel {
+		width: var(--size-request-panel-tablet);
+	}
+}
+
+@layer base {
+	html,
+	body {
+		font-family: var(--font-sans);
+		color: var(--color-ink);
+		background: var(--color-surface-100);
+	}
+	/* Codes and amounts use tabular figures (D-03 code style). */
+	.tabular {
+		font-variant-numeric: tabular-nums;
+	}
+	/* D-05: the focus ring is a 2 px brand ring offset from the element. */
+	:focus-visible {
+		outline: var(--focus-ring-width) solid var(--color-brand);
+		outline-offset: var(--focus-ring-offset);
+	}
+}

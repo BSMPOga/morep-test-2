@@ -1,0 +1,167 @@
+<script setup lang="ts">
+import { computed, reactive, ref } from "vue";
+import { useRouter } from "vue-router";
+import JobPage from "../../layouts/JobPage.vue";
+import {
+	MBanner,
+	MButton,
+	MCard,
+	MCheckbox,
+	MDateInput,
+	MField,
+	MInput,
+	MLinkField,
+	MSelect,
+	MStatusChip,
+	showToast,
+} from "../../components/morep";
+import { can } from "../../modules/access/access";
+import { createMaster } from "../../modules/masters/masters.api";
+import { blank, masterFor, toBody } from "../../modules/masters/definitions";
+import type { Field } from "../../modules/masters/definitions";
+import { ApiError } from "../../api/client";
+
+const router = useRouter();
+const definition = masterFor("Supplier")!;
+const fields = definition.fields;
+const values = reactive({
+	...blank(fields),
+	supplierName: "",
+	supplierType: "Company",
+	supplierGroupId: "",
+	country: "",
+	disabled: false,
+	defaultCurrency: "",
+	defaultPriceListId: "",
+	taxId: "",
+	paymentTermsTemplateId: "",
+	email: "",
+	phone: "",
+	payableAccountId: "",
+	onHold: false,
+	holdType: "",
+	releaseDate: "",
+});
+const busy = ref(false);
+const error = ref("");
+const canCreate = computed(() => can("buying", "create"));
+
+function field(key: string): Field {
+	const found = fields.find((item) => item.key === key);
+	if (!found) throw new Error(`Missing Supplier field: ${key}`);
+	return found;
+}
+function options(key: string) {
+	return (field(key).options ?? []).map((value) => ({ value, label: value }));
+}
+
+async function save() {
+	busy.value = true;
+	error.value = "";
+	try {
+		const supplier = await createMaster("Supplier", toBody(fields, values, true));
+		showToast(`Supplier ${supplier.name} created.`);
+		await router.push("/app/buying/suppliers");
+	} catch (cause) {
+		error.value = cause instanceof ApiError ? cause.message : "Could not save supplier. Try again.";
+	} finally {
+		busy.value = false;
+	}
+}
+</script>
+
+<template>
+	<JobPage title="Onboard supplier" status-line="Create a supplier record">
+		<template #status><MStatusChip tone="neutral" label="Not saved" /></template>
+		<template #actions>
+			<MButton variant="secondary" to="/app/buying/suppliers">Cancel</MButton>
+			<MButton variant="primary" :disabled="!canCreate" :loading="busy" @click="save">Save supplier</MButton>
+		</template>
+		<template #banner>
+			<MBanner v-if="error" type="blocked" :message="error" />
+		</template>
+
+		<MCard title="Supplier details">
+			<div class="grid gap-4 md:grid-cols-2">
+				<MField v-slot="f" label="Supplier name" required>
+					<MInput v-model="values.supplierName" :id="f.id" :described-by="f.describedBy" />
+				</MField>
+				<MField v-slot="f" label="Supplier type">
+					<MSelect v-model="values.supplierType" :id="f.id" :options="options('supplierType')" />
+				</MField>
+				<MField v-slot="f" label="Supplier group">
+					<MLinkField v-model="values.supplierGroupId" doctype="Supplier Group" :id="f.id" />
+				</MField>
+				<MField v-slot="f" label="Country">
+					<MSelect
+						v-model="values.country"
+						:id="f.id"
+						:options="options('country')"
+						placeholder="Choose a country"
+					/>
+				</MField>
+				<div class="md:col-span-2">
+					<MCheckbox v-model="values.disabled" label="Disabled" />
+				</div>
+			</div>
+		</MCard>
+
+		<MCard title="Defaults">
+			<div class="grid gap-4 md:grid-cols-2">
+				<MField v-slot="f" label="Billing currency">
+					<MSelect
+						v-model="values.defaultCurrency"
+						:id="f.id"
+						:options="options('defaultCurrency')"
+						placeholder="Choose a currency"
+					/>
+				</MField>
+				<MField v-slot="f" label="Default price list">
+					<MLinkField v-model="values.defaultPriceListId" doctype="Price List" :id="f.id" />
+				</MField>
+				<MField v-slot="f" label="Tax ID">
+					<MInput v-model="values.taxId" :id="f.id" />
+				</MField>
+				<MField v-slot="f" label="Default payment terms template">
+					<MLinkField v-model="values.paymentTermsTemplateId" doctype="Payment Terms Template" :id="f.id" />
+				</MField>
+			</div>
+		</MCard>
+
+		<MCard title="Contact">
+			<div class="grid gap-4 md:grid-cols-2">
+				<MField v-slot="f" label="Email">
+					<MInput v-model="values.email" kind="email" :id="f.id" />
+				</MField>
+				<MField v-slot="f" label="Phone">
+					<MInput v-model="values.phone" :id="f.id" />
+				</MField>
+			</div>
+		</MCard>
+
+		<MCard title="Accounting">
+			<div class="grid gap-4 md:grid-cols-2">
+				<MField v-slot="f" label="Payable account">
+					<MLinkField v-model="values.payableAccountId" doctype="Account" :id="f.id" />
+				</MField>
+			</div>
+		</MCard>
+
+		<MCard title="Hold">
+			<div class="grid gap-4 md:grid-cols-2">
+				<div class="md:col-span-2"><MCheckbox v-model="values.onHold" label="Block supplier" /></div>
+				<MField v-slot="f" label="Hold type">
+					<MSelect
+						v-model="values.holdType"
+						:id="f.id"
+						:options="options('holdType')"
+						placeholder="Choose a hold type"
+					/>
+				</MField>
+				<MField v-slot="f" label="Release date">
+					<MDateInput v-model="values.releaseDate" :id="f.id" />
+				</MField>
+			</div>
+		</MCard>
+	</JobPage>
+</template>

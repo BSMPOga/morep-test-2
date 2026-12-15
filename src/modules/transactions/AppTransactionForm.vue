@@ -1,0 +1,212 @@
+<script setup lang="ts">
+import { computed, onMounted, ref, watch } from "vue";
+import MBanner from "../../components/morep/MBanner.vue";
+import MCard from "../../components/morep/MCard.vue";
+import MField from "../../components/morep/MField.vue";
+import MLinesTable, { type LineColumn } from "../../components/morep/MLinesTable.vue";
+import { blank, withLink, type Field } from "../masters/definitions";
+import { itemDetails } from "../documents/documents.api";
+import { liveTotals } from "../buying/buying";
+import { sum } from "../money/amounts";
+import { company } from "../../shell/me";
+import { toFailure, type Failure } from "../../layouts/states";
+import { TRANSACTION_FORMS } from "./forms";
+import AppTransactionField from "./AppTransactionField.vue";
+
+const props = defineProps<{
+	doctype: string;
+	disabled?: boolean;
+	fieldErrors?: Record<string, string>;
+}>();
+const model = defineModel<Record<string, unknown>>({ default: () => ({}) });
+const form = computed(() => TRANSACTION_FORMS[props.doctype]);
+type Line = Record<string, unknown>;
+const rows = (key: string) => (model.value[key] as Line[] | undefined) ?? [];
+const update = (patch: Record<string, unknown>) => {
+	const next = { ...model.value, ...patch };
+	if (props.doctype === "Journal Entry" && "lines" in patch) {
+		const lines = Array.isArray(next.lines) ? (next.lines as Line[]) : [];
+		next.totalDebit = sum(lines.map((line) => String(line.debit ?? "")));
+		next.totalCredit = sum(lines.map((line) => String(line.credit ?? "")));
+	}
+	model.value = next;
+};
+
+const sections = computed(() => {
+	const grouped: { title?: string; fields: Field[] }[] = [];
+	for (const field of form.value.header) {
+		const last = grouped[grouped.length - 1];
+		if (last && last.title === field.section) last.fields.push(field);
+		else grouped.push({ title: field.section, fields: [field] });
+	}
+	return grouped;
+});
+
+const totals = computed(() => (form.value.priced ? liveTotals(model.value) : null));
+const currency = computed(() =>
+	String(model.value.currency ?? (props.doctype === "Journal Entry" ? company.value?.currency : "") ?? ""),
+);
+const money = (value: { toFixed(places: number): string } | undefined) => value?.toFixed(2) ?? "0.00";
+const itemDetailsFailure = ref<Failure | null>(null);
+const display = (table: string, index: number, key: string) =>
+	table === "items" && key === "amount" && totals.value
+		? money(totals.value.items[index]?.amount)
+		: String(rows(table)[index]?.[key] ?? "");
+const columns = (table: { key: string; columns: Field[] }): LineColumn[] =>
+	table.columns.map((field) => ({
+		key: field.key,
+		label: field.label,
+		kind:
+			field.readOnly || (table.key === "items" && field.key === "amount")
+				? "readonly"
+				: field.type === "decimal" || field.type === "int"
+					? ["rate", "amount", "taxAmount", "applicableCharges"].includes(field.key)
+						? "amount"
+						: "quantity"
+					: "text",
+	}));
+
+function setCell(table: string, index: number, key: string, value: unknown) {
+	update({ [table]: rows(table).map((line, i) => (i === index ? { ...line, [key]: value } : line)) });
+}
+
+let previousItems: unknown[] = [];
+watch(
+	() => rows("items").map((line) => line.itemId),
+	async (itemIds) => {
+		itemDetailsFailure.value = null;
+		const changed = itemIds
+			.map((id, index) => ({ id, index }))
+			.filter(({ id, index }) => id && id !== previousItems[index]);
+		previousItems = itemIds;
+		const fields = new Set(
+			form.value.tables.find((table) => table.key === "items")?.columns.map((field) => field.key),
+		);
+		for (const { id, index } of changed) {
+			try {
+				const priceListId = form.value.priceListField ? model.value[form.value.priceListField] : null;
+				const details = await itemDetails(String(id), null, (priceListId as string | null) ?? null);
+				const line = rows("items")[index];
+				if (!line || line.itemId !== id) continue;
+				const fill: Record<string, unknown> = {};
+				if (fields.has("uomId") && !line.uomId) fill.uomId = details.uomId;
+				if (fields.has("rate") && !line.rate && details.priceListRate) fill.rate = details.priceListRate;
+				const warehouse = model.value.setWarehouseId || (details.isStockItem ? details.warehouseId : null);
+				if (fields.has("warehouseId") && !line.warehouseId && warehouse) fill.warehouseId = warehouse;
+				if (Object.keys(fill).length)
+					update({ items: rows("items").map((row, i) => (i === index ? { ...row, ...fill } : row)) });
+			} catch (cause) {
+				itemDetailsFailure.value = toFailure(cause);
+			}
+		}
+	},
+);
+
+watch(
+	() => model.value.taxesAndChargesTemplateId,
+	(next, previous) => {
+		if (previous !== undefined && next !== previous && !props.disabled) update({ taxes: [] });
+	},
+);
+
+onMounted(() => {
+	previousItems = rows("items").map((line) => line.itemId);
+	if (Object.keys(model.value).length === 0 && !props.disabled) update(form.value.defaults());
+});
+</script>
+
+<template>
+	<MBanner
+		v-if="itemDetailsFailure"
+		type="warning"
+		:message="`${itemDetailsFailure.message} You can still enter the item details manually.`"
+	/>
+	<MCard v-for="(section, index) in sections" :key="`section-${index}`" :title="section.title">
+		<div class="grid gap-4 md:grid-cols-2">
+			<MField
+				v-for="field in section.fields"
+				:key="field.key"
+				v-slot="f"
+				:label="field.label"
+				:required="field.required"
+				:error="fieldErrors?.[field.key]"
+				:disabled="disabled || field.readOnly"
+			>
+				<AppTransactionField
+					v-model="model[field.key]"
+					:field="withLink(field, model)"
+					:id="f.id"
+					:invalid="f.invalid"
+					:described-by="f.describedBy"
+					:disabled="disabled || field.readOnly"
+					:currency="currency"
+				/>
+			</MField>
+		</div>
+	</MCard>
+
+	<MCard v-for="table in form.tables" :key="table.key" :title="table.label">
+		<p v-if="fieldErrors?.[table.key]" class="text-label text-danger">{{ fieldErrors[table.key] }}</p>
+		<MLinesTable
+			:model-value="rows(table.key)"
+			:columns="columns(table)"
+			:new-line="() => blank(table.columns)"
+			:path="table.key"
+			:errors="fieldErrors"
+			:empty-text="table.emptyText"
+			:number-label="table.numberLabel"
+			:readonly="disabled || table.readOnly"
+			:caption="table.label"
+			:currency="currency"
+			add-label="Add Row"
+			@update:model-value="(value) => update({ [table.key]: value })"
+		>
+			<template v-for="column in table.columns" #[`cell-${column.key}`]="cell">
+				<span
+					v-if="column.readOnly || (table.key === 'items' && column.key === 'amount')"
+					class="block py-1 text-right tabular text-muted"
+				>
+					{{ display(table.key, cell.index, column.key) }}
+				</span>
+				<AppTransactionField
+					v-else
+					:field="withLink(column, cell.line)"
+					:model-value="cell.line[column.key]"
+					:id="cell.id"
+					:aria-label="cell.label"
+					:invalid="cell.invalid"
+					:described-by="cell.describedBy"
+					:disabled="disabled || table.readOnly"
+					:bare="true"
+					:currency="currency"
+					@update:model-value="(value) => setCell(table.key, cell.index, column.key, value)"
+				/>
+			</template>
+		</MLinesTable>
+		<p
+			v-if="table.key === 'taxes' && model.taxesAndChargesTemplateId && rows('taxes').length === 0"
+			class="text-label text-muted"
+		>
+			The template's taxes are added when you save.
+		</p>
+	</MCard>
+
+	<MCard v-if="totals" title="Totals">
+		<dl class="grid grid-cols-2 gap-x-6 gap-y-2 sm:max-w-md" aria-label="Totals">
+			<dt class="text-label text-muted">Net Total</dt>
+			<dd class="text-right tabular">{{ money(totals.netTotal) }}</dd>
+			<dt class="text-label text-muted">Taxes and Charges Added</dt>
+			<dd class="text-right tabular">{{ money(totals.taxesAndChargesAdded) }}</dd>
+			<dt class="text-label text-muted">Taxes and Charges Deducted</dt>
+			<dd class="text-right tabular">{{ money(totals.taxesAndChargesDeducted) }}</dd>
+			<dt class="font-medium">Grand Total</dt>
+			<dd class="text-right font-medium tabular">{{ money(totals.grandTotal) }}</dd>
+			<template v-if="!model.disableRoundedTotal">
+				<dt class="text-label text-muted">Rounding Adjustment</dt>
+				<dd class="text-right tabular">{{ money(totals.roundingAdjustment) }}</dd>
+				<dt class="text-label text-muted">Rounded Total</dt>
+				<dd class="text-right tabular">{{ money(totals.roundedTotal) }}</dd>
+			</template>
+		</dl>
+	</MCard>
+</template>
