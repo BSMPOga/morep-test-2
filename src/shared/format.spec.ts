@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
 	currencySymbol,
+	setOrganizationCurrency,
 	formatDate,
 	formatDateTime,
 	formatMoney,
@@ -26,12 +27,15 @@ describe("format", () => {
 	});
 
 	it("formats money the Morep way without float maths", () => {
-		expect(formatMoney("9393.01")).toBe("CA$9,393.01");
-		expect(formatMoney("1250", "USD")).toBe("US$1,250.00");
-		expect(formatMoney("-41.205")).toBe("-CA$41.21");
+		expect(formatMoney("9393.01")).toBe("$9,393.01");
+		expect(formatMoney("1250", "NGN")).toBe("₦1,250.00");
+		expect(formatMoney("-41.205")).toBe("-$41.21");
 		expect(formatNumber("0.004")).toBe("0.00");
 		expect(formatNumber("1234567.5", 0)).toBe("1,234,568");
-		expect(currencySymbol("CAD")).toBe("CA$");
+		expect(currencySymbol("CAD")).toBe("$");
+		setOrganizationCurrency("NGN");
+		expect(formatMoney("5", "USD")).toBe("₦5.00");
+		setOrganizationCurrency(null);
 	});
 
 	it("builds the status line from the parts it has", () => {

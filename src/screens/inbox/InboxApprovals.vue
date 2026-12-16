@@ -15,7 +15,7 @@ import {
 	showToast,
 } from "../../components/morep";
 import { flags } from "../../shared/flags";
-import { formatMoney } from "../../shared/format";
+import { formatMoney, inCurrency } from "../../shared/format";
 import { can } from "../../modules/access/access";
 import { loadDrafts, SAMPLE_AUTHORITY, SAMPLE_ITEMS, submitDraft, type InboxItem } from "./inbox.api";
 
@@ -30,7 +30,7 @@ onMounted(() => void drafts.reload());
 const selected = ref<Set<string>>(new Set());
 
 const items = computed<InboxItem[]>(() => [
-	...(flags.inbox ? SAMPLE_ITEMS : []),
+	...(flags.inbox ? inCurrency(SAMPLE_ITEMS) : []),
 	...(drafts.data.value ?? []),
 ]);
 const pageState = computed<"default" | "loading" | "empty" | "denied">(() => {
@@ -144,7 +144,7 @@ const selectable = (item: InboxItem) => canSubmit(item);
 				</MInboxCard>
 			</div>
 			<div v-if="flags.inbox" class="flex w-side shrink-0 flex-col gap-4">
-				<MCard title="Your authority"><MKeyValue :items="SAMPLE_AUTHORITY" /></MCard>
+				<MCard title="Your authority"><MKeyValue :items="inCurrency(SAMPLE_AUTHORITY)" /></MCard>
 			</div>
 		</div>
 		<MBulkActionBar :count="selected.size" noun="selected" @clear="selected = new Set()" />

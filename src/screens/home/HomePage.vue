@@ -14,12 +14,12 @@ import { can } from "../../modules/access/access";
 import { moduleOfPath } from "../../shell/nav";
 import { useShellMode } from "../../shell/breakpoint";
 import { flags } from "../../shared/flags";
-import { formatDate, formatNumber, formatTime } from "../../shared/format";
+import { formatDate, formatNumber, formatTime, inCurrency } from "../../shared/format";
 import type { Resource } from "../../shared";
 import { pageDocuments } from "../../modules/documents/documents.api";
 
 const mode = useShellMode();
-const home = computed(() => HOMES[persona.value.home] ?? HOMES["HOME.3"]!);
+const home = computed(() => inCurrency(HOMES[persona.value.home] ?? HOMES["HOME.3"]!));
 const today = new Date();
 const dateLine = computed(
 	() => today.toLocaleDateString("en-CA", { weekday: "long" }) + " " + formatDate(today),

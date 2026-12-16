@@ -12,14 +12,18 @@ const router = createRouter({
 
 describe("application record routes", () => {
 	it.each([
+		["Account", "Cash", "/app/finance/accounts/:id"],
 		["Asset", "assets", "/app/assets/:id"],
 		["BOM", "bom", "/app/production/boms/:id"],
 		["Customer", "customer", "/app/sales/customers/:id"],
+		["Item", "item", "/app/stock/items/:id"],
 		["Job Card", "job-card", "/app/production/job-card-details/:name"],
 		["Journal Entry", "journal", "/app/finance/journals/:name"],
 		["Landed Cost Voucher", "landed-cost", "/app/buying/landed-costs/:name"],
 		["Location", "location", "/app/assets/locations/:id"],
 		["Payment Entry", "payment", "/app/finance/collect/:name"],
+		["Payment Terms Template", "Net 30", "/app/finance/payment-terms-templates/:id"],
+		["Period Closing Voucher", "ACC-PCV-0001", "/app/finance/period-closing/:name"],
 		["Pick List", "pick-list", "/app/stock/pick/:id"],
 		["Price List", "price-list", "/app/stock/price-lists/:id"],
 		["Pricing Rule", "pricing-rule", "/app/sales/pricing-rules/:id"],
@@ -27,6 +31,7 @@ describe("application record routes", () => {
 		["Purchase Invoice", "purchase-invoice", "/app/finance/supplier-invoices/:id"],
 		["Purchase Order", "purchase-order", "/app/buying/purchase-orders/:id"],
 		["Purchase Receipt", "purchase-receipt", "/app/stock/goods-received/:id"],
+		["Putaway Rule", "putaway-rule", "/app/stock/putaway-rules/:id"],
 		["Quotation", "quotation", "/app/sales/quotes/:id"],
 		["Request for Quotation", "rfq", "/app/buying/rfq/:id"],
 		["Routing", "routing", "/app/production/routings/:id"],
@@ -38,8 +43,6 @@ describe("application record routes", () => {
 		["Warehouse", "warehouse", "/app/stock/warehouses/:id"],
 		["Work Order", "work-order", "/app/production/work-orders/:name"],
 		["Workstation", "workstation", "/app/production/workstations/:id"],
-		["Putaway Rule", "putaway-rule", "/app/stock/putaway-rules/:id"],
-		["Item", "item", "/app/stock/items/:id"],
 	])("opens %s records in their Morep route", async (doctype, name, routePath) => {
 		await router.push(`/app/r/${encodeURIComponent(doctype)}/${encodeURIComponent(name)}`);
 		expect(router.currentRoute.value.matched.at(-1)?.path).toBe(routePath);

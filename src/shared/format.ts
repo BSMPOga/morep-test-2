@@ -1,5 +1,6 @@
+import { ref } from "vue";
 // Display formats from the decision log: dates always show day, month and year (D-25), times are 24 h (D-12),
-// money shows the currency the Morep way (CA$, US$), codes use tabular figures. Pure functions, no Vue.
+// money shows the organization's currency with its one symbol ($, ₦), codes use tabular figures.
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -46,17 +47,44 @@ export function parseDate(text: string): string | null {
 	return `${words[3]}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
 }
 
-const SYMBOLS: Record<string, string> = { CAD: "CA$", USD: "US$", NGN: "NGN " };
+// Every amount shows in the organization's currency, set when the company loads (shell/me.ts). The currency an
+// amount comes with is only used until then.
+// A ref, so a screen drawn before the company loaded redraws in its currency.
+const organizationCurrency = ref<string | null>(null);
+export function setOrganizationCurrency(currency: string | null | undefined) {
+	organizationCurrency.value = currency || null;
+}
+const currencyOf = (currency?: string | null) => organizationCurrency.value ?? (currency || "CAD");
 
-/** Currency prefix as shown in labels and field adornments: "CA$", "US$". */
-export function currencySymbol(currency = "CAD"): string {
-	return (SYMBOLS[currency] ?? `${currency} `).trim();
+/** Design sample data is written in CA$; show it in the organization's currency (strings, deep). */
+export function inCurrency<T>(value: T): T {
+	if (typeof value === "string") return value.replace(/CA\$/g, currencySymbol()) as T;
+	if (Array.isArray(value)) return value.map(inCurrency) as T;
+	if (value && typeof value === "object" && Object.getPrototypeOf(value) === Object.prototype)
+		return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, inCurrency(v)])) as T;
+	return value;
 }
 
-/** "CA$9,393.01". Amounts arrive from the API as decimal strings; they are never parsed into floats for maths. */
-export function formatMoney(amount: string | number | null | undefined, currency = "CAD"): string {
+/** The currency's own symbol, one mark only: "$" for CAD or USD, "₦" for NGN, "€" for EUR. */
+export function currencySymbol(currency?: string | null): string {
+	const code = currencyOf(currency);
+	try {
+		const parts = new Intl.NumberFormat("en", {
+			style: "currency",
+			currency: code,
+			currencyDisplay: "narrowSymbol",
+		}).formatToParts(0);
+		return parts.find((part) => part.type === "currency")?.value ?? code;
+	} catch {
+		return code;
+	}
+}
+
+/** "$9,393.01" in the organization's currency. Amounts arrive from the API as decimal strings; they are never parsed into floats for maths. */
+export function formatMoney(amount: string | number | null | undefined, currency?: string | null): string {
 	if (amount === null || amount === undefined || amount === "") return "";
-	const prefix = SYMBOLS[currency] ?? `${currency} `;
+	const symbol = currencySymbol(currency);
+	const prefix = /^[A-Z]{3}$/.test(symbol) ? `${symbol} ` : symbol;
 	return `${amount.toString().startsWith("-") ? "-" : ""}${prefix}${formatNumber(amount.toString().replace(/^-/, ""), 2)}`;
 }
 
