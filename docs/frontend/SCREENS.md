@@ -147,15 +147,15 @@ Status: `todo`, `wip`, `done`, `shell` (red, layout only), `blocked`. Packages b
 | done | `12:5905` | P2P.3.2 Receive goods against an order | success | orange | `/app/stock/receive/:orderId` | Jordan (Warehouse) |
 | done | `12:6201` | P2P.3.2 Receive goods against an order | offline, queued | orange | `/app/stock/receive/:orderId` | Jordan (Warehouse) |
 | done | `13:11108` | P2P.7.1 Return goods to a supplier | default | green | `/app/stock/returns/new` | Jordan, Emily |
-| done | `16:5` | INV.1.1 Move stock | default | green | `/app/stock/move` | Jordan |
-| done | `16:283` | INV.1.1 Move stock | empty | green | `/app/stock/move` | Jordan |
-| done | `16:489` | INV.1.1 Move stock | loading | green | `/app/stock/move` | Jordan |
-| done | `16:697` | INV.1.1 Move stock | partially filled | green | `/app/stock/move` | Jordan |
-| done | `16:943` | INV.1.1 Move stock | validation error | green | `/app/stock/move` | Jordan |
-| done | `16:1177` | INV.1.1 Move stock | blocked by rule | green | `/app/stock/move` | Jordan |
-| shell | `16:1436` | INV.1.1 Move stock | waiting on someone | red | `/app/stock/move` | Jordan |
-| done | `16:1693` | INV.1.1 Move stock | success | green | `/app/stock/move` | Jordan |
-| shell | `16:1950` | INV.1.1 Move stock | offline, queued | orange | `/app/stock/move` | Jordan |
+| done | `16:5` | INV.1.1 Move stock | default | green | `/app/stock/move/new` | Jordan |
+| done | `16:283` | INV.1.1 Move stock | empty | green | `/app/stock/move/new` | Jordan |
+| done | `16:489` | INV.1.1 Move stock | loading | green | `/app/stock/move/new` | Jordan |
+| done | `16:697` | INV.1.1 Move stock | partially filled | green | `/app/stock/move/new` | Jordan |
+| done | `16:943` | INV.1.1 Move stock | validation error | green | `/app/stock/move/new` | Jordan |
+| done | `16:1177` | INV.1.1 Move stock | blocked by rule | green | `/app/stock/move/new` | Jordan |
+| shell | `16:1436` | INV.1.1 Move stock | waiting on someone | red | `/app/stock/move/new` | Jordan |
+| done | `16:1693` | INV.1.1 Move stock | success | green | `/app/stock/move/new` | Jordan |
+| shell | `16:1950` | INV.1.1 Move stock | offline, queued | orange | `/app/stock/move/new` | Jordan |
 | done | `16:2210` | INV.2.1 Count stock | default | orange | `/app/stock/count` | Liam (counter), Jordan (Stock Manager), Claire |
 | done | `16:2471` | INV.2.1 Count stock | empty | orange | `/app/stock/count` | Liam (counter), Jordan (Stock Manager), Claire |
 | done | `16:2679` | INV.2.1 Count stock | loading | orange | `/app/stock/count` | Liam (counter), Jordan (Stock Manager), Claire |

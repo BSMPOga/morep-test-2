@@ -88,6 +88,8 @@ test("arriving today → receive → move → count → return, on the real API"
 
 	// INV.1.1: move 3 from Stores to Dock.
 	await page.goto("/app/stock/move");
+	await page.getByRole("link", { name: "Move stock" }).click();
+	await expect(page).toHaveURL("/app/stock/move/new");
 	await pick(page, "From", "Stores");
 	await pick(page, "To", "Dock");
 	await pick(page, "Item", "CEMENT-40");
@@ -95,9 +97,11 @@ test("arriving today → receive → move → count → return, on the real API"
 	await page.getByRole("textbox", { name: "Qty" }).first().fill("3");
 	await page.getByRole("button", { name: "Move", exact: true }).click();
 	await expect(page.getByText(/MAT-STE-\d{4}-\d+ moved the stock/)).toBeVisible();
+	await page.getByRole("link", { name: "Back to transfers" }).click();
+	await expect(page.getByRole("cell", { name: /MAT-STE-\d{4}-\d+/ })).toHaveCount(2);
 
 	// INV.2.1: count Stores and find 4 on the shelf.
-	await page.goto("/app/stock/count");
+	await page.goto("/app/stock/count/new");
 	await pick(page, "Warehouse", "Stores");
 	await page.getByRole("textbox", { name: /Counted CEMENT-40/ }).fill("4");
 	await expect(page.getByText(/Net difference/)).toBeVisible();

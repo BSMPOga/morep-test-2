@@ -20,6 +20,7 @@ import type { TableColumn } from "../../components/morep/MTable.vue";
 import { formatDate, formatDateTime } from "../../shared/format";
 import { isOn } from "../../shared/flags";
 import type { Field } from "../../modules/masters/definitions";
+import { leaf } from "../../modules/buying/buying";
 import {
 	accountsDefinition,
 	catalogEntry,
@@ -31,8 +32,16 @@ import {
 
 // REP.1.2: run one report. Filters sit above the metric tiles and the table; read-only, so the only action is Run.
 // Save, export and schedule (CAP-60) and drill-down from a figure (CAP-02) are held back behind `reportShare`.
+// A module's own report route (Stock › Stock ledger) names its report in meta.report and leaves out the catalogue link.
 const route = useRoute();
-const entry = computed(() => catalogEntry(String(route.params.slug)));
+const fixed = computed(() => (route.meta.report ? String(route.meta.report) : null));
+const entry = computed(() => catalogEntry(fixed.value ?? String(route.params.slug)));
+const title = computed(() => String(route.meta.reportTitle ?? entry.value?.title ?? "Report"));
+// Every stock report narrows by item and warehouse as well as its dates.
+const STOCK_FILTERS: Field[] = [
+	{ key: "itemId", label: "Item", type: "link", link: "Item" },
+	{ key: "warehouseId", label: "Warehouse", type: "link", link: "Warehouse", pick: leaf },
+];
 const filters = ref<Record<string, unknown>>({});
 const fields = ref<Field[]>([]);
 const refreshed = ref("");
@@ -46,7 +55,10 @@ function reset() {
 		filters.value = definition.initial();
 	} else {
 		const definition = stockDefinition(current);
-		fields.value = definition.dates.map((d) => ({ key: d.key, label: d.label, type: "date" }));
+		fields.value = [
+			...definition.dates.map((d): Field => ({ key: d.key, label: d.label, type: "date" })),
+			...STOCK_FILTERS,
+		];
 		filters.value = Object.fromEntries(definition.dates.map((d) => [d.key, d.initial()]));
 	}
 }
@@ -105,14 +117,14 @@ const optionsOf = (field: Field) => (field.options ?? []).map((value) => ({ valu
 
 <template>
 	<ReportPage
-		:title="entry?.title ?? 'Report'"
+		:title="title"
 		:definition="entry ? `${entry.module} · ${entry.definition}` : undefined"
 		:state="pageState"
 		:failure="failure"
 		@retry="reload"
 	>
 		<template #actions>
-			<MButton to="/app/reports">All reports</MButton>
+			<MButton v-if="!fixed" to="/app/reports">All reports</MButton>
 			<MButton v-if="isOn('reportShare')" disabled>Export</MButton>
 			<MButton v-if="isOn('reportShare')" variant="primary" disabled>Save view</MButton>
 		</template>
@@ -181,13 +193,7 @@ const optionsOf = (field: Field) => (field.options ?? []).map((value) => ({ valu
 			<MMetricTile v-if="state === 'loading' && !data" label="Loading" loading />
 		</template>
 		<MCard title="Result"
-			><MTable
-				:columns="columns"
-				:rows="rows"
-				:loading="state === 'loading'"
-				:caption="entry?.title"
-				row-key="id"
-			>
+			><MTable :columns="columns" :rows="rows" :loading="state === 'loading'" :caption="title" row-key="id">
 				<template #empty>
 					<MEmptyState
 						title="Nothing to show for these filters"
