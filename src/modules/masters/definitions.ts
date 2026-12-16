@@ -958,16 +958,17 @@ const DEFINITIONS: Omit<MasterDefinition, "path" | "resource">[] = [
 		description: "Single units of a serial item; receipts make them and stock moves them.",
 		nameField: "serialNo",
 		columns: [
-			{ key: "name", label: "Serial No" },
+			{ key: "name", label: "Serial Number" },
 			{ key: "item", label: "Item" },
 			{ key: "status", label: "Status" },
+			{ key: "warehouse", label: "Warehouse" },
 		],
 		filters: [
-			{ key: "name", label: "Serial No" },
+			{ key: "name", label: "Serial Number" },
 			{ key: "item", label: "Item" },
 		],
 		fields: [
-			{ key: "serialNo", label: "Serial No", type: "data", required: true },
+			{ key: "serialNo", label: "Serial Number", type: "data", required: true },
 			{
 				key: "itemId",
 				label: "Item",

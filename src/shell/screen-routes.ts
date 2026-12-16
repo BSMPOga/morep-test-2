@@ -240,6 +240,13 @@ export const SCREEN_ROUTES: Record<string, ScreenRoute> = {
 	},
 	"/app/stock/move": {
 		code: "INV.1.1",
+		title: "Stock transfers",
+		readiness: "green",
+		node: "16:5",
+		package: "stock",
+	},
+	"/app/stock/move/new": {
+		code: "INV.1.1",
 		title: "Move stock",
 		readiness: "green",
 		node: "16:5",

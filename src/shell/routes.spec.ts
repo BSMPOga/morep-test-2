@@ -11,6 +11,14 @@ const router = createRouter({
 });
 
 describe("application record routes", () => {
+	it("shows the stock transfer list and opens the transfer form from its new route", async () => {
+		await router.push("/app/stock/move");
+		expect(router.currentRoute.value.matched.at(-1)?.path).toBe("/app/stock/move");
+
+		await router.push("/app/stock/move/new");
+		expect(router.currentRoute.value.matched.at(-1)?.path).toBe("/app/stock/move/new");
+	});
+
 	it.each([
 		["Asset", "assets", "/app/assets/:id"],
 		["BOM", "bom", "/app/production/boms/:id"],
@@ -40,13 +48,20 @@ describe("application record routes", () => {
 		["Workstation", "workstation", "/app/production/workstations/:id"],
 		["Putaway Rule", "putaway-rule", "/app/stock/putaway-rules/:id"],
 		["Item", "item", "/app/stock/items/:id"],
+		["Serial No", "SN-0001", "/app/stock/serial/:id"],
+		["Stock Reconciliation", "MAT-RECO-0001", "/app/stock/count/:name"],
+		["Delivery Note", "DN-2026-001", "/app/stock/note/:name"],
+		["Packing Slip", "MAT-PAC-0001", "/app/stock/slips/:name"],
+		["Quality Inspection", "MAT-QA-0001", "/app/stock/inspections/:name"],
+		["Quality Inspection Template", "Incoming", "/app/stock/inspections/template/:id"],
+		["Quality Inspection Parameter", "Moisture", "/app/stock/inspections/criteria/:id"],
 	])("opens %s records in their Morep route", async (doctype, name, routePath) => {
 		await router.push(`/app/r/${encodeURIComponent(doctype)}/${encodeURIComponent(name)}`);
 		expect(router.currentRoute.value.matched.at(-1)?.path).toBe(routePath);
 	});
 
 	it("keeps the classic desk fallback for records without a Morep route", async () => {
-		await router.push("/app/r/Delivery%20Note/DN-2026-001");
-		expect(router.currentRoute.value.fullPath).toBe("/desk/delivery-note/DN-2026-001");
+		await router.push("/app/r/Material%20Request/MAT-MR-0001");
+		expect(router.currentRoute.value.fullPath).toBe("/desk/material-request/MAT-MR-0001");
 	});
 });

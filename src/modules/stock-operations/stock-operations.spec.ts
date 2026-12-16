@@ -25,7 +25,15 @@ describe("stock operations", () => {
 	it("exposes stock overview and list/add/detail routes for stock setup masters", () => {
 		const paths = new Set(stockRoutes.map((route) => route.path));
 		expect(paths).toContain("stock/overview");
-		for (const path of ["stock/warehouses", "stock/items", "stock/price-lists", "stock/putaway-rules"]) {
+		for (const path of [
+			"stock/warehouses",
+			"stock/items",
+			"stock/price-lists",
+			"stock/putaway-rules",
+			"stock/serial",
+			"stock/inspections/template",
+			"stock/inspections/criteria",
+		]) {
 			expect(paths).toContain(path);
 			expect(paths).toContain(`${path}/new`);
 			expect(paths).toContain(`${path}/:id`);

@@ -227,7 +227,7 @@ test("AT-05 negative stock", async ({ page, request }) => {
 	});
 	await seed.post(`/documents/Stock%20Entry/${receipt.name}/submit`);
 
-	await page.goto("/app/stock/move");
+	await page.goto("/app/stock/move/new");
 	await pick(page, "From", "Stores");
 	await pick(page, "To", "Vaughan site");
 	await pick(page, "Item", "REBAR-16");
