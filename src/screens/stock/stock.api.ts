@@ -95,8 +95,10 @@ export type LedgerRow = {
 	actualQty: string;
 	balanceQty: string;
 };
-export const stockLedger = (itemId: string) =>
-	apiRequest<LedgerRow[]>(`/stock/ledger?${new URLSearchParams({ itemId })}`, { auth: true });
+export const stockLedger = (itemId?: string) =>
+	apiRequest<LedgerRow[]>(`/stock/ledger${itemId ? `?${new URLSearchParams({ itemId })}` : ""}`, {
+		auth: true,
+	});
 
 export type BatchRow = {
 	batchId: string;

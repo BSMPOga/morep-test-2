@@ -11,16 +11,26 @@ const router = createRouter({
 });
 
 describe("application record routes", () => {
+	it("shows the stock transfer list and opens the transfer form from its new route", async () => {
+		await router.push("/app/stock/move");
+		expect(router.currentRoute.value.matched.at(-1)?.path).toBe("/app/stock/move");
+
+		await router.push("/app/stock/move/new");
+		expect(router.currentRoute.value.matched.at(-1)?.path).toBe("/app/stock/move/new");
+	});
+
 	it.each([
 		["Account", "Cash", "/app/finance/accounts/:id"],
 		["Asset", "assets", "/app/assets/:id"],
 		["BOM", "bom", "/app/production/boms/:id"],
 		["Customer", "customer", "/app/sales/customers/:id"],
+		["Delivery Note", "DN-2026-001", "/app/stock/note/:name"],
 		["Item", "item", "/app/stock/items/:id"],
 		["Job Card", "job-card", "/app/production/job-card-details/:name"],
 		["Journal Entry", "journal", "/app/finance/journals/:name"],
 		["Landed Cost Voucher", "landed-cost", "/app/buying/landed-costs/:name"],
 		["Location", "location", "/app/assets/locations/:id"],
+		["Packing Slip", "MAT-PAC-0001", "/app/stock/slips/:name"],
 		["Payment Entry", "payment", "/app/finance/collect/:name"],
 		["Payment Terms Template", "Net 30", "/app/finance/payment-terms-templates/:id"],
 		["Period Closing Voucher", "ACC-PCV-0001", "/app/finance/period-closing/:name"],
@@ -32,12 +42,17 @@ describe("application record routes", () => {
 		["Purchase Order", "purchase-order", "/app/buying/purchase-orders/:id"],
 		["Purchase Receipt", "purchase-receipt", "/app/stock/goods-received/:id"],
 		["Putaway Rule", "putaway-rule", "/app/stock/putaway-rules/:id"],
+		["Quality Inspection", "MAT-QA-0001", "/app/stock/inspections/:name"],
+		["Quality Inspection Parameter", "Moisture", "/app/stock/inspections/criteria/:id"],
+		["Quality Inspection Template", "Incoming", "/app/stock/inspections/template/:id"],
 		["Quotation", "quotation", "/app/sales/quotes/:id"],
 		["Request for Quotation", "rfq", "/app/buying/rfq/:id"],
 		["Routing", "routing", "/app/production/routings/:id"],
 		["Sales Invoice", "sales-invoice", "/app/sales/invoices/new"],
 		["Sales Order", "sales-order", "/app/sales/orders/:id"],
+		["Serial No", "SN-0001", "/app/stock/serial/:id"],
 		["Shipment", "shipment", "/app/stock/dispatches/:name"],
+		["Stock Reconciliation", "MAT-RECO-0001", "/app/stock/count/:name"],
 		["Supplier", "supplier", "/app/buying/suppliers/:id"],
 		["Supplier Quotation", "supplier-quotation", "/app/buying/supplier-quotes/:name"],
 		["Warehouse", "warehouse", "/app/stock/warehouses/:id"],
@@ -49,7 +64,7 @@ describe("application record routes", () => {
 	});
 
 	it("keeps the classic desk fallback for records without a Morep route", async () => {
-		await router.push("/app/r/Delivery%20Note/DN-2026-001");
-		expect(router.currentRoute.value.fullPath).toBe("/desk/delivery-note/DN-2026-001");
+		await router.push("/app/r/Material%20Request/MAT-MR-0001");
+		expect(router.currentRoute.value.fullPath).toBe("/desk/material-request/MAT-MR-0001");
 	});
 });

@@ -51,6 +51,13 @@ const appRecordRoutes: Record<string, (name: string) => string> = {
 	Workstation: (name) => `/app/production/workstations/${encodeURIComponent(name)}`,
 	"Putaway Rule": (name) => `/app/stock/putaway-rules/${encodeURIComponent(name)}`,
 	Item: (name) => `/app/stock/items/${encodeURIComponent(name)}`,
+	"Packing Slip": (name) => `/app/stock/slips/${encodeURIComponent(name)}`,
+	"Delivery Note": (name) => `/app/stock/note/${encodeURIComponent(name)}`,
+	"Stock Reconciliation": (name) => `/app/stock/count/${encodeURIComponent(name)}`,
+	"Serial No": (name) => `/app/stock/serial/${encodeURIComponent(name)}`,
+	"Quality Inspection": (name) => `/app/stock/inspections/${encodeURIComponent(name)}`,
+	"Quality Inspection Template": (name) => `/app/stock/inspections/template/${encodeURIComponent(name)}`,
+	"Quality Inspection Parameter": (name) => `/app/stock/inspections/criteria/${encodeURIComponent(name)}`,
 };
 
 const placeholders: RouteRecordRaw[] = [];

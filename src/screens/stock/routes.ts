@@ -5,6 +5,17 @@ const setupMasters = [
 	{ path: "stock/items", doctype: "Item", title: "Items" },
 	{ path: "stock/price-lists", doctype: "Price List", title: "Price lists" },
 	{ path: "stock/putaway-rules", doctype: "Putaway Rule", title: "Putaway rules" },
+	{ path: "stock/serial", doctype: "Serial No", title: "Serial" },
+	{
+		path: "stock/inspections/template",
+		doctype: "Quality Inspection Template",
+		title: "Quality inspection templates",
+	},
+	{
+		path: "stock/inspections/criteria",
+		doctype: "Quality Inspection Parameter",
+		title: "Quality inspection criteria",
+	},
 ] as const;
 
 const setupMasterRoutes: RouteRecordRaw[] = setupMasters.flatMap((master) => {
@@ -22,13 +33,31 @@ const setupMasterRoutes: RouteRecordRaw[] = setupMasters.flatMap((master) => {
 	];
 });
 
+// The stock reports, each at its own Stock route; the report screen runs them (as at /app/reports/:slug).
+const stockReports: RouteRecordRaw[] = [
+	{ path: "stock/overview", report: "stock-balance", title: "Stock overview" },
+	{ path: "stock/ledger", report: "stock-ledger", title: "Stock ledger" },
+	{ path: "stock/ageing", report: "stock-ageing", title: "Stock ageing" },
+	{ path: "stock/projected", report: "stock-projected-qty", title: "Projected stock" },
+].map(({ path, report, title }) => ({
+	path,
+	component: () => import("../reports/ReportRun.vue"),
+	meta: { title, report, reportTitle: title },
+}));
+
+// Stock counts: posted reconciliations in a list; its create button opens the count screen.
+const count = {
+	title: "Stock count",
+	documentLabel: "Stock count",
+	doctype: "Stock Reconciliation",
+	listPath: "/app/stock/count",
+	detailPath: "/app/stock/count",
+	createPath: "/app/stock/count/new",
+};
+
 // Stock package: receiving, returns, moving and counting stock, tracing a batch.
 export const routes: RouteRecordRaw[] = [
-	{
-		path: "stock/overview",
-		component: () => import("./StockOverview.vue"),
-		meta: { title: "Stock overview" },
-	},
+	...stockReports,
 	...setupMasterRoutes,
 	{
 		path: "stock/arriving",
@@ -52,6 +81,11 @@ export const routes: RouteRecordRaw[] = [
 	},
 	{
 		path: "stock/move",
+		component: () => import("./MoveStockList.vue"),
+		meta: { title: "Stock transfers" },
+	},
+	{
+		path: "stock/move/new",
 		component: () => import("./MoveStock.vue"),
 		meta: { title: "Move stock" },
 	},
@@ -67,7 +101,17 @@ export const routes: RouteRecordRaw[] = [
 	},
 	{
 		path: "stock/count",
+		component: () => import("../../pages/documents/AppDocumentList.vue"),
+		meta: count,
+	},
+	{
+		path: "stock/count/new",
 		component: () => import("./CountStock.vue"),
 		meta: { title: "Count stock" },
+	},
+	{
+		path: "stock/count/:name",
+		component: () => import("../../pages/documents/AppDocumentForm.vue"),
+		meta: count,
 	},
 ];

@@ -7,6 +7,7 @@ import type { LineColumn } from "../../components/morep/MLinesTable.vue";
 import type { ChainNode } from "../../components/morep/MDocumentChain.vue";
 import { toFailure, type Failure, type ScreenState } from "../../layouts/states";
 import { formatNumber, statusLine } from "../../shared/format";
+import { can } from "../../modules/access/access";
 import { me } from "../../shell/me";
 import { today } from "../../modules/buying/buying";
 import { createDocument, saveDraft, submitDocument } from "../../modules/documents/documents.api";
@@ -59,8 +60,9 @@ const pending = ref(false);
 const failure = ref<Failure | null>(null);
 const moved = ref<string | null>(null);
 const saved = ref<string | null>(null);
+const canCreate = computed(() => can("stock", "create"));
 const state = computed<ScreenState>(() =>
-	failure.value ? failure.value.state : moved.value ? "success" : "default",
+	!canCreate.value ? "denied" : failure.value ? failure.value.state : moved.value ? "success" : "default",
 );
 const fieldError = (path: string) =>
 	failure.value?.fieldErrors.find((e) => e.field === path || e.field.endsWith(`.${path}`))?.message;
@@ -155,8 +157,11 @@ const chain = computed<ChainNode[]>(() => [
 				:label="moved ? 'Done' : saved ? 'Saved' : 'Not sent yet'"
 		/></template>
 		<template #actions>
-			<MButton :disabled="pending" @click="run(false)">Save for later</MButton>
-			<MButton variant="primary" :loading="pending" @click="run(true)">Move</MButton>
+			<MButton to="/app/stock/move">Back to transfers</MButton>
+			<template v-if="canCreate">
+				<MButton :disabled="pending" @click="run(false)">Save for later</MButton>
+				<MButton variant="primary" :loading="pending" @click="run(true)">Move</MButton>
+			</template>
 		</template>
 		<template #banner>
 			<NextStepBar v-if="moved" :message="`${moved} moved the stock.`" />
