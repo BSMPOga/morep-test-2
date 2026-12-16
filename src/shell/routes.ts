@@ -3,6 +3,7 @@ import { MODULES } from "./nav";
 import { SCREEN_ROUTES } from "./screen-routes";
 import { MASTERS } from "../modules/masters/definitions";
 import { DOCTYPES } from "../modules/documents/doctypes";
+import { FINANCE_DOCUMENTS, FINANCE_MASTERS } from "../screens/accounts/routes";
 
 // The /app routes. Each package adds its screens in src/screens/<package>/routes.ts (an exported `routes` array of
 // paths under /app, e.g. "buying/purchase-orders/new"); they are picked up here, so packages never edit this file.
@@ -14,7 +15,14 @@ const packageModules = import.meta.glob<{ routes: RouteRecordRaw[] }>("../screen
 });
 const claimed: RouteRecordRaw[] = Object.values(packageModules).flatMap((m) => m.routes);
 const taken = new Set(claimed.map((r) => r.path));
+const financeRecords = Object.fromEntries(
+	[...FINANCE_MASTERS, ...FINANCE_DOCUMENTS].map(({ doctype, path }) => [
+		doctype,
+		(name: string) => `/app/${path}/${encodeURIComponent(name)}`,
+	]),
+);
 const appRecordRoutes: Record<string, (name: string) => string> = {
+	...financeRecords,
 	Asset: (name) => `/app/assets/${encodeURIComponent(name)}`,
 	BOM: (name) => `/app/production/boms/${encodeURIComponent(name)}`,
 	Customer: (name) => `/app/sales/customers/${encodeURIComponent(name)}`,

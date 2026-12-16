@@ -1,6 +1,7 @@
 import { computed, ref } from "vue";
 import { apiRequest } from "../api/client";
 import { accessToken } from "../session";
+import { setOrganizationCurrency } from "../shared/format";
 import { grants, loadGrants } from "../modules/access/access";
 import { getCompany, type Company } from "../modules/company/company.api";
 import { inferPersona, personaByKey, type Persona } from "./personas";
@@ -54,6 +55,7 @@ export async function loadMe(): Promise<void> {
 			: Promise.resolve([]),
 	]);
 	company.value = companyRow;
+	setOrganizationCurrency(companyRow?.currency);
 	me.value = users[0] ?? (id ? { id, name: "" } : null);
 	loaded.value = true;
 }
@@ -61,6 +63,7 @@ export async function loadMe(): Promise<void> {
 export function resetMe() {
 	me.value = null;
 	company.value = null;
+	setOrganizationCurrency(null);
 	loaded.value = false;
 }
 

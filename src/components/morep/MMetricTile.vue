@@ -23,7 +23,7 @@ defineProps<{
 	>
 		<h3 class="text-label text-muted">{{ label }}</h3>
 		<MSkeleton v-if="loading" class="my-1 h-8 w-1/2" />
-		<p v-else class="tabular text-display text-ink">{{ value }}</p>
+		<p v-else class="tabular break-words text-title text-ink">{{ value }}</p>
 		<p v-if="change" class="text-caption text-ink">{{ change }}</p>
 		<p v-if="definition" class="text-caption text-muted">{{ definition }}</p>
 		<p v-if="refresh" class="text-caption text-muted">{{ refresh }}</p>
