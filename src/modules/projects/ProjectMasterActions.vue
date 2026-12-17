@@ -1,13 +1,14 @@
 <script setup lang="ts">
-import { Button } from "frappe-ui";
+import ActButton from "../../components/ui/ActButton.vue";
 import { ref } from "vue";
-import { useRouter } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 import { ApiError, apiRequest } from "../../api/client";
 import { can } from "../access/access";
 
 // A saved project's buttons: ask its users for an update now, and its tasks as a Gantt chart or a Kanban board.
 const props = defineProps<{ id: string }>();
 const router = useRouter();
+const route = useRoute();
 const busy = ref(false);
 const notice = ref<string | null>(null);
 
@@ -30,13 +31,27 @@ async function requestUpdate() {
 
 <template>
 	<span v-if="notice" role="status" class="text-sm text-ink-gray-6">{{ notice }}</span>
-	<Button variant="subtle" @click="router.push({ path: '/desk/project-gantt', query: { project: id } })"
-		>Gantt</Button
+	<ActButton
+		variant="subtle"
+		@click="
+			router.push({
+				path: route.path.startsWith('/app') ? '/app/projects/gantt' : '/desk/project-gantt',
+				query: { project: id },
+			})
+		"
+		>Gantt</ActButton
 	>
-	<Button variant="subtle" @click="router.push({ path: '/desk/task-kanban', query: { project: id } })"
-		>Kanban</Button
+	<ActButton
+		variant="subtle"
+		@click="
+			router.push({
+				path: route.path.startsWith('/app') ? '/app/projects/kanban' : '/desk/task-kanban',
+				query: { project: id },
+			})
+		"
+		>Kanban</ActButton
 	>
-	<Button v-if="can('projects', 'write')" variant="subtle" :loading="busy" @click="requestUpdate"
-		>Request Update</Button
+	<ActButton v-if="can('projects', 'write')" variant="subtle" :loading="busy" @click="requestUpdate"
+		>Request Update</ActButton
 	>
 </template>

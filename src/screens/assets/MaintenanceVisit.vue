@@ -96,7 +96,7 @@ const line = computed(() =>
 						? `/app/assets/maintenance/visits/new?log=${encodeURIComponent(done.next.name)}`
 						: '/app/assets/maintenance'
 				"
-				>Next task</MButton
+				>{{ done.next ? "Next task" : "Back to maintenance" }}</MButton
 			>
 			<MButton
 				v-else
@@ -113,7 +113,13 @@ const line = computed(() =>
 		/>
 		<MCard v-else title="Visit">
 			<div class="grid max-w-xl gap-4">
-				<MField v-if="!current" v-slot="f" label="Task">
+				<p v-if="!current && logs.data.value && !choices.length" class="text-body text-muted">
+					No maintenance task is open. Tasks come from an asset's
+					<RouterLink to="/app/assets/maintenance-plans" class="text-brand hover:underline"
+						>maintenance plan</RouterLink
+					>.
+				</p>
+				<MField v-else-if="!current" v-slot="f" label="Task">
 					<MSelect
 						v-model="logName"
 						:id="f.id"

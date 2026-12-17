@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from "vue";
+import { computed, onMounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import JobPage from "../../layouts/JobPage.vue";
 import NextStepBar from "../../layouts/NextStepBar.vue";
@@ -24,7 +24,7 @@ import {
 } from "../../modules/documents/documents.api";
 import { company, me } from "../../shell/me";
 import { useAction, useLoad } from "../../layouts/states";
-import { depreciateAsset, scrapAsset } from "./assets.api";
+import { assetSellable, depreciateAsset, scrapAsset } from "./assets.api";
 import { assetStatusView, DISPOSED, isoToday } from "./assets";
 
 // FA.2.2 Sell or scrap an asset. Selling makes a sales invoice with the asset on its row; scrapping posts the
@@ -41,7 +41,20 @@ const assetName = computed(() => String(payload.value.assetName ?? name.value));
 const status = computed(() => String(payload.value.status ?? ""));
 const gone = computed(() => DISPOSED.has(status.value));
 
-const mode = ref<"sell" | "scrap">("sell");
+// Selling is offered only when the asset's item can be sold; otherwise scrap is the one way out.
+const sellable = ref(false);
+const mode = ref<"sell" | "scrap">("scrap");
+watch(
+	() => payload.value.itemId,
+	async (itemId) => {
+		sellable.value = await assetSellable(itemId).catch(() => false);
+		mode.value = sellable.value ? "sell" : "scrap";
+	},
+);
+const modes = computed(() => [
+	...(sellable.value ? [{ value: "sell", label: "Sell it" }] : []),
+	{ value: "scrap", label: "Scrap it" },
+]);
 const date = ref(isoToday());
 const customerId = ref("");
 const price = ref("");
@@ -128,14 +141,14 @@ const items = computed(() => [
 		<MCard v-if="!done" :title="mode === 'sell' ? 'Sale' : 'Scrap'">
 			<MKeyValue :items="items" />
 			<div class="grid max-w-xl gap-4">
-				<MField v-slot="f" label="What are you doing?">
+				<p v-if="!sellable" class="text-body text-muted">
+					This asset's item is not set up for selling, so it can only be scrapped.
+				</p>
+				<MField v-else v-slot="f" label="What are you doing?">
 					<MSelect
 						v-model="mode"
 						:id="f.id"
-						:options="[
-							{ value: 'sell', label: 'Sell it' },
-							{ value: 'scrap', label: 'Scrap it' },
-						]"
+						:options="modes"
 						:described-by="f.describedBy"
 						:invalid="f.invalid"
 					/>

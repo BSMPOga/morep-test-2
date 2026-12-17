@@ -1,5 +1,6 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/vue";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { createMemoryHistory, createRouter } from "vue-router";
 import { moduleForPath } from "../../desk/registry";
 import { clearSession, setSession } from "../../session";
 import { grants } from "../access/access";
@@ -9,6 +10,13 @@ import { masterFor, toBody } from "../masters/definitions";
 import { optionsByIds, searchOptions } from "../masters/masters.api";
 import { TRANSACTION_FORMS } from "../transactions/forms";
 import AssetActions from "./AssetActions.vue";
+import { capitalizationTarget, movementRow, repairInvoiceRow } from "./fills";
+
+const router = createRouter({
+	history: createMemoryHistory(),
+	routes: [{ path: "/:p(.*)*", component: { template: "<div />" } }],
+});
+const withRouter = { global: { plugins: [router] } };
 
 const json = (body: unknown, status = 200) =>
 	new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
@@ -126,38 +134,110 @@ describe("asset actions", () => {
 		payload: { status, calculateDepreciation: true },
 	});
 
-	it("offer depreciation and scrapping on a live asset, and restoring a scrapped one", async () => {
+	it("offer depreciation and sell or scrap on a live asset, and restoring a scrapped one", () => {
 		grants.value = [{ resource: "assets", actions: ["read", "submit"] }];
-		const live = render(AssetActions, { props: { doc: asset("Partially Depreciated"), dirty: false } });
-		expect(screen.getByRole("button", { name: "Post Depreciation" })).toBeTruthy();
-		expect(screen.queryByRole("button", { name: "Restore Asset" })).toBeNull();
+		const live = render(AssetActions, {
+			props: { doc: asset("Partially Depreciated"), dirty: false },
+			...withRouter,
+		});
+		expect(screen.getByRole("button", { name: "Post depreciation" })).toBeTruthy();
+		expect(screen.getByRole("link", { name: "Scrap" }).getAttribute("href")).toBe(
+			"/app/assets/ACC-ASS-2026-00001/dispose",
+		);
+		expect(screen.queryByRole("button", { name: "Restore asset" })).toBeNull();
 		live.unmount();
 
-		render(AssetActions, { props: { doc: asset("Scrapped"), dirty: false } });
-		expect(screen.getByRole("button", { name: "Restore Asset" })).toBeTruthy();
-		expect(screen.queryByRole("button", { name: "Scrap Asset" })).toBeNull();
+		render(AssetActions, { props: { doc: asset("Scrapped"), dirty: false }, ...withRouter });
+		expect(screen.getByRole("button", { name: "Restore asset" })).toBeTruthy();
+		expect(screen.queryByRole("link")).toBeNull();
+	});
+
+	it("offer selling only when the asset's item is a sales item", async () => {
+		grants.value = [{ resource: "assets", actions: ["read", "submit"] }];
+		vi.stubGlobal("fetch", vi.fn().mockResolvedValue(json({ id: "I1", name: "Laptop", isSalesItem: true })));
+		const doc = { ...asset("Submitted"), payload: { status: "Submitted", itemId: "I1" } };
+		render(AssetActions, { props: { doc, dirty: false }, ...withRouter });
+		expect(await screen.findByRole("link", { name: "Sell or scrap" })).toBeTruthy();
 	});
 
 	it("hide them without the submit permission", () => {
 		grants.value = [{ resource: "assets", actions: ["read"] }];
-		render(AssetActions, { props: { doc: asset("Submitted"), dirty: false } });
+		render(AssetActions, { props: { doc: asset("Submitted"), dirty: false }, ...withRouter });
 		expect(screen.queryByRole("button")).toBeNull();
+		expect(screen.queryByRole("link")).toBeNull();
 	});
 
-	it("scrap on the date picked, and pass the asset back", async () => {
+	it("restore a scrapped asset, and pass it back", async () => {
 		grants.value = [{ resource: "assets", actions: ["read", "submit"] }];
-		const scrapped = { ...asset("Scrapped"), payload: { status: "Scrapped" } };
-		const fetchMock = vi.fn().mockResolvedValue(json(scrapped));
+		const restored = { ...asset("Submitted"), payload: { status: "Submitted" } };
+		const fetchMock = vi.fn().mockResolvedValue(json(restored));
 		vi.stubGlobal("fetch", fetchMock);
-		const view = render(AssetActions, { props: { doc: asset("Submitted"), dirty: false } });
+		const view = render(AssetActions, { props: { doc: asset("Scrapped"), dirty: false }, ...withRouter });
 
-		await fireEvent.click(screen.getByRole("button", { name: "Scrap Asset" }));
-		await fireEvent.update(screen.getByLabelText("Scrap Date"), "2026-03-15");
-		await fireEvent.click(screen.getByRole("button", { name: "Scrap Asset" }));
+		await fireEvent.click(screen.getByRole("button", { name: "Restore asset" }));
 
 		await waitFor(() => expect(view.emitted("changed")).toBeTruthy());
-		const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
-		expect(url).toContain("/documents/Asset/ACC-ASS-2026-00001/scrap");
-		expect(JSON.parse(String(init.body))).toEqual({ date: "2026-03-15" });
+		const [url] = fetchMock.mock.calls[0] as [string, RequestInit];
+		expect(url).toContain("/documents/Asset/ACC-ASS-2026-00001/restore");
+	});
+});
+
+describe("asset form picks", () => {
+	const doc = (doctype: string, name: string, docstatus: number, payload: Record<string, unknown>) =>
+		json({ id: name, doctype, name, docstatus, amendedFrom: null, createdAt: "", payload });
+	const page = (name: string) => json({ rows: [{ id: `id-${name}`, name }], total: 1 });
+
+	it("fill a movement row with the asset's location and custodian", async () => {
+		vi.stubGlobal(
+			"fetch",
+			vi
+				.fn()
+				.mockResolvedValueOnce(page("A1"))
+				.mockResolvedValueOnce(doc("Asset", "A1", 1, { locationId: "L1", custodianId: "E1" })),
+		);
+		expect(await movementRow("A1")).toEqual({ sourceLocationId: "L1", fromEmployeeId: "E1" });
+	});
+
+	it("refuse a capitalization target that is not a draft composite asset", async () => {
+		vi.stubGlobal(
+			"fetch",
+			vi
+				.fn()
+				.mockResolvedValueOnce(page("A1"))
+				.mockResolvedValueOnce(doc("Asset", "A1", 1, { isCompositeAsset: false })),
+		);
+		expect(typeof (await capitalizationTarget("A1"))).toBe("string");
+		vi.stubGlobal(
+			"fetch",
+			vi
+				.fn()
+				.mockResolvedValueOnce(page("A2"))
+				.mockResolvedValueOnce(doc("Asset", "A2", 0, { isCompositeAsset: true })),
+		);
+		expect(await capitalizationTarget("A2")).toEqual({});
+	});
+
+	it("take a repair's account and cost from the invoice's non-stock rows only", async () => {
+		const items = [
+			{ itemId: "STOCK", expenseAccountId: "Showroom", amount: "50" },
+			{ itemId: "SERVICE", expenseAccountId: "Repairs", amount: "120" },
+		];
+		vi.stubGlobal(
+			"fetch",
+			vi
+				.fn()
+				.mockResolvedValueOnce(page("PI1"))
+				.mockResolvedValueOnce(doc("Purchase Invoice", "PI1", 1, { items }))
+				.mockResolvedValueOnce(
+					json([
+						{ id: "STOCK", name: "Stock", isStockItem: true },
+						{ id: "SERVICE", name: "Service", isStockItem: false },
+					]),
+				),
+		);
+		expect(await repairInvoiceRow("PI1", {})).toEqual({
+			expenseAccountId: "Repairs",
+			repairCost: "120.0000",
+		});
 	});
 });

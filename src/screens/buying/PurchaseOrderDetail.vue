@@ -37,7 +37,7 @@ const { data, state, failure, reload } = useLoad(async () => {
 onMounted(reload);
 const payload = computed(() => (data.value?.payload ?? {}) as Record<string, unknown>);
 const items = computed(() => (payload.value.items as Record<string, string>[]) ?? []);
-const currency = computed(() => String(payload.value.currency ?? "CAD"));
+const currency = computed(() => (payload.value.currency as string | undefined) || undefined);
 const status = computed(() => String(payload.value.status ?? payload.value.approvalState ?? "Draft"));
 const pendingApproval = computed(() => status.value === "Pending Approval");
 const decide = useAction(async (approve: boolean) =>
@@ -55,11 +55,31 @@ async function toInvoice() {
 	const doc = await invoice.run();
 	if (doc) void router.push(`/app/r/Purchase%20Invoice/${encodeURIComponent(doc.name)}`);
 }
+const received = computed(() => Number(payload.value.perReceived ?? 0));
+const billed = computed(() => Number(payload.value.perBilled ?? 0));
+const submitted = computed(() => data.value?.docstatus === 1);
+const isDraft = computed(() => data.value?.docstatus === 0 && !pendingApproval.value);
+const canReceive = computed(() => submitted.value && received.value < 100 && can("stock", "create"));
+const canBill = computed(() => submitted.value && billed.value < 100 && can("accounts", "create"));
+const progress = (done: number) => (done >= 100 ? "Done" : done > 0 ? `${done}% done` : "Not created yet");
 const chain = computed<ChainNode[]>(() => [
-	{ job: "Purchase order", number: name.value, state: "current" },
-	{ job: "Goods received", number: "Not created yet", state: "next" },
-	{ job: "Supplier invoice", number: "Not created yet", state: "next" },
+	{ job: "Purchase order", number: name.value, state: received.value > 0 ? "done" : "current" },
+	{
+		job: "Goods received",
+		number: progress(received.value),
+		state: received.value >= 100 ? "done" : received.value > 0 ? "current" : "next",
+	},
+	{ job: "Supplier invoice", number: progress(billed.value), state: billed.value >= 100 ? "done" : "next" },
 ]);
+const nextStep = computed(() => {
+	if (pendingApproval.value) return "Waiting for a purchase manager to approve.";
+	if (isDraft.value) return "Not sent yet. Continue the order, then send it for approval.";
+	if (data.value?.docstatus === 2) return "This order was cancelled.";
+	if (received.value < 100 && billed.value < 100) return "Approved. Receive the goods, then bill.";
+	if (received.value < 100) return "Billed. Receive the rest of the goods.";
+	if (billed.value < 100) return "Goods received. Create the supplier invoice.";
+	return "Received and billed. Nothing else is waiting on this order.";
+});
 const pageState = computed(() => (decide.failure.value?.state === "blocked" ? "blocked" : state.value));
 const pageFailure = computed(() => decide.failure.value ?? failure.value);
 </script>
@@ -89,8 +109,20 @@ const pageFailure = computed(() => decide.failure.value ?? failure.value);
 				>Approve</MButton
 			>
 			<MButton
-				v-else-if="data?.docstatus === 1 && can('accounts', 'create')"
+				v-if="isDraft && can('buying', 'create')"
 				variant="primary"
+				:to="`/app/buying/purchase-orders/new?id=${encodeURIComponent(name)}`"
+				>Continue the order</MButton
+			>
+			<MButton
+				v-if="canReceive"
+				:variant="received < 100 ? 'primary' : 'secondary'"
+				:to="`/app/stock/receive/${encodeURIComponent(name)}`"
+				>Receive goods</MButton
+			>
+			<MButton
+				v-if="canBill"
+				:variant="canReceive ? 'secondary' : 'primary'"
 				:loading="invoice.pending.value"
 				@click="toInvoice"
 				>Create supplier invoice</MButton
@@ -125,15 +157,7 @@ const pageFailure = computed(() => decide.failure.value ?? failure.value);
 		</MCard>
 		<template #side>
 			<MCard title="Next">
-				<p class="text-body text-muted">
-					{{
-						pendingApproval
-							? "Waiting for a purchase manager to approve."
-							: status === "To Receive and Bill"
-								? "Approved. Receive the goods, then bill."
-								: "Nothing else is waiting on this order."
-					}}
-				</p>
+				<p class="text-body text-muted">{{ nextStep }}</p>
 			</MCard>
 		</template>
 	</JobPage>

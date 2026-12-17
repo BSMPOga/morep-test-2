@@ -22,7 +22,13 @@ import { purchaseOrderSchema } from "../../shared/buying";
 import { liveTotals } from "../../modules/buying/buying";
 import { getCompany } from "../../modules/company/company.api";
 import { can } from "../../modules/access/access";
-import { draftOrderFromRequest, orderFromQuotation, requestApproval, savePurchaseOrder } from "./buying.api";
+import {
+	draftOrderFromRequest,
+	getOrder,
+	orderFromQuotation,
+	requestApproval,
+	savePurchaseOrder,
+} from "./buying.api";
 
 // P2P.2.3: one order screen. Default, empty, partially filled, validation, blocked, waiting and success all come
 // from what is typed and what the API answers. Held back: quote comparison and supplier score (CAP-32, CAP-18).
@@ -30,9 +36,11 @@ const route = useRoute();
 const request = computed(() => (route.query.request as string | undefined) ?? "");
 // From "Compare supplier quotes" (P2P.2.2 → P2P.2.3) the order is drafted from the chosen quote.
 const quote = computed(() => (route.query.quote as string | undefined) ?? "");
+// A draft saved for later, opened again from its order screen (?id=name).
+const resume = computed(() => (route.query.id as string | undefined) ?? "");
 const draftName = ref<string | null>(null);
 const number = ref<string | null>(null);
-const currency = ref("CAD");
+const currency = ref("");
 const companyCurrency = ref("");
 const form = reactive({
 	supplierId: "",
@@ -47,10 +55,12 @@ const clientErrors = ref<Failure | null>(null);
 const sentTo = ref<string | null>(null);
 
 const prefill = useLoad(async () => {
-	if (!request.value && !quote.value) return null;
-	const doc = quote.value
-		? await orderFromQuotation(quote.value)
-		: await draftOrderFromRequest(request.value);
+	if (!request.value && !quote.value && !resume.value) return null;
+	const doc = resume.value
+		? await getOrder(resume.value)
+		: quote.value
+			? await orderFromQuotation(quote.value)
+			: await draftOrderFromRequest(request.value);
 	const p = (doc.payload ?? {}) as Record<string, unknown>;
 	draftName.value = doc.name;
 	number.value = doc.name;

@@ -6,6 +6,8 @@ import type { RouteRecordRaw } from "vue-router";
 export const ASSETS_MASTERS = [
 	{ path: "assets/categories", doctype: "Asset Category", title: "Asset categories" },
 	{ path: "assets/maintenance-teams", doctype: "Asset Maintenance Team", title: "Maintenance teams" },
+	// The plan for an asset: its recurring tasks, each opening a maintenance log when due.
+	{ path: "assets/maintenance-plans", doctype: "Asset Maintenance", title: "Maintenance plans" },
 	{ path: "assets/employees", doctype: "Employee", title: "Employees" },
 ] as const;
 
@@ -35,6 +37,8 @@ export const ASSETS_DOCUMENTS = [
 		doctype: "Asset Maintenance Log",
 		title: "Maintenance logs",
 		label: "Asset maintenance log",
+		// The maintenance plan opens each log; one made by hand has no plan or task to save against.
+		createEnabled: false,
 	},
 ] as const;
 
@@ -55,6 +59,7 @@ const documentRoutes: RouteRecordRaw[] = ASSETS_DOCUMENTS.flatMap((document) => 
 		listPath: `/app/${path}`,
 		detailPath: `/app/${path}`,
 		...("createPath" in document ? { createPath: document.createPath } : {}),
+		...("createEnabled" in document ? { createEnabled: document.createEnabled } : {}),
 	};
 	return [
 		{ path, component: () => import("../../pages/documents/AppDocumentList.vue"), meta },
@@ -63,6 +68,11 @@ const documentRoutes: RouteRecordRaw[] = ASSETS_DOCUMENTS.flatMap((document) => 
 });
 
 export const routes: RouteRecordRaw[] = [
+	{
+		path: "assets/maintenance/plans/:id",
+		component: () => import("../../pages/masters/MasterForm.vue"),
+		meta: { title: "Asset maintenance", doctype: "Asset Maintenance", listPath: "/app/assets/maintenance" },
+	},
 	...masterRoutes,
 	...documentRoutes,
 	{ path: "assets", component: () => import("./AssetRegister.vue"), meta: { title: "Assets" } },

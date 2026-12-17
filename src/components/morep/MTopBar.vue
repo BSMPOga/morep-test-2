@@ -57,7 +57,7 @@ const emit = defineEmits<{ goTo: [] }>();
 				<p class="px-2 py-1 text-caption text-muted">Only companies you have access to are listed.</p>
 			</MMenu>
 			<RouterLink
-				to="/app/home/approvals"
+				to="/app/home"
 				class="flex h-control shrink-0 items-center gap-1 text-label text-brand"
 				:aria-label="`Notifications, ${notifications ?? 0} waiting`"
 			>

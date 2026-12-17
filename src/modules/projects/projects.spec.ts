@@ -8,7 +8,7 @@ import { masterFor } from "../masters/definitions";
 import { TRANSACTION_FORMS } from "../transactions/forms";
 import ProjectActions from "./ProjectActions.vue";
 
-vi.mock("vue-router", () => ({ useRouter: () => ({ push: vi.fn() }) }));
+vi.mock("vue-router", () => ({ useRouter: () => ({ push: vi.fn() }), useRoute: () => ({ path: "/desk" }) }));
 
 beforeEach(() => {
 	setSession({ accessToken: "tok", refreshToken: "ref" });

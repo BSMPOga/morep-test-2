@@ -3,6 +3,7 @@ import type { MasterOption } from "../masters/masters.api";
 import type { Field } from "../masters/definitions";
 import { enabled, leaf, today, type BuyingForm } from "../buying/buying";
 import { batchColumn, serialColumn } from "../stock/stock";
+import { isCompositeDraft } from "./fills";
 
 // How the asset forms lay out their fields. The API holds every rule; the depreciation schedule it works out on save
 // is shown read-only.
@@ -324,8 +325,8 @@ export const ASSET_FORMS: Record<AssetDoctype, BuyingForm> = {
 	},
 	"Asset Capitalization": {
 		header: [
-			// A draft composite asset; any asset is listed, the API checks it.
-			{ ...asset, key: "targetAssetId", label: "Target Asset", pick: () => true },
+			// Only draft assets marked composite can take what is built.
+			{ ...asset, key: "targetAssetId", label: "Target Asset", pick: isCompositeDraft },
 			{ key: "postingDate", label: "Posting Date", type: "date", required: true },
 			{ ...costCenter },
 			{

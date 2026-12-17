@@ -145,7 +145,7 @@ const chain = computed<ChainNode[] | undefined>(() =>
 	>
 		<template #status>
 			<MStatusChip v-if="registered" tone="success" label="Registered" />
-			<MStatusChip v-else tone="neutral" label="Not sent yet" />
+			<MStatusChip v-else-if="!picking" tone="neutral" label="Not sent yet" />
 		</template>
 		<template #actions>
 			<MButton
@@ -161,6 +161,9 @@ const chain = computed<ChainNode[] | undefined>(() =>
 				:disabled="register.pending.value || !can('assets', 'submit')"
 				@click="register.run()"
 				>Register and start depreciation</MButton
+			>
+			<MButton v-if="registered && doc" :to="`/app/assets/${encodeURIComponent(doc.name)}`"
+				>Open asset</MButton
 			>
 		</template>
 		<NextStepBar

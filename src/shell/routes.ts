@@ -2,7 +2,6 @@ import type { RouteRecordRaw } from "vue-router";
 import { MODULES } from "./nav";
 import { SCREEN_ROUTES } from "./screen-routes";
 import { MASTERS } from "../modules/masters/definitions";
-import { DOCTYPES } from "../modules/documents/doctypes";
 import { FINANCE_DOCUMENTS, FINANCE_MASTERS } from "../screens/accounts/routes";
 import { MANUFACTURING_DOCUMENTS, MANUFACTURING_MASTERS } from "../screens/manufacturing/routes";
 import { PROJECTS_DOCUMENTS, PROJECTS_MASTERS } from "../screens/projects/routes";
@@ -16,7 +15,27 @@ const notAvailable = () => import("../layouts/NotAvailable.vue");
 const packageModules = import.meta.glob<{ routes: RouteRecordRaw[] }>("../screens/*/routes.ts", {
 	eager: true,
 });
-const claimed: RouteRecordRaw[] = Object.values(packageModules).flatMap((m) => m.routes);
+const packageRoutes: RouteRecordRaw[] = Object.values(packageModules).flatMap((m) => m.routes);
+// Every master no package gives a screen of its own still opens in the app (Setup records links here): a Morep
+// list and form under /app/settings/records/<slug>.
+const ownDoctypes = new Set(packageRoutes.map((r) => r.meta?.doctype).filter(Boolean));
+const recordRoutes: RouteRecordRaw[] = MASTERS.filter((m) => !ownDoctypes.has(m.doctype)).flatMap((m) => {
+	const path = `settings/records/${m.path.replace(/^\/desk\//, "")}`;
+	const meta = { title: m.label, doctype: m.doctype, listPath: `/app/${path}` };
+	return [
+		{ path, component: () => import("../pages/masters/MasterList.vue"), meta },
+		{ path: `${path}/new`, component: () => import("../pages/masters/MasterForm.vue"), meta },
+		{ path: `${path}/:id`, component: () => import("../pages/masters/MasterForm.vue"), meta },
+	];
+});
+const claimed: RouteRecordRaw[] = [...packageRoutes, ...recordRoutes];
+// A doctype's app list (the first screen that declares it), for /app/l/<doctype>.
+const appLists: Record<string, string> = {};
+for (const r of claimed) {
+	const doctype = r.meta?.doctype as string | undefined;
+	const listPath = r.meta?.listPath as string | undefined;
+	if (doctype && listPath && !(doctype in appLists)) appLists[doctype] = listPath;
+}
 const taken = new Set(claimed.map((r) => r.path));
 const packageRecords = Object.fromEntries(
 	[
@@ -30,7 +49,18 @@ const packageRecords = Object.fromEntries(
 		...ASSETS_DOCUMENTS,
 	].map(({ doctype, path }) => [doctype, (name: string) => `/app/${path}/${encodeURIComponent(name)}`]),
 );
+// Any package screen that opens one record of a doctype (meta.doctype, path ending in /:name or /:id).
+const claimedRecords = Object.fromEntries(
+	claimed
+		.filter((r) => typeof r.meta?.doctype === "string" && /\/:(name|id)$/.test(r.path))
+		.reverse()
+		.map((r) => [
+			r.meta!.doctype as string,
+			(name: string) => `/app/${r.path.replace(/:(name|id)$/, encodeURIComponent(name))}`,
+		]),
+);
 const appRecordRoutes: Record<string, (name: string) => string> = {
+	...claimedRecords,
 	...packageRecords,
 	Asset: (name) => `/app/assets/${encodeURIComponent(name)}`,
 	BOM: (name) => `/app/production/boms/${encodeURIComponent(name)}`,
@@ -91,19 +121,15 @@ for (const route of Object.keys(SCREEN_ROUTES)) add(route);
 for (const extra of ["/app/help", "/app/home/preferences", "/app/home/delegation", "/app/home/access"])
 	add(extra);
 
-// /app/r/<doctype>/<name>: use the Morep route when that doctype has one; otherwise retain the classic desk fallback.
+// /app/r/<doctype>/<name>: the record's Morep page.
 const recordRoute: RouteRecordRaw = {
 	path: "r/:doctype/:name",
 	redirect: (to) => {
 		const doctype = String(to.params.doctype);
 		const name = String(to.params.name);
 		const appRoute = appRecordRoutes[doctype];
-		if (appRoute) return appRoute(name);
-		const master = MASTERS.find((m) => m.doctype === doctype);
-		if (master) return `${master.path}/${encodeURIComponent(name)}`;
-		const document = DOCTYPES.find((d) => d.doctype === doctype);
-		if (document) return `${document.path}/${encodeURIComponent(name)}`;
-		return "/app/home";
+		// Never the classic desk: an app user must stay in the app (records.spec checks every doctype has a page).
+		return appRoute ? appRoute(name) : "/app/home";
 	},
 };
 
@@ -111,6 +137,11 @@ export const appRoutes: RouteRecordRaw[] = [
 	{ path: "", redirect: "/app/home" },
 	...claimed,
 	recordRoute,
+	// /app/l/<doctype>: the doctype's app list.
+	{
+		path: "l/:doctype",
+		redirect: (to) => appLists[String(to.params.doctype)] ?? "/app/settings/setup-records",
+	},
 	{
 		path: "dev/components",
 		component: () => import("../screens/dev/ComponentsPage.vue"),

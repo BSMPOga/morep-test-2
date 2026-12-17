@@ -58,6 +58,17 @@ const reportRoutes: RouteRecordRaw[] = PROJECTS_REPORTS.map(({ slug, title }) =>
 
 export const routes: RouteRecordRaw[] = [
 	{
+		path: "projects/expense-claims/:name",
+		component: () => import("../../pages/documents/AppDocumentForm.vue"),
+		meta: {
+			title: "Expense claims",
+			documentLabel: "Expense claim",
+			doctype: "Expense Claim",
+			listPath: "/app/projects/expense-claims",
+			detailPath: "/app/projects/expense-claims",
+		},
+	},
+	{
 		path: "projects/gantt",
 		component: () => import("./ProjectBoard.vue"),
 		meta: { title: "Project Gantt", view: "gantt" },

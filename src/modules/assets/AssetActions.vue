@@ -1,16 +1,16 @@
 <script setup lang="ts">
-import { Button } from "frappe-ui";
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
 import { ApiError } from "../../api/client";
+import MButton from "../../components/morep/MButton.vue";
 import { can } from "../access/access";
 import { documentAction, type DocumentRow } from "../documents/documents.api";
+import { assetSellable } from "./sellable";
 
-// An asset's own actions: post the depreciation due today, scrap it on a date, or restore a scrapped one.
+// An asset's own actions: post the depreciation due today, sell or scrap it (on its own screen), or restore a
+// scrapped one.
 const props = defineProps<{ doc: DocumentRow; dirty: boolean }>();
 const emit = defineEmits<{ changed: [doc: DocumentRow]; error: [message: string] }>();
 const busy = ref(false);
-const scrapping = ref(false);
-const scrapDate = ref(new Date().toISOString().slice(0, 10));
 
 const payload = computed(() => props.doc.payload ?? {});
 const status = computed(() => String(payload.value.status ?? ""));
@@ -20,15 +20,24 @@ const live = computed(
 const show = computed(() => ({
 	depreciate:
 		live.value && Boolean(payload.value.calculateDepreciation) && status.value !== "Fully Depreciated",
-	scrap: live.value,
+	dispose: live.value,
 	restore: status.value === "Scrapped" && can("assets", "submit"),
 }));
+// The way out is named for what the item allows: an item that cannot be sold can only be scrapped.
+const sellable = ref(false);
+watch(
+	() => payload.value.itemId,
+	async (itemId) => {
+		sellable.value = live.value ? await assetSellable(itemId).catch(() => false) : false;
+	},
+	{ immediate: true },
+);
+const disposePath = computed(() => `/app/assets/${encodeURIComponent(props.doc.name)}/dispose`);
 
-async function act(action: string, body?: Record<string, unknown>) {
+async function act(action: string) {
 	busy.value = true;
 	try {
-		emit("changed", await documentAction(props.doc.doctype, props.doc.name, action, body));
-		scrapping.value = false;
+		emit("changed", await documentAction(props.doc.doctype, props.doc.name, action));
 	} catch (cause) {
 		emit("error", cause instanceof ApiError ? cause.message : "Something went wrong. Try again.");
 	} finally {
@@ -38,25 +47,11 @@ async function act(action: string, body?: Record<string, unknown>) {
 </script>
 
 <template>
-	<Button v-if="show.depreciate" variant="subtle" :loading="busy" @click="act('depreciate')"
-		>Post Depreciation</Button
+	<MButton v-if="show.depreciate" :loading="busy" @click="act('depreciate')">Post depreciation</MButton>
+	<MButton v-if="show.dispose" variant="destructive" :disabled="busy" :to="disposePath">{{
+		sellable ? "Sell or scrap" : "Scrap"
+	}}</MButton>
+	<MButton v-if="show.restore" variant="primary" :loading="busy" @click="act('restore')"
+		>Restore asset</MButton
 	>
-	<template v-if="show.scrap">
-		<template v-if="scrapping">
-			<input
-				v-model="scrapDate"
-				type="date"
-				aria-label="Scrap Date"
-				class="h-7 rounded border border-outline-gray-2 bg-surface-base px-2 text-base text-ink-gray-8"
-			/>
-			<Button variant="subtle" :disabled="busy" @click="scrapping = false">Back</Button>
-			<Button variant="solid" theme="red" :loading="busy" @click="act('scrap', { date: scrapDate })"
-				>Scrap Asset</Button
-			>
-		</template>
-		<Button v-else variant="subtle" theme="red" :disabled="busy" @click="scrapping = true"
-			>Scrap Asset</Button
-		>
-	</template>
-	<Button v-if="show.restore" variant="solid" :loading="busy" @click="act('restore')">Restore Asset</Button>
 </template>

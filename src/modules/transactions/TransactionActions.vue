@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import { recordLink } from "../../shell/links";
 import type { Resource } from "../../shared";
-import { Button, Dropdown } from "frappe-ui";
+import ActButton from "../../components/ui/ActButton.vue";
+import ActMenu from "../../components/ui/ActMenu.vue";
 import { computed, onMounted, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { ApiError, apiRequest } from "../../api/client";
@@ -253,7 +255,7 @@ const make = (target: string, body: Record<string, unknown> = {}) => {
 	return run(
 		() => makeFrom(target, props.doc.doctype, props.doc.name, body),
 		async (doc) => {
-			await router.push(`${doctypeFor(target)!.path}/${encodeURIComponent(doc.name)}`);
+			await router.push(recordLink(target, doc.name, route.path));
 		},
 	);
 };
@@ -291,49 +293,54 @@ onMounted(async () => {
 </script>
 
 <template>
-	<Button
+	<ActButton
 		v-if="show.requestApproval"
 		variant="solid"
 		:loading="busy"
 		:disabled="dirty"
 		@click="act('request-approval')"
-		>Request Approval</Button
+		>Request Approval</ActButton
 	>
 	<template v-if="show.approve">
-		<Button variant="subtle" theme="red" :disabled="busy" @click="act('reject')">Reject</Button>
-		<Button variant="solid" :loading="busy" @click="act('approve')">Approve</Button>
+		<ActButton variant="subtle" theme="red" :disabled="busy" @click="act('reject')">Reject</ActButton>
+		<ActButton variant="solid" :loading="busy" @click="act('approve')">Approve</ActButton>
 	</template>
-	<Button v-if="show.hold" variant="subtle" :disabled="busy" @click="act('hold')">Hold</Button>
-	<Button v-if="show.resume" variant="subtle" :disabled="busy" @click="act('resume')">Resume</Button>
-	<Button v-if="show.close" variant="subtle" :disabled="busy" @click="act('close')">Close</Button>
-	<Button v-if="show.reopen" variant="subtle" :disabled="busy" @click="act('reopen')">Reopen</Button>
-	<Button v-if="show.invoice && order" variant="solid" :loading="busy" @click="make(order.invoice)"
-		>Create {{ order.invoice }}</Button
+	<ActButton v-if="show.hold" variant="subtle" :disabled="busy" @click="act('hold')">Hold</ActButton>
+	<ActButton v-if="show.resume" variant="subtle" :disabled="busy" @click="act('resume')">Resume</ActButton>
+	<ActButton v-if="show.close" variant="subtle" :disabled="busy" @click="act('close')">Close</ActButton>
+	<ActButton v-if="show.reopen" variant="subtle" :disabled="busy" @click="act('reopen')">Reopen</ActButton>
+	<ActButton v-if="show.invoice && order" variant="solid" :loading="busy" @click="make(order.invoice)"
+		>Create {{ order.invoice }}</ActButton
 	>
-	<Button v-if="show.next && next" variant="solid" :loading="busy" @click="make(next.target)"
-		>Create {{ next.target }}</Button
+	<ActButton v-if="show.next && next" variant="solid" :loading="busy" @click="make(next.target)"
+		>Create {{ next.target }}</ActButton
 	>
-	<Dropdown v-if="show.quotation" :options="quotedSuppliers">
-		<Button variant="solid" :loading="busy">Create Supplier Quotation</Button>
-	</Dropdown>
-	<Button
+	<ActMenu
+		v-if="show.quotation"
+		label="Create Supplier Quotation"
+		:options="quotedSuppliers"
+		:loading="busy"
+	/>
+	<ActButton
 		v-for="stockMake in stockMakes"
 		:key="stockMake.label"
 		variant="subtle"
 		:loading="busy"
 		@click="make(stockMake.target)"
-		>{{ stockMake.label }}</Button
+		>{{ stockMake.label }}</ActButton
 	>
-	<Button
+	<ActButton
 		v-if="doc.doctype === 'Sales Invoice' && doc.docstatus === 0 && !payload.isReturn && payload.customerId"
 		variant="subtle"
 		:loading="busy"
 		:disabled="dirty"
 		@click="fetchTimesheets"
-		>Get Timesheets</Button
+		>Get Timesheets</ActButton
 	>
-	<Button v-if="show.asset" variant="subtle" :loading="busy" @click="make('Asset')">Create Asset</Button>
-	<Button v-if="show.note" variant="subtle" :loading="busy" @click="make(doc.doctype)">{{
+	<ActButton v-if="show.asset" variant="subtle" :loading="busy" @click="make('Asset')"
+		>Create Asset</ActButton
+	>
+	<ActButton v-if="show.note" variant="subtle" :loading="busy" @click="make(doc.doctype)">{{
 		NOTES[doc.doctype]
-	}}</Button>
+	}}</ActButton>
 </template>

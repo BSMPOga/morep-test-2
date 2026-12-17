@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { Button } from "frappe-ui";
+import { recordLink } from "../../shell/links";
+import ActButton from "../../components/ui/ActButton.vue";
 import { computed, ref } from "vue";
-import { useRouter } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 import { ApiError } from "../../api/client";
 import { can } from "../access/access";
 import { documentAction, makeFrom, type DocumentRow } from "../documents/documents.api";
@@ -18,6 +19,7 @@ import type { MasterOption } from "../masters/masters.api";
 const props = defineProps<{ doc: DocumentRow; dirty: boolean }>();
 const emit = defineEmits<{ changed: [doc: DocumentRow]; error: [message: string] }>();
 const router = useRouter();
+const route = useRoute();
 const busy = ref(false);
 // An action that needs a supplier or warehouse first: the picker shows in place of the buttons.
 interface Choice {
@@ -76,8 +78,7 @@ const show = computed(() => {
 	};
 });
 
-const open = (doctype: string, name: string) =>
-	router.push(`${doctypeFor(doctype)!.path}/${encodeURIComponent(name)}`);
+const open = (doctype: string, name: string) => router.push(recordLink(doctype, name, route.path));
 
 async function run(work: () => Promise<void>) {
 	busy.value = true;
@@ -112,34 +113,34 @@ const blanketTarget = computed(() =>
 </script>
 
 <template>
-	<Button
+	<ActButton
 		v-if="show.start"
 		variant="solid"
 		:loading="busy"
 		@click="make('Stock Entry', { purpose: 'Material Transfer for Manufacture' })"
-		>Start</Button
+		>Start</ActButton
 	>
-	<Button
+	<ActButton
 		v-if="show.finish"
 		variant="solid"
 		:loading="busy"
 		@click="make('Stock Entry', { purpose: 'Manufacture' })"
-		>Finish</Button
+		>Finish</ActButton
 	>
-	<Button
+	<ActButton
 		v-if="show.consume"
 		variant="subtle"
 		:loading="busy"
 		@click="make('Stock Entry', { purpose: 'Material Consumption for Manufacture' })"
-		>Consume Material</Button
+		>Consume Material</ActButton
 	>
-	<Button v-if="show.stop" variant="subtle" :disabled="busy" @click="act('stop')">Stop</Button>
-	<Button v-if="show.close" variant="subtle" :disabled="busy" @click="act('close')">Close</Button>
-	<Button v-if="show.resume" variant="subtle" :disabled="busy" @click="act('resume')">Resume</Button>
+	<ActButton v-if="show.stop" variant="subtle" :disabled="busy" @click="act('stop')">Stop</ActButton>
+	<ActButton v-if="show.close" variant="subtle" :disabled="busy" @click="act('close')">Close</ActButton>
+	<ActButton v-if="show.resume" variant="subtle" :disabled="busy" @click="act('resume')">Resume</ActButton>
 	<template v-if="show.plan">
-		<Button variant="subtle" :loading="busy" @click="act('make-work-orders')">Make Work Orders</Button>
-		<Button variant="subtle" :loading="busy" @click="act('make-material-request')"
-			>Make Material Request</Button
+		<ActButton variant="subtle" :loading="busy" @click="act('make-work-orders')">Make Work Orders</ActButton>
+		<ActButton variant="subtle" :loading="busy" @click="act('make-material-request')"
+			>Make Material Request</ActButton
 		>
 	</template>
 	<template v-if="choice">
@@ -151,10 +152,12 @@ const blanketTarget = computed(() =>
 			:placeholder="choice.label"
 			class="w-56"
 		/>
-		<Button variant="subtle" :disabled="busy" @click="choice = null">Back</Button>
-		<Button variant="solid" :loading="busy" :disabled="!chosen" @click="choice.go(chosen)">Continue</Button>
+		<ActButton variant="subtle" :disabled="busy" @click="choice = null">Back</ActButton>
+		<ActButton variant="solid" :loading="busy" :disabled="!chosen" @click="choice.go(chosen)"
+			>Continue</ActButton
+		>
 	</template>
-	<Button
+	<ActButton
 		v-if="show.order && !choice"
 		variant="solid"
 		:loading="busy"
@@ -166,9 +169,9 @@ const blanketTarget = computed(() =>
 				go: (supplierId) => make('Purchase Order', { supplierId }),
 			})
 		"
-		>Create Purchase Order</Button
+		>Create Purchase Order</ActButton
 	>
-	<Button
+	<ActButton
 		v-if="show.transfer && !choice"
 		variant="solid"
 		:loading="busy"
@@ -180,21 +183,21 @@ const blanketTarget = computed(() =>
 				go: (fromWarehouseId) => make('Stock Entry', { fromWarehouseId }),
 			})
 		"
-		>Create Stock Entry</Button
+		>Create Stock Entry</ActButton
 	>
-	<Button v-if="show.issue" variant="solid" :loading="busy" @click="make('Stock Entry', {})"
-		>Create Stock Entry</Button
+	<ActButton v-if="show.issue" variant="solid" :loading="busy" @click="make('Stock Entry', {})"
+		>Create Stock Entry</ActButton
 	>
-	<Button v-if="show.workOrder" variant="solid" :loading="busy" @click="make('Work Order', {})"
-		>Create Work Order</Button
+	<ActButton v-if="show.workOrder" variant="solid" :loading="busy" @click="make('Work Order', {})"
+		>Create Work Order</ActButton
 	>
 	<template v-if="show.subcontract">
-		<Button variant="subtle" :loading="busy" @click="make('Stock Entry', {})">Send Materials</Button>
-		<Button variant="solid" :loading="busy" @click="make('Subcontracting Receipt', {})"
-			>Create Receipt</Button
+		<ActButton variant="subtle" :loading="busy" @click="make('Stock Entry', {})">Send Materials</ActButton>
+		<ActButton variant="solid" :loading="busy" @click="make('Subcontracting Receipt', {})"
+			>Create Receipt</ActButton
 		>
 	</template>
-	<Button
+	<ActButton
 		v-if="show.blanket && !choice"
 		variant="solid"
 		:loading="busy"
@@ -206,9 +209,9 @@ const blanketTarget = computed(() =>
 				go: (warehouseId) => make(blanketTarget, { warehouseId }),
 			})
 		"
-		>Create {{ blanketTarget }}</Button
+		>Create {{ blanketTarget }}</ActButton
 	>
-	<Button v-if="show.schedule" variant="solid" :loading="busy" @click="make('Production Plan', {})"
-		>Create Production Plan</Button
+	<ActButton v-if="show.schedule" variant="solid" :loading="busy" @click="make('Production Plan', {})"
+		>Create Production Plan</ActButton
 	>
 </template>

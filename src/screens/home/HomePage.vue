@@ -17,6 +17,8 @@ import { flags } from "../../shared/flags";
 import { formatDate, formatNumber, formatTime, inCurrency } from "../../shared/format";
 import type { Resource } from "../../shared";
 import { pageDocuments } from "../../modules/documents/documents.api";
+import { toFailure } from "../../layouts/states";
+import { loadWaiting, type WaitingItem } from "./waiting";
 
 const mode = useShellMode();
 const home = computed(() => inCurrency(HOMES[persona.value.home] ?? HOMES["HOME.3"]!));
@@ -24,7 +26,9 @@ const today = new Date();
 const dateLine = computed(
 	() => today.toLocaleDateString("en-CA", { weekday: "long" }) + " " + formatDate(today),
 );
-const phoneDateLine = computed(() => "Wed " + formatDate(today));
+const phoneDateLine = computed(
+	() => today.toLocaleDateString("en-CA", { weekday: "short" }) + " " + formatDate(today),
+);
 const greetingName = computed(() =>
 	persona.value.key === "raj" ? (loaded.value ? "Raj Patel" : persona.value.name) : firstName.value,
 );
@@ -40,9 +44,13 @@ async function loadLive() {
 	await Promise.all(
 		tiles.map(async (tile) => {
 			try {
-				const page = await pageDocuments(tile.live!.doctype, { limit: 1, docstatus: tile.live!.docstatus });
+				const source = tile.live;
+				const total =
+					"count" in source
+						? await source.count()
+						: (await pageDocuments(source.doctype, { limit: 1, docstatus: source.docstatus })).total;
 				live.value[tile.label] = {
-					value: formatNumber(String(page.total), 0),
+					value: formatNumber(String(total), 0),
 					refresh: `Updated ${formatTime(new Date())}`,
 				};
 			} catch {
@@ -54,21 +62,39 @@ async function loadLive() {
 }
 watch(home, () => void loadLive(), { immediate: true });
 
+// Real work waiting on this person; the design's sample cards (actions disabled) only when there is none.
+const realWaiting = ref<WaitingItem[]>([]);
+const acting = ref("");
+const actionError = ref("");
+async function refreshWaiting() {
+	try {
+		realWaiting.value = await loadWaiting();
+	} catch {
+		realWaiting.value = [];
+	}
+}
+async function act(item: WaitingItem, action: WaitingItem["actions"][number]) {
+	acting.value = item.key;
+	actionError.value = "";
+	try {
+		await action.run();
+		await refreshWaiting();
+	} catch (cause) {
+		actionError.value = `${item.kind}: ${toFailure(cause).message}`;
+	} finally {
+		acting.value = "";
+	}
+}
+void refreshWaiting();
+
 const visibleTiles = computed(() => {
-	return home.value.tiles.filter((tile) => {
-		if (
-			/CA\$|US\$|NGN/.test(`${tile.sample.value} ${tile.sample.change ?? ""}`) &&
-			!canReadMoneyAt(tile.to, tile.resource)
-		)
-			return false;
-		return tile.live || flags.homeSampleTiles;
-	});
+	return home.value.tiles.filter((tile) => canOpen(tile.to, tile.resource));
 });
-function canReadMoneyAt(path: string, explicitResource?: Resource) {
+function canOpen(path: string, explicitResource?: Resource) {
 	if (explicitResource) return can(explicitResource, "read");
 	const resources = moduleOfPath(path)?.resources;
 	return (
-		resources !== undefined && resources !== "any" && resources.some((resource) => can(resource, "read"))
+		resources === undefined || resources === "any" || resources.some((resource) => can(resource, "read"))
 	);
 }
 function canReadWaitingMoney(item: HomeWaiting) {
@@ -81,14 +107,11 @@ const visibleToday = computed(() =>
 	),
 );
 function tileProps(tile: HomeTile) {
-	if (tile.live) {
-		const value = live.value[tile.label];
-		if (value === "error") return { value: "—", change: "Could not load", refresh: "" };
-		return value
-			? { value: value.value, refresh: value.refresh, change: undefined }
-			: { value: undefined, refresh: undefined, change: undefined, loading: true };
-	}
-	return tile.sample;
+	const value = live.value[tile.label];
+	if (value === "error") return { value: "—", change: "Could not load", refresh: "" };
+	return value
+		? { value: value.value, refresh: value.refresh, change: undefined }
+		: { value: undefined, refresh: undefined, change: undefined, loading: true };
 }
 
 const phone = computed(() => mode.value === "phone");
@@ -134,7 +157,7 @@ function todayTone(state?: string): "neutral" | "info" | "success" | "warning" |
 				<MButton v-if="showInboxButton" variant="primary" :to="home.primary.to">Open inbox</MButton>
 			</div>
 			<MButton v-else variant="primary" :to="home.primary.to" block>
-				{{ home.primary.label }}<span v-if="home.primary.label === 'Approve time'"> (38 h)</span>
+				{{ home.primary.label }}
 			</MButton>
 		</header>
 
@@ -158,7 +181,7 @@ function todayTone(state?: string): "neutral" | "info" | "success" | "warning" |
 			aria-label="Loading"
 			class="flex flex-col gap-2 rounded-md border border-line bg-surface-0 p-4"
 		>
-			<p class="text-label text-muted">Loading this record…</p>
+			<p class="text-label text-muted">Loading your figures…</p>
 			<MSkeleton class="h-9 w-full" />
 			<MSkeleton class="h-5 w-full" />
 			<MSkeleton class="h-9 w-full" />
@@ -201,7 +224,7 @@ function todayTone(state?: string): "neutral" | "info" | "success" | "warning" |
 		</MCard>
 
 		<section
-			v-if="!phone && !tablet && home.waiting.length"
+			v-if="!phone && !tablet && (realWaiting.length || home.waiting.length)"
 			aria-labelledby="waiting-title"
 			class="flex flex-col gap-4"
 		>
@@ -211,8 +234,34 @@ function todayTone(state?: string): "neutral" | "info" | "success" | "warning" |
 					<!-- <p class="text-caption text-muted">
 						Sample items. Approval actions are unavailable until the workflow is supported.
 					</p> -->
+					<MBanner v-if="actionError" type="blocked" :message="actionError" />
 					<MInboxCard
-						v-for="item in home.waiting"
+						v-for="item in realWaiting"
+						:key="item.key"
+						:kind="item.kind"
+						:amount="item.amount"
+						:title="item.title"
+						:meta="item.meta"
+					>
+						<template v-if="item.overdue" #flags>
+							<MStatusChip label="Overdue" tone="danger" />
+						</template>
+						<template #actions>
+							<MButton
+								v-for="(action, index) in item.actions"
+								:key="action.label"
+								:variant="index === 0 ? 'primary' : 'tertiary'"
+								:loading="acting === item.key && index === 0"
+								:disabled="Boolean(acting)"
+								@click="act(item, action)"
+							>
+								{{ action.label }}
+							</MButton>
+							<MButton variant="tertiary" :to="item.to">Open</MButton>
+						</template>
+					</MInboxCard>
+					<MInboxCard
+						v-for="item in realWaiting.length ? [] : home.waiting"
 						:key="item.kind"
 						:kind="item.kind"
 						:amount="canReadWaitingMoney(item) ? item.amount : undefined"
@@ -236,7 +285,7 @@ function todayTone(state?: string): "neutral" | "info" | "success" | "warning" |
 						</template>
 					</MInboxCard>
 				</div>
-				<MCard v-if="persona.key === 'marc'" title="Why this home looks like this">
+				<MCard v-if="persona.key === 'marc' && !realWaiting.length" title="Why this home looks like this">
 					<p class="text-body text-ink">
 						Marc sees no amounts: System Manager has no read on money DocTypes (separation of duties).
 					</p>

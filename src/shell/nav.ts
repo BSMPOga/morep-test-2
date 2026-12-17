@@ -341,6 +341,7 @@ export const MODULES: NavModule[] = [
 				j("Maintenance", "/app/assets/maintenance"),
 				j("Repairs", "/app/assets/repairs"),
 				j("Move or hand over", "/app/assets/move"),
+				j("Maintenance plans", "/app/assets/maintenance-plans"),
 				j("Maintenance logs", "/app/assets/maintenance-logs"),
 				j("Maintenance teams", "/app/assets/maintenance-teams"),
 			),
