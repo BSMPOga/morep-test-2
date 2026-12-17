@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
 	currencySymbol,
 	setOrganizationCurrency,
+	groupDigits,
 	formatDate,
 	formatDateTime,
 	formatMoney,
@@ -43,5 +44,17 @@ describe("format", () => {
 			"Not sent yet · Sophie · 8 Dec 2026, 09:05",
 		);
 		expect(statusLine("Draft")).toBe("Draft");
+	});
+});
+
+describe("groupDigits", () => {
+	it("adds thousands commas without rounding and leaves anything else alone", () => {
+		expect(groupDigits("132147782.24")).toBe("132,147,782.24");
+		expect(groupDigits("-1234.5")).toBe("-1,234.5");
+		expect(groupDigits("1234.")).toBe("1,234.");
+		expect(groupDigits(999)).toBe("999");
+		expect(groupDigits("MAT-STE-0001")).toBe("MAT-STE-0001");
+		expect(groupDigits("2026-12-16")).toBe("2026-12-16");
+		expect(groupDigits(null)).toBe("");
 	});
 });

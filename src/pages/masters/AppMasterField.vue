@@ -11,7 +11,8 @@ import MTextarea from "../../components/morep/MTextarea.vue";
 import type { LineColumn } from "../../components/morep/MLinesTable.vue";
 import { blank, withLink, type Field } from "../../modules/masters/definitions";
 
-const props = defineProps<{ field: Field; disabled?: boolean }>();
+// `cellId`: drawn in a table cell, the column header names the field, so only the control shows (no label row).
+const props = defineProps<{ field: Field; disabled?: boolean; cellId?: string }>();
 const model = defineModel<unknown>();
 const checked = computed({
 	get: () => Boolean(model.value),
@@ -67,10 +68,44 @@ function setLine(line: Record<string, unknown>, key: string, value: unknown) {
 				:field="withLink(column, slotProps.line)"
 				:model-value="slotProps.line[column.key]"
 				:disabled="disabled"
+				:cell-id="slotProps.id"
 				@update:model-value="(value) => setLine(slotProps.line, column.key, value)"
 			/>
 		</template>
 	</MLinesTable>
+	<div v-else-if="cellId" class="min-w-0">
+		<label :for="cellId" class="sr-only">{{ field.label }}</label>
+		<MLinkField
+			v-if="field.type === 'link' && field.link"
+			v-model="link"
+			:doctype="field.link"
+			:pick="field.pick"
+			:id="cellId"
+			:disabled="disabled || field.readOnly"
+		/>
+		<MSelect
+			v-else-if="field.type === 'select'"
+			v-model="text"
+			:id="cellId"
+			:options="options"
+			placeholder="Choose"
+			:required="field.required"
+			:disabled="disabled || field.readOnly"
+		/>
+		<MDateInput
+			v-else-if="field.type === 'date'"
+			v-model="date"
+			:id="cellId"
+			:disabled="disabled || field.readOnly"
+		/>
+		<MInput
+			v-else
+			v-model="text"
+			:id="cellId"
+			:kind="field.type === 'decimal' || field.type === 'int' ? 'quantity' : 'text'"
+			:disabled="disabled || field.readOnly"
+		/>
+	</div>
 	<MField v-else v-slot="f" :label="field.label" :required="field.required" :disabled="disabled">
 		<MLinkField
 			v-if="field.type === 'link' && field.link"
@@ -87,6 +122,7 @@ function setLine(line: Record<string, unknown>, key: string, value: unknown) {
 			:id="f.id"
 			:options="options"
 			placeholder="Choose"
+			:required="field.required"
 			:described-by="f.describedBy"
 			:disabled="disabled || field.readOnly"
 		/>

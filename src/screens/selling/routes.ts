@@ -1,5 +1,15 @@
 import type { RouteRecordRaw } from "vue-router";
 
+// Sales invoices: the classic list; its create button opens the invoice screen.
+const invoices = {
+	title: "Sales invoices",
+	documentLabel: "Sales invoice",
+	doctype: "Sales Invoice",
+	listPath: "/app/sales/invoices",
+	detailPath: "/app/sales/invoices",
+	createPath: "/app/sales/invoices/new",
+};
+
 export const routes: RouteRecordRaw[] = [
 	{
 		path: "sales/customers",
@@ -80,6 +90,26 @@ export const routes: RouteRecordRaw[] = [
 		component: () => import("./ReadyToInvoice.vue"),
 		meta: { title: "Customer invoices" },
 	},
+	{
+		path: "sales/invoices",
+		component: () => import("../../pages/documents/AppDocumentList.vue"),
+		meta: invoices,
+	},
+	{
+		path: "sales/invoices/:name",
+		component: () => import("../../pages/documents/AppDocumentForm.vue"),
+		meta: invoices,
+	},
+	// Customer groups (a tree, as on the classic desk): list, add, and one group by id.
+	...["sales/customer-groups", "sales/customer-groups/new", "sales/customer-groups/:id"].map(
+		(path, index) => ({
+			path,
+			component: index
+				? () => import("../../pages/masters/MasterForm.vue")
+				: () => import("../../pages/masters/MasterList.vue"),
+			meta: { title: "Customer groups", doctype: "Customer Group", listPath: "/app/sales/customer-groups" },
+		}),
+	),
 	{
 		path: "sales/invoices/new",
 		component: () => import("./InvoiceNew.vue"),

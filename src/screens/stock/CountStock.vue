@@ -12,6 +12,7 @@ import {
 	MLinkField,
 	MSelect,
 	MStatusChip,
+	MTextarea,
 } from "../../components/morep";
 import type { LineColumn } from "../../components/morep/MLinesTable.vue";
 import type { ChainNode } from "../../components/morep/MDocumentChain.vue";
@@ -38,6 +39,9 @@ type Line = {
 	// From the balance; a line added by hand has none.
 	fromBalance: boolean;
 	hasBatch: boolean;
+	hasSerial: boolean;
+	// One serial number per line (commas also split), for serial-numbered items.
+	serials: string;
 	system: string;
 	rate: string;
 	counted: string;
@@ -50,6 +54,8 @@ const newLine = (): Line => ({
 	item: "",
 	fromBalance: false,
 	hasBatch: false,
+	hasSerial: false,
+	serials: "",
 	system: "0",
 	rate: "",
 	counted: "",
@@ -77,12 +83,15 @@ watch(warehouse, async (id) => {
 			rows.map((row) => row.itemId),
 		);
 		const batched = new Set(items.filter((item) => item.hasBatchNo).map((item) => item.id));
+		const serialised = new Set(items.filter((item) => item.hasSerialNo).map((item) => item.id));
 		lines.value = rows.map((row) => ({
 			key: row.itemId,
 			itemId: row.itemId,
 			item: row.itemName || row.item,
 			fromBalance: true,
 			hasBatch: batched.has(row.itemId),
+			hasSerial: serialised.has(row.itemId),
+			serials: "",
 			system: row.balanceQty,
 			rate: row.valuationRate,
 			counted: "",
@@ -97,9 +106,11 @@ watch(warehouse, async (id) => {
 
 async function itemChosen(line: Line) {
 	line.batchId = "";
+	line.serials = "";
 	const [item] = line.itemId ? await optionsByIds("Item", [line.itemId]) : [];
 	line.item = item?.name ?? "";
 	line.hasBatch = Boolean(item?.hasBatchNo);
+	line.hasSerial = Boolean(item?.hasSerialNo);
 }
 
 const difference = (line: Line) => (line.counted === "" ? 0 : Number(line.counted) - Number(line.system));
@@ -114,6 +125,7 @@ const columns = computed<LineColumn[]>(() => [
 	{ key: "counted", label: "Counted", kind: "quantity", width: "w-32" },
 	{ key: "rate", label: "Valuation rate", kind: "quantity", width: "w-36" },
 	{ key: "batchId", label: "Batch", width: "w-44" },
+	{ key: "serialNos", label: "Serial numbers", width: "w-52" },
 	...(showSystem.value
 		? ([
 				{
@@ -149,10 +161,16 @@ const fieldError = (path: string) =>
 const counted = computed(() => lines.value.filter((line) => line.itemId && line.counted !== ""));
 const lineErrors = computed(() => {
 	const out: Record<string, string> = {};
-	for (const field of ["itemId", "qty", "valuationRate", "batchId"]) {
+	for (const field of ["itemId", "qty", "valuationRate", "batchId", "serialNos"]) {
 		counted.value.forEach((line, index) => {
 			const message = fieldError(`items.${index}.${field}`);
-			const key = { itemId: "item", qty: "counted", valuationRate: "rate", batchId: "batchId" }[field];
+			const key = {
+				itemId: "item",
+				qty: "counted",
+				valuationRate: "rate",
+				batchId: "batchId",
+				serialNos: "serialNos",
+			}[field];
 			if (message) out[`items.${lines.value.indexOf(line)}.${key}`] = message;
 		});
 	}
@@ -181,6 +199,7 @@ async function run() {
 				qty: line.counted,
 				valuationRate: line.rate.includes(".") ? Number(line.rate).toFixed(4) : line.rate,
 				batchId: line.batchId || null,
+				serialNos: line.hasSerial ? line.serials : [],
 			})),
 		});
 		if (!body) {
@@ -359,6 +378,20 @@ const chain = computed<ChainNode[]>(() => [
 					</template>
 					<span v-else class="block pt-1 text-muted">—</span>
 				</template>
+				<template #cell-serialNos="{ line, id, invalid, describedBy }">
+					<template v-if="line.hasSerial">
+						<label :for="id" class="sr-only">Serial numbers {{ line.item }}</label>
+						<MTextarea
+							v-model="line.serials"
+							:id="id"
+							:rows="2"
+							placeholder="One per line"
+							:invalid="invalid"
+							:described-by="describedBy"
+						/>
+					</template>
+					<span v-else class="block pt-1 text-muted">—</span>
+				</template>
 			</MLinesTable>
 			<ul class="flex flex-col gap-2 md:hidden" data-lines>
 				<li
@@ -393,6 +426,9 @@ const chain = computed<ChainNode[]>(() => [
 							:id="f.id"
 							:pick="(o) => o.itemId === line.itemId && !o.disabled"
 						/>
+					</MField>
+					<MField v-if="line.hasSerial" v-slot="f" :label="`Serial numbers ${line.item}`">
+						<MTextarea v-model="line.serials" :id="f.id" :rows="2" placeholder="One per line" />
 					</MField>
 				</li>
 			</ul>

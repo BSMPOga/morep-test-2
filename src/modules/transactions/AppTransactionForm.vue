@@ -6,10 +6,12 @@ import MField from "../../components/morep/MField.vue";
 import MLinesTable, { type LineColumn } from "../../components/morep/MLinesTable.vue";
 import { blank, withLink, type Field } from "../masters/definitions";
 import { itemDetails } from "../documents/documents.api";
+import { getMaster } from "../masters/masters.api";
 import { liveTotals } from "../buying/buying";
 import { sum } from "../money/amounts";
 import { company } from "../../shell/me";
 import { toFailure, type Failure } from "../../layouts/states";
+import { groupDigits } from "../../shared/format";
 import { TRANSACTION_FORMS } from "./forms";
 import AppTransactionField from "./AppTransactionField.vue";
 
@@ -51,7 +53,7 @@ const itemDetailsFailure = ref<Failure | null>(null);
 const display = (table: string, index: number, key: string) =>
 	table === "items" && key === "amount" && totals.value
 		? money(totals.value.items[index]?.amount)
-		: String(rows(table)[index]?.[key] ?? "");
+		: groupDigits(rows(table)[index]?.[key]);
 const columns = (table: { key: string; columns: Field[] }): LineColumn[] =>
 	table.columns.map((field) => ({
 		key: field.key,
@@ -98,6 +100,33 @@ watch(
 			} catch (cause) {
 				itemDetailsFailure.value = toFailure(cause);
 			}
+		}
+	},
+);
+
+// A quality inspection's template fills the readings with its parameters and limits, as on the classic desk.
+watch(
+	() => model.value.templateId,
+	async (next, previous) => {
+		if (props.doctype !== "Quality Inspection" || props.disabled || !next || next === previous) return;
+		if (previous === undefined && rows("readings").length) return;
+		try {
+			const template = await getMaster("Quality Inspection Template", String(next));
+			const parameters = (template.parameters as Line[] | undefined) ?? [];
+			update({
+				readings: parameters.map((row) => ({
+					parameterId: row.parameterId,
+					numeric: row.numeric ?? true,
+					minValue: row.minValue ?? "",
+					maxValue: row.maxValue ?? "",
+					value: row.value ?? "",
+					reading: "",
+					manualInspection: false,
+					status: "",
+				})),
+			});
+		} catch {
+			// The readings can still be added by hand; the save names any that are missing.
 		}
 	},
 );

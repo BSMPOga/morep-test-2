@@ -94,7 +94,8 @@ export const STOCK_OPERATIONS_FORMS: Record<StockOperationsDoctype, BuyingForm> 
 						link: "Quality Inspection Parameter",
 						required: true,
 					},
-					{ key: "numeric", label: "Numeric", type: "check" },
+					// Numeric by default, as on the template: unticked, a number within limits is compared as text.
+					{ key: "numeric", label: "Numeric", type: "check", default: true },
 					{ key: "minValue", label: "Min", type: "data" },
 					{ key: "maxValue", label: "Max", type: "data" },
 					{ key: "value", label: "Acceptance Value", type: "data" },

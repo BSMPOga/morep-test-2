@@ -154,6 +154,7 @@ const items = computed(() => [
 						<MLinkField
 							v-model="customerId"
 							doctype="Customer"
+							:pick="(o) => !o.disabled && o.enabled !== false"
 							:id="f.id"
 							:described-by="f.describedBy"
 							:invalid="f.invalid"

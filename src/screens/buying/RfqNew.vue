@@ -80,7 +80,11 @@ async function send() {
 		<MCard title="Suppliers">
 			<div v-for="(supplier, index) in form.suppliers" :key="index" class="grid gap-4 md:grid-cols-2">
 				<MField v-slot="f" label="Supplier"
-					><MLinkField v-model="supplier.supplierId" doctype="Supplier" :id="f.id"
+					><MLinkField
+						v-model="supplier.supplierId"
+						doctype="Supplier"
+						:pick="(o) => !o.disabled && o.enabled !== false"
+						:id="f.id"
 				/></MField>
 				<MField v-slot="f" label="Email"><MInput v-model="supplier.email" :id="f.id" /></MField>
 			</div>
@@ -89,7 +93,11 @@ async function send() {
 		<MCard title="Lines">
 			<div v-for="(item, index) in form.items" :key="index" class="grid gap-4 md:grid-cols-2">
 				<MField v-slot="f" label="Item"
-					><MLinkField v-model="item.itemId" doctype="Item" :id="f.id"
+					><MLinkField
+						v-model="item.itemId"
+						doctype="Item"
+						:pick="(o) => !o.disabled && o.enabled !== false"
+						:id="f.id"
 				/></MField>
 				<MField v-slot="f" label="Quantity"><MInput v-model="item.qty" kind="quantity" :id="f.id" /></MField>
 			</div>

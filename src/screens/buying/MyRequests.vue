@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted } from "vue";
+import { useRouter } from "vue-router";
 import ListPage from "../../layouts/ListPage.vue";
 import { MButton, MStatusChip } from "../../components/morep";
 import type { TableColumn } from "../../components/morep/MTable.vue";
@@ -17,6 +18,8 @@ const columns: TableColumn<Row>[] = [
 	{ key: "status", label: "Status", kind: "status" },
 ];
 const rows = computed(() => data.value?.rows ?? []);
+const router = useRouter();
+const open = (row: Row) => router.push(`/app/buying/request-details/${encodeURIComponent(String(row.name))}`);
 </script>
 
 <template>
@@ -32,6 +35,7 @@ const rows = computed(() => data.value?.rows ?? []);
 		empty-title="You have not asked for anything yet"
 		empty-reason="Requests you send appear here with where they are."
 		@retry="reload"
+		@row-click="open"
 	>
 		<template #actions>
 			<MButton v-if="can('stock', 'create')" variant="primary" to="/app/buying/requests/new">

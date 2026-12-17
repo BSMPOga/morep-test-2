@@ -1,5 +1,6 @@
 import { STOCK_OPERATIONS_DOCTYPES } from "../../shared";
 import { describe, expect, it } from "vitest";
+import { STOCK_OPERATIONS_FORMS } from "./stock-operations";
 import { moduleForPath } from "../../desk/registry";
 import { doctypeFor } from "../documents/doctypes";
 import { masterFor, withLink, type Field } from "../masters/definitions";
@@ -31,6 +32,10 @@ describe("stock operations", () => {
 			"stock/price-lists",
 			"stock/putaway-rules",
 			"stock/serial",
+			"stock/batches",
+			"stock/item-groups",
+			"stock/uoms",
+			"stock/item-prices",
 			"stock/inspections/template",
 			"stock/inspections/criteria",
 		]) {
@@ -53,5 +58,21 @@ describe("stock operations", () => {
 		expect(withLink(reference, { referenceType: "Delivery Note" }).link).toBe("Delivery Note");
 		expect(reference.pick?.({ id: "1", name: "DN-1", docstatus: 0 })).toBe(true);
 		expect(reference.pick?.({ id: "2", name: "DN-2", docstatus: 2 })).toBe(false);
+	});
+});
+
+describe("quality inspection readings", () => {
+	it("a new reading row is numeric, so readings within limits are accepted", async () => {
+		const { blank } = await import("../masters/definitions");
+		const { readingStatus } = await import("../../shared/stock-operations");
+		const columns = STOCK_OPERATIONS_FORMS["Quality Inspection"].tables[0]!.columns;
+		const row: Record<string, unknown> = {
+			...blank(columns),
+			minValue: "5",
+			maxValue: "10",
+			reading: "7\n8",
+		};
+		expect(row.numeric).toBe(true);
+		expect(readingStatus(row as never)).toBe("Accepted");
 	});
 });

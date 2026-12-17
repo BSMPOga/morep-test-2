@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+export * from "./errors";
 export * from "./auth";
 export * from "./permissions";
 export * from "./documents";

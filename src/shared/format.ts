@@ -106,3 +106,12 @@ export function formatNumber(value: string | number, decimals = 2): string {
 export function statusLine(status: string, who?: string | null, when?: DateInput): string {
 	return [status, who, formatDateTime(when)].filter(Boolean).join(" · ");
 }
+
+/** Thousands commas on a plain number, decimals kept as given (no rounding): "1234567.5" → "1,234,567.5". Anything
+ * that is not a plain number (a code, a date, "38 h") is returned as it is. */
+export function groupDigits(value: unknown): string {
+	const text = value == null ? "" : String(value);
+	const match = /^(-?)(\d+)(\.\d*)?$/.exec(text);
+	if (!match) return text;
+	return `${match[1]}${match[2]!.replace(/\B(?=(\d{3})+(?!\d))/g, ",")}${match[3] ?? ""}`;
+}

@@ -81,6 +81,7 @@ const inputKind = computed(() => {
 		v-model="text"
 		:options="options"
 		placeholder="Select option"
+		:required="field.required"
 		:invalid="invalid"
 		:disabled="disabled"
 		:described-by="describedBy"

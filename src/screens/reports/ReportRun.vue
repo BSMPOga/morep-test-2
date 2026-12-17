@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
-import { useRoute } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 import ReportPage from "../../layouts/ReportPage.vue";
 import { useLoad } from "../../layouts/states";
 import {
@@ -17,14 +17,17 @@ import {
 	MTable,
 } from "../../components/morep";
 import type { TableColumn } from "../../components/morep/MTable.vue";
-import { formatDate, formatDateTime } from "../../shared/format";
+import { formatDate, formatDateTime, groupDigits } from "../../shared/format";
 import { isOn } from "../../shared/flags";
 import type { Field } from "../../modules/masters/definitions";
 import { leaf } from "../../modules/buying/buying";
+import { reportStart } from "../../modules/projects/reports";
 import {
 	accountsDefinition,
 	catalogEntry,
+	operationsDefinition,
 	runAccounts,
+	runOperations,
 	runStock,
 	stockDefinition,
 	type ReportResult,
@@ -53,6 +56,10 @@ function reset() {
 		const definition = accountsDefinition(current);
 		fields.value = definition.filters;
 		filters.value = definition.initial();
+	} else if (current.kind === "operations") {
+		const definition = operationsDefinition(current);
+		fields.value = definition.filters;
+		filters.value = definition.filters.some((field) => field.key === "fromDate") ? reportStart() : {};
 	} else {
 		const definition = stockDefinition(current);
 		fields.value = [
@@ -70,7 +77,9 @@ const { data, state, failure, reload } = useLoad<ReportResult | null>(
 		const result =
 			current.kind === "accounts"
 				? await runAccounts(current, filters.value)
-				: await runStock(current, filters.value as Record<string, string>);
+				: current.kind === "operations"
+					? await runOperations(current, filters.value)
+					: await runStock(current, filters.value as Record<string, string>);
 		refreshed.value = formatDateTime(new Date());
 		return result;
 	},
@@ -94,7 +103,8 @@ const columns = computed<TableColumn<Record<string, unknown>>[]>(() =>
 		value: (row) => {
 			const cells = (row as { cells: Record<string, unknown> }).cells;
 			const value = cells[c.key] === null || cells[c.key] === undefined ? "" : String(cells[c.key]);
-			return /^\d{4}-\d{2}-\d{2}$/.test(value) ? formatDate(value) : value;
+			if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return formatDate(value);
+			return c.numeric ? groupDigits(value) : value;
 		},
 		width: index === 0 ? "w-64" : c.numeric ? "w-32" : "w-40",
 	})),
@@ -105,6 +115,22 @@ const rows = computed(
 			string,
 			unknown
 		>[],
+);
+// A line posted by a voucher (general ledger, stock ledger) opens that voucher, where it can be cancelled or amended.
+const router = useRouter();
+const voucherOf = (row: Record<string, unknown>) => {
+	const cells = (row as { cells?: Record<string, unknown> }).cells ?? {};
+	return cells.voucherType && cells.voucherNo ? [String(cells.voucherType), String(cells.voucherNo)] : null;
+};
+const rowClick = computed(() =>
+	rows.value.some(voucherOf)
+		? {
+				rowClick: (row: Record<string, unknown>) => {
+					const voucher = voucherOf(row);
+					if (voucher) void router.push(`/app/r/${voucher.map(encodeURIComponent).join("/")}`);
+				},
+			}
+		: {},
 );
 const pageState = computed(() => {
 	if (!entry.value) return "unavailable" as const;
@@ -193,7 +219,14 @@ const optionsOf = (field: Field) => (field.options ?? []).map((value) => ({ valu
 			<MMetricTile v-if="state === 'loading' && !data" label="Loading" loading />
 		</template>
 		<MCard title="Result"
-			><MTable :columns="columns" :rows="rows" :loading="state === 'loading'" :caption="title" row-key="id">
+			><MTable
+				:columns="columns"
+				:rows="rows"
+				:loading="state === 'loading'"
+				:caption="title"
+				row-key="id"
+				v-on="rowClick"
+			>
 				<template #empty>
 					<MEmptyState
 						title="Nothing to show for these filters"

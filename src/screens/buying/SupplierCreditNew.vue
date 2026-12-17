@@ -82,6 +82,7 @@ const state = computed(() => {
 				<MLinkField
 					v-model="invoice"
 					doctype="Purchase Invoice"
+					:pick="(o) => o.docstatus === 1"
 					:id="f.id"
 					:described-by="f.describedBy"
 					:invalid="f.invalid"
