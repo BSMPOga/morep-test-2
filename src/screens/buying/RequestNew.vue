@@ -91,6 +91,7 @@ const state = computed(() => {
 						<MLinkField
 							v-model="row.itemId"
 							doctype="Item"
+							:pick="(o) => !o.disabled && o.enabled !== false"
 							:id="field.id"
 							:described-by="field.describedBy"
 							:invalid="field.invalid"
@@ -128,6 +129,7 @@ const state = computed(() => {
 				<MLinkField
 					v-model="form.setWarehouseId"
 					doctype="Warehouse"
+					:pick="(o) => !o.isGroup && !o.disabled && o.enabled !== false"
 					:id="field.id"
 					:described-by="field.describedBy"
 					:invalid="field.invalid"

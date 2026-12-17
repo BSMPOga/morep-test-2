@@ -1,8 +1,9 @@
 <script setup lang="ts" generic="Row extends Record<string, unknown>">
-import { computed } from "vue";
+import { computed, getCurrentInstance } from "vue";
 import { RouterLink, type RouteLocationRaw } from "vue-router";
 import MCheckbox from "./MCheckbox.vue";
 import MSkeleton from "./MSkeleton.vue";
+import { groupDigits } from "../../shared/format";
 
 // Figma "Table cell" + PT-14 Lists: 36 px one-line rows at 14 px, truncation with … and the full value in the
 // tooltip, numbers right-aligned with tabular figures, codes in the code style as links, header on surface-100.
@@ -32,10 +33,16 @@ const props = withDefaults(
 	{ rowKey: "id" as never, skeletonRows: 5 },
 );
 const emit = defineEmits<{ rowClick: [row: Row] }>();
+// A declared event never shows in $attrs, so read the listener from the props the parent passed: rows take the
+// pointer only when a click opens something.
+const clickable = computed(() => Boolean(getCurrentInstance()?.vnode.props?.onRowClick));
 const selected = defineModel<unknown[]>("selected", { default: () => [] });
 
 const keyOf = (row: Row): unknown => row[(props.rowKey ?? "id") as keyof Row];
-const text = (row: Row, col: TableColumn<Row>) => (col.value ? col.value(row) : String(row[col.key] ?? ""));
+const text = (row: Row, col: TableColumn<Row>) => {
+	const value = col.value ? col.value(row) : String(row[col.key] ?? "");
+	return col.kind === "number" ? groupDigits(value) : value;
+};
 const allSelected = computed(
 	() => props.rows.length > 0 && props.rows.every((r) => selected.value.includes(keyOf(r))),
 );
@@ -120,7 +127,7 @@ const minWidth = (col: TableColumn<Row>) =>
 						(selectable && selected.includes(keyOf(row)))
 							? 'bg-brand-tint'
 							: 'hover:bg-surface-100',
-						$attrs.onRowClick ? 'cursor-pointer' : '',
+						clickable ? 'cursor-pointer' : '',
 					]"
 					:aria-selected="selectable ? selected.includes(keyOf(row)) : undefined"
 					@click="emit('rowClick', row)"

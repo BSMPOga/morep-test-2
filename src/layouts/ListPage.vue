@@ -1,5 +1,5 @@
 <script setup lang="ts" generic="Row extends Record<string, unknown>">
-import { computed } from "vue";
+import { computed, getCurrentInstance } from "vue";
 import MPageHeader from "../components/morep/MPageHeader.vue";
 import MTable, { type TableColumn } from "../components/morep/MTable.vue";
 import MStateView from "../components/morep/MStateView.vue";
@@ -29,6 +29,10 @@ const props = withDefaults(
 	{ offset: 0, limit: 20, state: "default", noun: "rows" },
 );
 const emit = defineEmits<{ page: [offset: number]; retry: []; rowClick: [row: Row] }>();
+const instance = getCurrentInstance();
+const rowClick = computed(() =>
+	instance?.vnode.props?.onRowClick ? { rowClick: (row: Row) => emit("rowClick", row) } : {},
+);
 const selected = defineModel<unknown[]>("selected", { default: () => [] });
 const range = computed(() => {
 	if (!props.total) return "";
@@ -68,7 +72,7 @@ const range = computed(() => {
 				:row-key="rowKey"
 				:loading="state === 'loading'"
 				:selectable="selectable"
-				@row-click="emit('rowClick', $event)"
+				v-on="rowClick"
 			>
 				<template v-for="col in columns" :key="col.key" #[`cell-${col.key}`]="slotProps"
 					><slot :name="`cell-${col.key}`" v-bind="slotProps"

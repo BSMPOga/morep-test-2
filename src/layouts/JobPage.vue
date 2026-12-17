@@ -53,7 +53,13 @@ const whole = computed(
 			v-else-if="st === 'validation'"
 			type="warning"
 			:message="failure?.message ?? 'Check the highlighted fields.'"
-		/>
+		>
+			<template v-if="failure?.details?.length" #details>
+				<ul class="list-disc pl-5 text-body-list text-ink" data-errors>
+					<li v-for="line in failure.details" :key="line">{{ line }}</li>
+				</ul>
+			</template>
+		</MBanner>
 		<MBanner
 			v-else-if="st === 'waiting'"
 			type="info"

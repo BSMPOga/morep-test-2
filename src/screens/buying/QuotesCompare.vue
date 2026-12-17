@@ -27,6 +27,8 @@ const columns: TableColumn<Row>[] = [
 	},
 	{ key: "status", label: "Status", kind: "status" },
 ];
+// A row opens the quote to read it; the checkbox chooses it for the order.
+const open = (row: Row) => router.push(`/app/buying/supplier-quotes/${encodeURIComponent(String(row.name))}`);
 // P2P.2.2 → P2P.2.3: the order form opens drafted from the chosen quote, to check before sending.
 async function createOrder() {
 	const quote = selected.value[0] as string | undefined;
@@ -49,6 +51,7 @@ async function createOrder() {
 		empty-title="No supplier quotes to compare"
 		empty-reason="Submitted quotes from suppliers appear here."
 		@retry="reload"
+		@row-click="open"
 	>
 		<template #actions>
 			<MButton variant="primary" :disabled="selected.length !== 1" @click="createOrder"

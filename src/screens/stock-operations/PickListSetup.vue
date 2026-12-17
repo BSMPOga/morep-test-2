@@ -322,6 +322,7 @@ const lineErrors = computed(() =>
 					<MLinkField
 						:model-value="line.warehouseId"
 						doctype="Warehouse"
+						:pick="(o) => !o.isGroup && !o.disabled && o.enabled !== false"
 						:id="id"
 						:invalid="invalid"
 						:described-by="describedBy"
@@ -333,6 +334,7 @@ const lineErrors = computed(() =>
 					<MLinkField
 						:model-value="line.uomId"
 						doctype="UOM"
+						:pick="(o) => !o.disabled && o.enabled !== false"
 						:id="id"
 						:invalid="invalid"
 						:described-by="describedBy"
@@ -344,6 +346,7 @@ const lineErrors = computed(() =>
 					<MLinkField
 						:model-value="line.batchId"
 						doctype="Batch"
+						:pick="(o) => o.itemId === line.itemId && !o.disabled"
 						:id="id"
 						:invalid="invalid"
 						:described-by="describedBy"

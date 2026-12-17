@@ -90,7 +90,12 @@ async function save() {
 					<MSelect v-model="values.supplierType" :id="f.id" :options="options('supplierType')" />
 				</MField>
 				<MField v-slot="f" label="Supplier group">
-					<MLinkField v-model="values.supplierGroupId" doctype="Supplier Group" :id="f.id" />
+					<MLinkField
+						v-model="values.supplierGroupId"
+						doctype="Supplier Group"
+						:pick="field('supplierGroupId').pick"
+						:id="f.id"
+					/>
 				</MField>
 				<MField v-slot="f" label="Country">
 					<MSelect
@@ -117,13 +122,23 @@ async function save() {
 					/>
 				</MField>
 				<MField v-slot="f" label="Default price list">
-					<MLinkField v-model="values.defaultPriceListId" doctype="Price List" :id="f.id" />
+					<MLinkField
+						v-model="values.defaultPriceListId"
+						doctype="Price List"
+						:pick="field('defaultPriceListId').pick"
+						:id="f.id"
+					/>
 				</MField>
 				<MField v-slot="f" label="Tax ID">
 					<MInput v-model="values.taxId" :id="f.id" />
 				</MField>
 				<MField v-slot="f" label="Default payment terms template">
-					<MLinkField v-model="values.paymentTermsTemplateId" doctype="Payment Terms Template" :id="f.id" />
+					<MLinkField
+						v-model="values.paymentTermsTemplateId"
+						doctype="Payment Terms Template"
+						:pick="field('paymentTermsTemplateId').pick"
+						:id="f.id"
+					/>
 				</MField>
 			</div>
 		</MCard>
@@ -142,7 +157,12 @@ async function save() {
 		<MCard title="Accounting">
 			<div class="grid gap-4 md:grid-cols-2">
 				<MField v-slot="f" label="Payable account">
-					<MLinkField v-model="values.payableAccountId" doctype="Account" :id="f.id" />
+					<MLinkField
+						v-model="values.payableAccountId"
+						doctype="Account"
+						:pick="field('payableAccountId').pick"
+						:id="f.id"
+					/>
 				</MField>
 			</div>
 		</MCard>

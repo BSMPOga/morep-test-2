@@ -18,6 +18,22 @@ export const routes: RouteRecordRaw[] = [
 		component: () => import("./ModuleSettings.vue"),
 		meta: { title: "Module settings" },
 	},
+	{ path: "settings/users", component: () => import("./UserList.vue"), meta: { title: "Users" } },
+	{ path: "settings/users/new", component: () => import("./UserEdit.vue"), meta: { title: "Add a user" } },
+	{ path: "settings/users/:id", component: () => import("./UserEdit.vue"), meta: { title: "User" } },
+	{ path: "settings/roles", component: () => import("./RoleList.vue"), meta: { title: "Roles" } },
+	{ path: "settings/roles/new", component: () => import("./RoleEdit.vue"), meta: { title: "Define a role" } },
+	{ path: "settings/roles/:id", component: () => import("./RoleEdit.vue"), meta: { title: "Role" } },
+	{
+		path: "settings/role-permissions",
+		component: () => import("./RolePermissions.vue"),
+		meta: { title: "Role permissions" },
+	},
+	{
+		path: "settings/preferences",
+		component: () => import("./Preferences.vue"),
+		meta: { title: "Preferences" },
+	},
 	{
 		path: "settings/setup-records",
 		component: () => import("./SetupRecords.vue"),

@@ -350,3 +350,33 @@ describe("MLinkField", () => {
 		expect(emitted()["update:modelValue"]?.at(-1)).toEqual([ID(2)]);
 	});
 });
+
+it("gives table rows the pointer only when a row click opens something", () => {
+	const props = { caption: "Rows", rows: [{ id: "A-1" }], columns: [{ key: "id", label: "Number" }] };
+	const plain = render(MTable, { props, global });
+	expect(screen.getByRole("cell", { name: "A-1" }).closest("tr")?.className).not.toContain("cursor-pointer");
+	plain.unmount();
+	render(MTable, { props: { ...props, onRowClick: () => {} }, global });
+	expect(screen.getByRole("cell", { name: "A-1" }).closest("tr")?.className).toContain("cursor-pointer");
+});
+
+it("groups amounts and quantities with commas while typing and keeps the plain number", async () => {
+	const { emitted } = render(MInput, { props: { kind: "quantity", modelValue: "" } });
+	const input = screen.getByRole("textbox") as HTMLInputElement;
+	await fireEvent.update(input, "1234567.5");
+	expect(emitted()["update:modelValue"]?.at(-1)).toEqual(["1234567.5"]);
+	await fireEvent.update(input, "1,234,5678");
+	expect(emitted()["update:modelValue"]?.at(-1)).toEqual(["12345678"]);
+});
+
+it("shows a number column with thousands commas", () => {
+	render(MTable, {
+		props: {
+			caption: "Totals",
+			rows: [{ id: "A", total: "132147782.24" }],
+			columns: [{ key: "total", label: "Total", kind: "number" }],
+		},
+		global,
+	});
+	expect(screen.getByRole("cell", { name: "132,147,782.24" })).toBeTruthy();
+});

@@ -141,6 +141,7 @@ const columns: TableColumn<BillableLog>[] = [
 					<MLinkField
 						v-model="itemId"
 						doctype="Item"
+						:pick="(o) => !o.disabled && o.enabled !== false && Boolean(o.selling)"
 						:id="f.id"
 						:described-by="f.describedBy"
 						:invalid="f.invalid"

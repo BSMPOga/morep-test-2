@@ -22,6 +22,18 @@ export const routes: RouteRecordRaw[] = [
 		component: () => import("./RequestApproved.vue"),
 		meta: { title: "Request approved" },
 	},
+	// One request on the classic Material Request fields, until the designed request screens (P2P.1.3, P2P.1.2) land.
+	{
+		path: "buying/request-details/:name",
+		component: () => import("../../pages/documents/AppDocumentForm.vue"),
+		meta: {
+			title: "Requests",
+			documentLabel: "Request",
+			doctype: "Material Request",
+			listPath: "/app/buying/requests",
+			detailPath: "/app/buying/request-details",
+		},
+	},
 	{ path: "home/my-requests", component: () => import("./MyRequests.vue"), meta: { title: "My requests" } },
 	{
 		path: "buying/rfq",
@@ -29,7 +41,7 @@ export const routes: RouteRecordRaw[] = [
 		meta: { title: "Requests for quotation" },
 	},
 	{
-		path: "buying/rfq/:id",
+		path: "buying/rfq/:name",
 		component: () => import("../../pages/documents/AppDocumentForm.vue"),
 		meta: {
 			title: "Requests for quotation",
@@ -128,6 +140,16 @@ export const routes: RouteRecordRaw[] = [
 		component: () => import("../../pages/masters/MasterForm.vue"),
 		meta: { title: "Suppliers", doctype: "Supplier", listPath: "/app/buying/suppliers" },
 	},
+	// Supplier groups (a tree, as on the classic desk): list, add, and one group by id.
+	...["buying/supplier-groups", "buying/supplier-groups/new", "buying/supplier-groups/:id"].map(
+		(path, index) => ({
+			path,
+			component: index
+				? () => import("../../pages/masters/MasterForm.vue")
+				: () => import("../../pages/masters/MasterList.vue"),
+			meta: { title: "Supplier groups", doctype: "Supplier Group", listPath: "/app/buying/supplier-groups" },
+		}),
+	),
 	{
 		path: "buying/supplier-onboarding",
 		component: () => import("./SupplierOnboarding.vue"),
@@ -135,6 +157,6 @@ export const routes: RouteRecordRaw[] = [
 	},
 	{
 		path: "buying/goods-received",
-		redirect: "/app/stock/arriving",
+		redirect: "/app/stock/goods-received",
 	},
 ];

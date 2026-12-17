@@ -1,8 +1,89 @@
 import type { RouteRecordRaw } from "vue-router";
+import { MANUFACTURING_REPORTS } from "../../modules/manufacturing/reports";
 
 // Manufacturing package: Production plan, work orders, shop floor, subcontracting, BOMs, job cards and stops
 // (Figma pages 12 and 18). Paths are relative to /app.
+// The classic Manufacturing records with no job screen of their own: setup masters (list, new, one by id),
+// documents (list, one by name) and reports, on the same definitions and API as the classic desk.
+export const MANUFACTURING_MASTERS = [
+	{ path: "production/workstation-types", doctype: "Workstation Type", title: "Workstation types" },
+	{ path: "production/operations", doctype: "Operation", title: "Operations" },
+	{ path: "production/plant-floors", doctype: "Plant Floor", title: "Plant floors" },
+	{ path: "production/downtime", doctype: "Downtime Entry", title: "Downtime entries" },
+	{ path: "production/item-alternatives", doctype: "Item Alternative", title: "Item alternatives" },
+] as const;
+
+export const MANUFACTURING_DOCUMENTS = [
+	{
+		path: "production/subcontracting-orders",
+		doctype: "Subcontracting Order",
+		title: "Subcontracting orders",
+		label: "Subcontracting order",
+	},
+	{
+		path: "production/subcontracting-receipts",
+		doctype: "Subcontracting Receipt",
+		title: "Subcontracting receipts",
+		label: "Subcontracting receipt",
+	},
+	{
+		path: "production/blanket-orders",
+		doctype: "Blanket Order",
+		title: "Blanket orders",
+		label: "Blanket order",
+	},
+	{
+		path: "production/sales-forecasts",
+		doctype: "Sales Forecast",
+		title: "Sales forecasts",
+		label: "Sales forecast",
+	},
+	{
+		path: "production/master-schedules",
+		doctype: "Master Production Schedule",
+		title: "Master production schedules",
+		label: "Master production schedule",
+	},
+] as const;
+
+const masterRoutes: RouteRecordRaw[] = MANUFACTURING_MASTERS.flatMap(({ path, doctype, title }) => {
+	const meta = { title, doctype, listPath: `/app/${path}` };
+	return [
+		{ path, component: () => import("../../pages/masters/MasterList.vue"), meta },
+		{ path: `${path}/new`, component: () => import("../../pages/masters/MasterForm.vue"), meta },
+		{ path: `${path}/:id`, component: () => import("../../pages/masters/MasterForm.vue"), meta },
+	];
+});
+const documentRoutes: RouteRecordRaw[] = MANUFACTURING_DOCUMENTS.flatMap(
+	({ path, doctype, title, label }) => {
+		const meta = {
+			title,
+			documentLabel: label,
+			doctype,
+			listPath: `/app/${path}`,
+			detailPath: `/app/${path}`,
+		};
+		return [
+			{ path, component: () => import("../../pages/documents/AppDocumentList.vue"), meta },
+			{ path: `${path}/:name`, component: () => import("../../pages/documents/AppDocumentForm.vue"), meta },
+		];
+	},
+);
+const reportRoutes: RouteRecordRaw[] = MANUFACTURING_REPORTS.map(({ slug, title }) => ({
+	path: `production/reports/${slug}`,
+	component: () => import("../reports/ReportRun.vue"),
+	meta: { title, report: slug, reportTitle: title },
+}));
+
 export const routes: RouteRecordRaw[] = [
+	{
+		path: "production/bom-update-tool",
+		component: () => import("./BomUpdate.vue"),
+		meta: { title: "BOM update tool" },
+	},
+	...masterRoutes,
+	...documentRoutes,
+	...reportRoutes,
 	{
 		path: "production/work-orders",
 		component: () => import("../../pages/documents/AppDocumentList.vue"),

@@ -1,10 +1,73 @@
 import type { RouteRecordRaw } from "vue-router";
 
 // Fixed assets (FA.*), maintenance (MNT.1) and the phone "fix and close a stop" (PHONE.7.2).
+// The classic Assets records: setup masters (list, new, one by id) and documents (list, one by name), on the same
+// definitions and API as the classic desk. Repairs keeps its create screen.
+export const ASSETS_MASTERS = [
+	{ path: "assets/categories", doctype: "Asset Category", title: "Asset categories" },
+	{ path: "assets/maintenance-teams", doctype: "Asset Maintenance Team", title: "Maintenance teams" },
+	{ path: "assets/employees", doctype: "Employee", title: "Employees" },
+] as const;
+
+export const ASSETS_DOCUMENTS = [
+	{
+		path: "assets/build",
+		doctype: "Asset Capitalization",
+		title: "Build an asset",
+		label: "Asset capitalization",
+	},
+	{
+		path: "assets/repairs",
+		doctype: "Asset Repair",
+		title: "Repairs",
+		label: "Asset repair",
+		createPath: "/app/assets/repairs/new",
+	},
+	{ path: "assets/move", doctype: "Asset Movement", title: "Move or hand over", label: "Asset movement" },
+	{
+		path: "assets/revalue",
+		doctype: "Asset Value Adjustment",
+		title: "Revalue",
+		label: "Asset value adjustment",
+	},
+	{
+		path: "assets/maintenance-logs",
+		doctype: "Asset Maintenance Log",
+		title: "Maintenance logs",
+		label: "Asset maintenance log",
+	},
+] as const;
+
+const masterRoutes: RouteRecordRaw[] = ASSETS_MASTERS.flatMap(({ path, doctype, title }) => {
+	const meta = { title, doctype, listPath: `/app/${path}` };
+	return [
+		{ path, component: () => import("../../pages/masters/MasterList.vue"), meta },
+		{ path: `${path}/new`, component: () => import("../../pages/masters/MasterForm.vue"), meta },
+		{ path: `${path}/:id`, component: () => import("../../pages/masters/MasterForm.vue"), meta },
+	];
+});
+const documentRoutes: RouteRecordRaw[] = ASSETS_DOCUMENTS.flatMap((document) => {
+	const { path, doctype, title, label } = document;
+	const meta = {
+		title,
+		documentLabel: label,
+		doctype,
+		listPath: `/app/${path}`,
+		detailPath: `/app/${path}`,
+		...("createPath" in document ? { createPath: document.createPath } : {}),
+	};
+	return [
+		{ path, component: () => import("../../pages/documents/AppDocumentList.vue"), meta },
+		{ path: `${path}/:name`, component: () => import("../../pages/documents/AppDocumentForm.vue"), meta },
+	];
+});
+
 export const routes: RouteRecordRaw[] = [
+	...masterRoutes,
+	...documentRoutes,
 	{ path: "assets", component: () => import("./AssetRegister.vue"), meta: { title: "Assets" } },
 	{
-		path: "assets/:id",
+		path: "assets/:name",
 		component: () => import("../../pages/documents/AppDocumentForm.vue"),
 		meta: {
 			title: "Assets",

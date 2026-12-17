@@ -6,6 +6,10 @@ const setupMasters = [
 	{ path: "stock/price-lists", doctype: "Price List", title: "Price lists" },
 	{ path: "stock/putaway-rules", doctype: "Putaway Rule", title: "Putaway rules" },
 	{ path: "stock/serial", doctype: "Serial No", title: "Serial" },
+	{ path: "stock/batches", doctype: "Batch", title: "Batch" },
+	{ path: "stock/item-groups", doctype: "Item Group", title: "Item groups", listView: true },
+	{ path: "stock/uoms", doctype: "UOM", title: "Units of measure" },
+	{ path: "stock/item-prices", doctype: "Item Price", title: "Item prices" },
 	{
 		path: "stock/inspections/template",
 		doctype: "Quality Inspection Template",
@@ -58,6 +62,21 @@ const count = {
 // Stock package: receiving, returns, moving and counting stock, tracing a batch.
 export const routes: RouteRecordRaw[] = [
 	...stockReports,
+	// Every stock entry (receipts, issues, transfers, manufacture) on the classic fields; Move stock is the
+	// transfer job.
+	...["stock/entries", "stock/entries/:name"].map((path, index) => ({
+		path,
+		component: index
+			? () => import("../../pages/documents/AppDocumentForm.vue")
+			: () => import("../../pages/documents/AppDocumentList.vue"),
+		meta: {
+			title: "Stock entries",
+			documentLabel: "Stock entry",
+			doctype: "Stock Entry",
+			listPath: "/app/stock/entries",
+			detailPath: "/app/stock/entries",
+		},
+	})),
 	...setupMasterRoutes,
 	{
 		path: "stock/arriving",
@@ -68,6 +87,19 @@ export const routes: RouteRecordRaw[] = [
 		path: "stock/receive/:orderId",
 		component: () => import("./ReceiveGoods.vue"),
 		meta: { title: "Receive goods" },
+	},
+	// Received goods: every purchase receipt; one opens on the receipt screen, and create starts a receipt.
+	{
+		path: "stock/goods-received",
+		component: () => import("../../pages/documents/AppDocumentList.vue"),
+		meta: {
+			title: "Goods received",
+			documentLabel: "Purchase receipt",
+			doctype: "Purchase Receipt",
+			listPath: "/app/stock/goods-received",
+			detailPath: "/app/stock/goods-received",
+			createPath: "/app/stock/arriving",
+		},
 	},
 	{
 		path: "stock/goods-received/:id",

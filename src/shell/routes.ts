@@ -4,6 +4,9 @@ import { SCREEN_ROUTES } from "./screen-routes";
 import { MASTERS } from "../modules/masters/definitions";
 import { DOCTYPES } from "../modules/documents/doctypes";
 import { FINANCE_DOCUMENTS, FINANCE_MASTERS } from "../screens/accounts/routes";
+import { MANUFACTURING_DOCUMENTS, MANUFACTURING_MASTERS } from "../screens/manufacturing/routes";
+import { PROJECTS_DOCUMENTS, PROJECTS_MASTERS } from "../screens/projects/routes";
+import { ASSETS_DOCUMENTS, ASSETS_MASTERS } from "../screens/assets/routes";
 
 // The /app routes. Each package adds its screens in src/screens/<package>/routes.ts (an exported `routes` array of
 // paths under /app, e.g. "buying/purchase-orders/new"); they are picked up here, so packages never edit this file.
@@ -15,17 +18,24 @@ const packageModules = import.meta.glob<{ routes: RouteRecordRaw[] }>("../screen
 });
 const claimed: RouteRecordRaw[] = Object.values(packageModules).flatMap((m) => m.routes);
 const taken = new Set(claimed.map((r) => r.path));
-const financeRecords = Object.fromEntries(
-	[...FINANCE_MASTERS, ...FINANCE_DOCUMENTS].map(({ doctype, path }) => [
-		doctype,
-		(name: string) => `/app/${path}/${encodeURIComponent(name)}`,
-	]),
+const packageRecords = Object.fromEntries(
+	[
+		...FINANCE_MASTERS,
+		...FINANCE_DOCUMENTS,
+		...MANUFACTURING_MASTERS,
+		...MANUFACTURING_DOCUMENTS,
+		...PROJECTS_MASTERS,
+		...PROJECTS_DOCUMENTS,
+		...ASSETS_MASTERS,
+		...ASSETS_DOCUMENTS,
+	].map(({ doctype, path }) => [doctype, (name: string) => `/app/${path}/${encodeURIComponent(name)}`]),
 );
 const appRecordRoutes: Record<string, (name: string) => string> = {
-	...financeRecords,
+	...packageRecords,
 	Asset: (name) => `/app/assets/${encodeURIComponent(name)}`,
 	BOM: (name) => `/app/production/boms/${encodeURIComponent(name)}`,
 	Customer: (name) => `/app/sales/customers/${encodeURIComponent(name)}`,
+	"Customer Group": (name) => `/app/sales/customer-groups/${encodeURIComponent(name)}`,
 	"Job Card": (name) => `/app/production/job-card-details/${encodeURIComponent(name)}`,
 	"Journal Entry": (name) => `/app/finance/journals/${encodeURIComponent(name)}`,
 	"Landed Cost Voucher": (name) => `/app/buying/landed-costs/${encodeURIComponent(name)}`,
@@ -44,7 +54,9 @@ const appRecordRoutes: Record<string, (name: string) => string> = {
 	"Sales Invoice": (name) => `/app/sales/invoices/new?id=${encodeURIComponent(name)}`,
 	"Sales Order": (name) => `/app/sales/orders/${encodeURIComponent(name)}`,
 	Shipment: (name) => `/app/stock/dispatches/${encodeURIComponent(name)}`,
+	"Material Request": (name) => `/app/buying/request-details/${encodeURIComponent(name)}`,
 	Supplier: (name) => `/app/buying/suppliers/${encodeURIComponent(name)}`,
+	"Supplier Group": (name) => `/app/buying/supplier-groups/${encodeURIComponent(name)}`,
 	"Supplier Quotation": (name) => `/app/buying/supplier-quotes/${encodeURIComponent(name)}`,
 	Warehouse: (name) => `/app/stock/warehouses/${encodeURIComponent(name)}`,
 	"Work Order": (name) => `/app/production/work-orders/${encodeURIComponent(name)}`,
@@ -54,6 +66,11 @@ const appRecordRoutes: Record<string, (name: string) => string> = {
 	"Packing Slip": (name) => `/app/stock/slips/${encodeURIComponent(name)}`,
 	"Delivery Note": (name) => `/app/stock/note/${encodeURIComponent(name)}`,
 	"Stock Reconciliation": (name) => `/app/stock/count/${encodeURIComponent(name)}`,
+	"Stock Entry": (name) => `/app/stock/entries/${encodeURIComponent(name)}`,
+	"Item Group": (name) => `/app/stock/item-groups/${encodeURIComponent(name)}`,
+	UOM: (name) => `/app/stock/uoms/${encodeURIComponent(name)}`,
+	"Item Price": (name) => `/app/stock/item-prices/${encodeURIComponent(name)}`,
+	Batch: (name) => `/app/stock/batches/${encodeURIComponent(name)}`,
 	"Serial No": (name) => `/app/stock/serial/${encodeURIComponent(name)}`,
 	"Quality Inspection": (name) => `/app/stock/inspections/${encodeURIComponent(name)}`,
 	"Quality Inspection Template": (name) => `/app/stock/inspections/template/${encodeURIComponent(name)}`,
@@ -61,6 +78,8 @@ const appRecordRoutes: Record<string, (name: string) => string> = {
 };
 
 const placeholders: RouteRecordRaw[] = [];
+// The /app paths that open "Not available yet", so tests can tell a real screen from a placeholder.
+export const placeholderPaths = () => new Set(placeholders.map((route) => route.path));
 const add = (full: string) => {
 	const path = full.replace(/^\/app\/?/, "");
 	if (taken.has(path)) return;

@@ -27,6 +27,7 @@ const TYPES: Record<BannerType, { cls: string; icon: IconName; iconCls: string }
 			<p class="text-body text-ink">
 				<slot>{{ message }}</slot>
 			</p>
+			<slot name="details" />
 			<p v-if="reference" class="text-caption text-muted">{{ reference }}</p>
 			<div v-if="$slots.actions" class="mt-2 flex flex-wrap gap-2"><slot name="actions" /></div>
 		</div>

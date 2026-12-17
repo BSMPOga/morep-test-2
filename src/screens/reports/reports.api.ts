@@ -8,15 +8,44 @@ import {
 } from "../../modules/accounts/reports";
 import { STOCK_REPORTS, reportQuery, shown, type StockReport } from "../../modules/stock/reports";
 import { formatMoney, formatNumber } from "../../shared/format";
+import { MANUFACTURING_REPORTS } from "../../modules/manufacturing/reports";
+import { PROJECTS_REPORTS, projectsQuery, type ProjectsReport } from "../../modules/projects/reports";
+
+// Projects and manufacturing reports share one shape and one runner.
+const OPERATIONS_REPORTS = [...PROJECTS_REPORTS, ...MANUFACTURING_REPORTS];
+const PROJECTS_TEXT: Record<string, [string, string]> = {
+	"project-summary": ["How are our projects doing?", "Each project with its tasks, progress and dates."],
+	"daily-timesheet-summary": [
+		"Who logged time, and on what?",
+		"Timesheet hours by day, person and activity.",
+	],
+	"timesheet-billing-summary": ["What time can we bill?", "Billable and billed hours by person and project."],
+	"delayed-tasks-summary": ["Which tasks are late?", "Open tasks past their expected end date."],
+};
+
+const MANUFACTURING_TEXT: Record<string, [string, string]> = {
+	"work-order-summary": ["Where is each work order?", "Work orders with their item, status and quantities."],
+	"bom-stock-report": [
+		"Can we build this BOM from stock?",
+		"The BOM's materials against what the warehouse holds.",
+	],
+	"bom-explorer": ["What goes into this BOM?", "Every item in the BOM, through its sub-assemblies."],
+	"job-card-summary": [
+		"How are the job cards going?",
+		"Job cards in the period with their operation and status.",
+	],
+	"downtime-analysis": ["Where did we lose time?", "Downtime in the period by workstation and reason."],
+	"production-analytics": ["How much did we make?", "Production in the period, by item."],
+};
 
 // One catalogue of the reports the API gives (accounts and stock), with the question each answers.
 export interface CatalogEntry {
 	slug: string;
 	title: string;
-	module: "Accounts" | "Stock";
+	module: "Accounts" | "Stock" | "Manufacturing" | "Projects";
 	question: string;
 	definition: string;
-	kind: "accounts" | "stock";
+	kind: "accounts" | "stock" | "operations";
 	key: string;
 }
 
@@ -82,6 +111,30 @@ export const CATALOG: CatalogEntry[] = [
 			key: report.key,
 		};
 	}),
+	...PROJECTS_REPORTS.map((report): CatalogEntry => {
+		const [question, definition] = PROJECTS_TEXT[report.key] ?? ["", ""];
+		return {
+			slug: report.slug,
+			title: report.title,
+			module: "Projects",
+			question,
+			definition,
+			kind: "operations",
+			key: report.key,
+		};
+	}),
+	...MANUFACTURING_REPORTS.map((report): CatalogEntry => {
+		const [question, definition] = MANUFACTURING_TEXT[report.key] ?? ["", ""];
+		return {
+			slug: report.slug,
+			title: report.title,
+			module: "Manufacturing",
+			question,
+			definition,
+			kind: "operations",
+			key: report.key,
+		};
+	}),
 	...STOCK_REPORTS.map((report): CatalogEntry => {
 		const [question, definition] = STOCK_TEXT[report.key] ?? ["", ""];
 		return {
@@ -101,6 +154,21 @@ const GROUPS: [string, string[]][] = [
 	["How are we doing financially?", ["profit-and-loss", "balance-sheet", "trial-balance", "general-ledger"]],
 	["Who owes whom, and when?", ["receivable", "payable", "bank-reconciliation-statement"]],
 	["What stock do we have and what is it worth?", ["balance", "ledger", "ageing", "projected"]],
+	[
+		"How are our projects and people's time going?",
+		["project-summary", "delayed-tasks-summary", "daily-timesheet-summary", "timesheet-billing-summary"],
+	],
+	[
+		"How is production going?",
+		[
+			"work-order-summary",
+			"job-card-summary",
+			"production-analytics",
+			"downtime-analysis",
+			"bom-stock-report",
+			"bom-explorer",
+		],
+	],
 ];
 export const QUESTIONS = GROUPS.map(([question, keys]) => ({
 	question,
@@ -233,4 +301,34 @@ export async function runStock(entry: CatalogEntry, filters: Record<string, stri
 		});
 	}
 	return { table, metrics };
+}
+
+export const operationsDefinition = (entry: CatalogEntry): ProjectsReport =>
+	OPERATIONS_REPORTS.find((report) => report.key === entry.key)!;
+
+// A projects or manufacturing report; one that needs a filter (a BOM) shows nothing until it is chosen.
+export async function runOperations(
+	entry: CatalogEntry,
+	filters: Record<string, unknown>,
+): Promise<ReportResult> {
+	const definition = operationsDefinition(entry);
+	const waiting = definition.filters.some((field) => field.required && !filters[field.key]);
+	const result = waiting
+		? []
+		: await apiRequest<Record<string, unknown>[] | { items: Record<string, unknown>[] }>(
+				`${definition.endpoint ?? "/projects/reports"}/${definition.key}${projectsQuery(filters)}`,
+				{ auth: true },
+			);
+	const rows = Array.isArray(result) ? result : result.items;
+	return {
+		table: {
+			columns: definition.columns,
+			rows: rows.map((cells) => ({
+				cells: Object.fromEntries(Object.entries(cells).map(([k, v]) => [k, shown(v)])),
+			})),
+		},
+		metrics: [
+			{ label: "Rows shown", value: formatNumber(rows.length, 0), definition: "Lines in the table below." },
+		],
+	};
 }

@@ -220,6 +220,7 @@ const approvalRoute = computed(() => [
 					<MLinkField
 						v-model="form.supplierId"
 						doctype="Supplier"
+						:pick="(o) => !o.disabled && o.enabled !== false"
 						:id="f.id"
 						:described-by="f.describedBy"
 						:invalid="f.invalid"
@@ -237,6 +238,7 @@ const approvalRoute = computed(() => [
 					<MLinkField
 						v-model="form.setWarehouseId"
 						doctype="Warehouse"
+						:pick="(o) => !o.isGroup && !o.disabled && o.enabled !== false"
 						:id="f.id"
 						:described-by="f.describedBy"
 						:invalid="f.invalid"
@@ -275,6 +277,7 @@ const approvalRoute = computed(() => [
 					<MLinkField
 						v-model="row.itemId"
 						doctype="Item"
+						:pick="(o) => !o.disabled && o.enabled !== false"
 						:id="f.id"
 						:described-by="f.describedBy"
 						:invalid="f.invalid"

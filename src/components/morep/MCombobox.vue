@@ -10,7 +10,7 @@ import {
 	ComboboxTrigger,
 	ComboboxViewport,
 } from "reka-ui";
-import { watch } from "vue";
+import { computed, watch } from "vue";
 import MIcon from "./MIcon.vue";
 import { controlClasses, innerControl } from "./controlClasses";
 
@@ -37,6 +37,23 @@ const emit = defineEmits<{ loadMore: [] }>();
 const model = defineModel<string>({ default: "" });
 const query = defineModel<string>("query", { default: "" });
 const open = defineModel<boolean>("open", { default: false });
+
+// The input shows the chosen option's name, never its id: reka-ui refills the input from the value when an option
+// is picked or the field loses focus, so it is given the name to show.
+const nameOf = (value: unknown) => {
+	if (!value) return "";
+	const id = String(value);
+	return (
+		props.options.find((option) => option.id === id)?.name ??
+		(id === model.value ? props.displayName : "") ??
+		""
+	);
+};
+const canClear = computed(() => Boolean(model.value) && !props.disabled);
+function clear() {
+	model.value = "";
+	query.value = "";
+}
 
 // The input shows the chosen option's name while closed and the typed text while open.
 watch(
@@ -65,8 +82,18 @@ watch(
 				:placeholder="placeholder"
 				:aria-invalid="invalid || undefined"
 				:aria-describedby="describedBy"
+				:display-value="nameOf"
 				@focus="open = true"
 			/>
+			<button
+				v-if="canClear"
+				type="button"
+				class="rounded-sm text-muted hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
+				aria-label="Clear"
+				@click="clear"
+			>
+				<MIcon name="close" :size="16" />
+			</button>
 			<ComboboxTrigger v-if="!disabled" class="text-muted" aria-label="Show options"
 				><MIcon name="chevron_down"
 			/></ComboboxTrigger>
@@ -89,10 +116,11 @@ watch(
 						:value="option.id"
 						class="flex h-list-row cursor-pointer items-center gap-2 rounded-sm px-2 text-body-list text-ink outline-none data-[highlighted]:bg-brand-tint data-[state=checked]:text-brand"
 					>
-						<span class="min-w-0 flex-1 truncate">{{ option.name }}</span>
+						<span class="min-w-0 flex-1 truncate" :title="option.name">{{ option.name }}</span>
 						<span v-if="option.description" class="truncate text-caption text-muted">{{
 							option.description
 						}}</span>
+						<MIcon v-if="option.id === model" name="check" :size="16" class="text-brand" />
 					</ComboboxItem>
 					<button
 						v-if="more && !loading"

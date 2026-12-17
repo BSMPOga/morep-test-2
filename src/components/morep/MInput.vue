@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, nextTick } from "vue";
 import MIcon from "./MIcon.vue";
 import { controlClasses, innerControl } from "./controlClasses";
-import { currencySymbol } from "../../shared/format";
+import { currencySymbol, groupDigits } from "../../shared/format";
 
 // Figma Field types Text, Amount, Quantity, Search and Scan. Amounts and quantities are kept as strings (the API's
 // decimal strings), right-aligned with tabular figures; Amount shows the currency before the value.
@@ -23,6 +23,26 @@ const props = withDefaults(
 );
 const model = defineModel<string>({ default: "" });
 const numeric = computed(() => props.kind === "amount" || props.kind === "quantity");
+
+// Amounts and quantities show thousands commas while typing; the model keeps the plain number ("1234567.5") the API
+// takes. The caret stays after the same digit when a comma is added or removed.
+const shownValue = computed(() => (numeric.value ? groupDigits(model.value) : model.value));
+async function typed(event: Event) {
+	const input = event.target as HTMLInputElement;
+	if (!numeric.value) {
+		model.value = input.value;
+		return;
+	}
+	const caret = input.selectionStart ?? input.value.length;
+	const before = input.value.slice(0, caret).replace(/,/g, "").length;
+	model.value = input.value.replace(/,/g, "");
+	await nextTick();
+	input.value = shownValue.value;
+	let position = 0;
+	for (let seen = 0; position < input.value.length && seen < before; position++)
+		if (input.value[position] !== ",") seen++;
+	input.setSelectionRange?.(position, position);
+}
 const nativeType = computed(() =>
 	props.kind === "email"
 		? "email"
@@ -43,7 +63,7 @@ const nativeType = computed(() =>
 		<span v-if="kind === 'amount'" class="text-muted">{{ currencySymbol(currency) }}</span>
 		<input
 			:id="id"
-			v-model="model"
+			:value="shownValue"
 			:type="nativeType"
 			:class="[innerControl, numeric ? 'tabular text-right' : '']"
 			:placeholder="placeholder"
@@ -52,6 +72,7 @@ const nativeType = computed(() =>
 			:aria-describedby="describedBy"
 			:autocomplete="autocomplete"
 			:inputmode="inputmode ?? (numeric ? 'decimal' : undefined)"
+			@input="typed"
 		/>
 		<span v-if="unit" class="text-muted">{{ unit }}</span>
 		<MIcon v-if="disabled" name="lock" :size="16" class="text-muted" />

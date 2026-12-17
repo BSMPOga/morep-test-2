@@ -105,6 +105,11 @@ const reportRoutes: RouteRecordRaw[] = FINANCE_REPORTS.map(({ path, report, titl
 
 // Accounts package: supplier invoices (P2P.4), collections (O2C.4), bank matching and journals (R2R).
 export const routes: RouteRecordRaw[] = [
+	{
+		path: "finance/bank-clearance",
+		component: () => import("./BankClearance.vue"),
+		meta: { title: "Bank clearance" },
+	},
 	...masterRoutes,
 	...documentRoutes,
 	...reportRoutes,

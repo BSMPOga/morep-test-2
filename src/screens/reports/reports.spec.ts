@@ -12,3 +12,12 @@ describe("report catalogue", () => {
 		expect(searchCatalog("zzz")).toEqual([]);
 	});
 });
+
+describe("report catalogue groups", () => {
+	it("lists every catalogue report under a question", async () => {
+		const { QUESTIONS } = await import("./reports.api");
+		const grouped = QUESTIONS.flatMap((group) => group.reports.map((entry) => entry?.slug));
+		expect(grouped).not.toContain(undefined);
+		expect(new Set(grouped)).toEqual(new Set(CATALOG.map((entry) => entry.slug)));
+	});
+});

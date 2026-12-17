@@ -83,6 +83,7 @@ const shown = computed(() =>
 						<MLinkField
 							v-model="salesTax"
 							doctype="Sales Taxes and Charges Template"
+							:pick="(o) => !o.disabled && o.enabled !== false"
 							:id="f.id"
 							:described-by="f.describedBy"
 							:invalid="f.invalid"
@@ -92,6 +93,7 @@ const shown = computed(() =>
 						<MLinkField
 							v-model="purchaseTax"
 							doctype="Purchase Taxes and Charges Template"
+							:pick="(o) => !o.disabled && o.enabled !== false"
 							:id="f.id"
 							:described-by="f.describedBy"
 							:invalid="f.invalid"

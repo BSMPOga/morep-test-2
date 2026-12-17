@@ -1,5 +1,6 @@
 import { computed, ref, shallowRef } from "vue";
 import { ApiError, type FieldError } from "../api/client";
+import { errorLines } from "../shared/errors";
 
 // The standard screen states of the design (D-22, PT-03…PT-10, PT-19): default, empty, loading, partially filled,
 // validation error, blocked by rule, waiting on someone, success, offline queued — plus denied and not available.
@@ -36,6 +37,8 @@ export interface Failure {
 	message: string;
 	fieldErrors: FieldError[];
 	reference?: string;
+	// Each problem with where it is ("Taxes, row 1 · Reference Row #: Enter a number"), shown in the banner.
+	details?: string[];
 }
 
 // The API sends no request id yet (api-gaps.md), so a system error gets a reference made here for support to quote.
@@ -48,8 +51,9 @@ export function toFailure(cause: unknown): Failure {
 		if (cause.status === 422)
 			return {
 				state: "validation",
-				message: "Check the highlighted fields.",
+				message: cause.fieldErrors.length ? "Fix these and try again:" : cause.message,
 				fieldErrors: cause.fieldErrors,
+				details: errorLines(cause.fieldErrors),
 			};
 		if (cause.status === 400) return { state: "blocked", message: cause.message, fieldErrors: [] };
 		if (cause.status === 403) return { state: "denied", message: cause.message, fieldErrors: [] };

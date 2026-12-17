@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { documentPayloadSchemas } from "../../shared";
+import { documentPayloadSchemas, errorLines } from "../../shared";
+import { TRANSACTION_FORMS, wholeNumbers } from "../../modules/transactions/forms";
 import { computed, onMounted, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import AppAttachments from "../../components/ui/AppAttachments.vue";
@@ -120,27 +121,40 @@ async function run(action: () => Promise<DocumentRow>, success: string) {
 		message.value = success;
 		refresh.value += 1;
 	} catch (cause) {
-		operationFailure.value = toFailure(cause);
+		operationFailure.value = described(toFailure(cause));
 	} finally {
 		busy.value = false;
 	}
 }
 
+// The form's own names for a section and a field, so an error says where it is in words on the screen.
+const form = computed(() => TRANSACTION_FORMS[definition.value.doctype]);
+const labels = {
+	table: (key: string) => form.value?.tables.find((table) => table.key === key)?.label,
+	field: (key: string, table?: string) =>
+		(table ? form.value?.tables.find((t) => t.key === table)?.columns : form.value?.header)?.find(
+			(field) => field.key === key,
+		)?.label,
+};
+const described = (failure: Failure): Failure =>
+	failure.fieldErrors.length
+		? { ...failure, message: "Fix these and try again:", details: errorLines(failure.fieldErrors, labels) }
+		: failure;
+
+const withNumbers = (values: Record<string, unknown>) =>
+	form.value ? wholeNumbers(form.value, values) : values;
+
 function save() {
 	operationFailure.value = null;
 	message.value = "";
 	const schema = documentPayloadSchemas[definition.value.doctype as keyof typeof documentPayloadSchemas];
-	const parsed = schema.safeParse(draft.value);
+	const parsed = schema.safeParse(withNumbers(draft.value));
 	if (!parsed.success) {
 		const fieldErrors = parsed.error.issues.map((issue) => ({
 			field: issue.path.join("."),
 			message: issue.message,
 		}));
-		operationFailure.value = {
-			state: "validation",
-			message: "Check the highlighted fields.",
-			fieldErrors,
-		};
+		operationFailure.value = described({ state: "validation", message: "", fieldErrors });
 		return;
 	}
 	void run(() => saveDraft(definition.value.doctype, name.value, parsed.data), "Saved.");

@@ -198,6 +198,7 @@ const columns: LineColumn[] = [
 					<MLinkField
 						v-model="picked"
 						doctype="Purchase Receipt"
+						:pick="(o) => o.docstatus === 1"
 						:id="f.id"
 						:described-by="f.describedBy"
 						:invalid="f.invalid"

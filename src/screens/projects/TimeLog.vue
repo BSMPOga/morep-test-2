@@ -128,6 +128,7 @@ const name = (id: string | null) => (id ? (data.value?.label.get(id) ?? "") : ""
 						<MLinkField
 							v-model="form.activityTypeId"
 							doctype="Activity Type"
+							:pick="(o) => !o.disabled && o.enabled !== false"
 							:id="f.id"
 							:invalid="f.invalid"
 						/>

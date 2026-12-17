@@ -1,0 +1,842 @@
+[
+	{
+		"module": "Home",
+		"group": "Today",
+		"label": "My work today",
+		"to": "/app/home"
+	},
+	{
+		"module": "Home",
+		"group": "Me",
+		"label": "My requests",
+		"to": "/app/home/my-requests"
+	},
+	{
+		"module": "Home",
+		"group": "Me",
+		"label": "Drafts to submit",
+		"to": "/app/home/approvals"
+	},
+	{
+		"module": "Buying",
+		"group": "Buy",
+		"label": "Requests",
+		"to": "/app/buying/requests"
+	},
+	{
+		"module": "Buying",
+		"group": "Buy",
+		"label": "Ask suppliers for prices",
+		"to": "/app/buying/rfq"
+	},
+	{
+		"module": "Buying",
+		"group": "Buy",
+		"label": "Supplier quotes",
+		"to": "/app/buying/supplier-quotes"
+	},
+	{
+		"module": "Buying",
+		"group": "Buy",
+		"label": "Compare supplier quotes",
+		"to": "/app/buying/supplier-quotes/compare"
+	},
+	{
+		"module": "Buying",
+		"group": "Buy",
+		"label": "Purchase orders",
+		"to": "/app/buying/purchase-orders"
+	},
+	{
+		"module": "Buying",
+		"group": "Receive and pay",
+		"label": "Goods received",
+		"to": "/app/buying/goods-received"
+	},
+	{
+		"module": "Buying",
+		"group": "Receive and pay",
+		"label": "Supplier invoices",
+		"to": "/app/finance/supplier-invoices"
+	},
+	{
+		"module": "Buying",
+		"group": "Suppliers",
+		"label": "Suppliers",
+		"to": "/app/buying/suppliers"
+	},
+	{
+		"module": "Buying",
+		"group": "Suppliers",
+		"label": "Supplier groups",
+		"to": "/app/buying/supplier-groups"
+	},
+	{
+		"module": "Buying",
+		"group": "Suppliers",
+		"label": "Supplier onboarding",
+		"to": "/app/buying/supplier-onboarding"
+	},
+	{
+		"module": "Stock",
+		"group": "Daily",
+		"label": "Receive goods",
+		"to": "/app/stock/arriving"
+	},
+	{
+		"module": "Stock",
+		"group": "Daily",
+		"label": "Goods received",
+		"to": "/app/stock/goods-received"
+	},
+	{
+		"module": "Stock",
+		"group": "Daily",
+		"label": "Move stock",
+		"to": "/app/stock/move"
+	},
+	{
+		"module": "Stock",
+		"group": "Daily",
+		"label": "Stock entries",
+		"to": "/app/stock/entries"
+	},
+	{
+		"module": "Stock",
+		"group": "Daily",
+		"label": "Stock count",
+		"to": "/app/stock/count"
+	},
+	{
+		"module": "Stock",
+		"group": "Fulfilment",
+		"label": "Pick list",
+		"to": "/app/stock/pick"
+	},
+	{
+		"module": "Stock",
+		"group": "Fulfilment",
+		"label": "Delivery note",
+		"to": "/app/stock/note"
+	},
+	{
+		"module": "Stock",
+		"group": "Fulfilment",
+		"label": "Packing slips",
+		"to": "/app/stock/slips"
+	},
+	{
+		"module": "Stock",
+		"group": "Fulfilment",
+		"label": "Dispatch",
+		"to": "/app/stock/dispatch"
+	},
+	{
+		"module": "Stock",
+		"group": "Tracking",
+		"label": "Batch",
+		"to": "/app/stock/batches"
+	},
+	{
+		"module": "Stock",
+		"group": "Tracking",
+		"label": "Trace a batch",
+		"to": "/app/stock/trace"
+	},
+	{
+		"module": "Stock",
+		"group": "Tracking",
+		"label": "Serial",
+		"to": "/app/stock/serial"
+	},
+	{
+		"module": "Stock",
+		"group": "Quality",
+		"label": "Quality inspections",
+		"to": "/app/stock/inspections"
+	},
+	{
+		"module": "Stock",
+		"group": "Quality",
+		"label": "Inspection templates",
+		"to": "/app/stock/inspections/template"
+	},
+	{
+		"module": "Stock",
+		"group": "Quality",
+		"label": "Inspection criteria",
+		"to": "/app/stock/inspections/criteria"
+	},
+	{
+		"module": "Stock",
+		"group": "Reports",
+		"label": "Stock overview",
+		"to": "/app/stock/overview"
+	},
+	{
+		"module": "Stock",
+		"group": "Reports",
+		"label": "Stock ledger",
+		"to": "/app/stock/ledger"
+	},
+	{
+		"module": "Stock",
+		"group": "Reports",
+		"label": "Stock ageing",
+		"to": "/app/stock/ageing"
+	},
+	{
+		"module": "Stock",
+		"group": "Reports",
+		"label": "Projected stock",
+		"to": "/app/stock/projected"
+	},
+	{
+		"module": "Stock",
+		"group": "Setup",
+		"label": "Items",
+		"to": "/app/stock/items"
+	},
+	{
+		"module": "Stock",
+		"group": "Setup",
+		"label": "Item groups",
+		"to": "/app/stock/item-groups"
+	},
+	{
+		"module": "Stock",
+		"group": "Setup",
+		"label": "Units of measure",
+		"to": "/app/stock/uoms"
+	},
+	{
+		"module": "Stock",
+		"group": "Setup",
+		"label": "Item prices",
+		"to": "/app/stock/item-prices"
+	},
+	{
+		"module": "Stock",
+		"group": "Setup",
+		"label": "Warehouses",
+		"to": "/app/stock/warehouses"
+	},
+	{
+		"module": "Stock",
+		"group": "Setup",
+		"label": "Price lists",
+		"to": "/app/stock/price-lists"
+	},
+	{
+		"module": "Stock",
+		"group": "Setup",
+		"label": "Putaway rules",
+		"to": "/app/stock/putaway-rules"
+	},
+	{
+		"module": "Stock",
+		"group": "Setup",
+		"label": "Landed costs",
+		"to": "/app/buying/landed-costs"
+	},
+	{
+		"module": "Sales",
+		"group": "Sell",
+		"label": "Quotes",
+		"to": "/app/sales/quotes"
+	},
+	{
+		"module": "Sales",
+		"group": "Sell",
+		"label": "Sales orders",
+		"to": "/app/sales/orders"
+	},
+	{
+		"module": "Sales",
+		"group": "Fulfil and bill",
+		"label": "Dispatch",
+		"to": "/app/stock/dispatch"
+	},
+	{
+		"module": "Sales",
+		"group": "Fulfil and bill",
+		"label": "Sales invoices",
+		"to": "/app/sales/invoices"
+	},
+	{
+		"module": "Sales",
+		"group": "Fulfil and bill",
+		"label": "Collect payments",
+		"to": "/app/finance/collect"
+	},
+	{
+		"module": "Sales",
+		"group": "Customers",
+		"label": "Customers",
+		"to": "/app/sales/customers"
+	},
+	{
+		"module": "Sales",
+		"group": "Customers",
+		"label": "Customer groups",
+		"to": "/app/sales/customer-groups"
+	},
+	{
+		"module": "Sales",
+		"group": "Customers",
+		"label": "Pricing rules",
+		"to": "/app/sales/pricing-rules"
+	},
+	{
+		"module": "Finance",
+		"group": "Daily",
+		"label": "Supplier invoices",
+		"to": "/app/finance/supplier-invoices"
+	},
+	{
+		"module": "Finance",
+		"group": "Daily",
+		"label": "Collect payments",
+		"to": "/app/finance/collect"
+	},
+	{
+		"module": "Finance",
+		"group": "Daily",
+		"label": "Bank matching",
+		"to": "/app/finance/bank-matching"
+	},
+	{
+		"module": "Finance",
+		"group": "Daily",
+		"label": "Journals",
+		"to": "/app/finance/journals"
+	},
+	{
+		"module": "Finance",
+		"group": "Daily",
+		"label": "Sales invoices",
+		"to": "/app/finance/sales-invoices"
+	},
+	{
+		"module": "Finance",
+		"group": "Daily",
+		"label": "Payment reconciliation",
+		"to": "/app/finance/payment-reconciliation"
+	},
+	{
+		"module": "Finance",
+		"group": "Banking",
+		"label": "Bank transactions",
+		"to": "/app/finance/bank-transactions"
+	},
+	{
+		"module": "Finance",
+		"group": "Banking",
+		"label": "Bank accounts",
+		"to": "/app/finance/bank-accounts"
+	},
+	{
+		"module": "Finance",
+		"group": "Banking",
+		"label": "Banks",
+		"to": "/app/finance/banks"
+	},
+	{
+		"module": "Finance",
+		"group": "Closing",
+		"label": "Period closing vouchers",
+		"to": "/app/finance/period-closing"
+	},
+	{
+		"module": "Finance",
+		"group": "Closing",
+		"label": "Fiscal years",
+		"to": "/app/finance/fiscal-years"
+	},
+	{
+		"module": "Finance",
+		"group": "Results",
+		"label": "Financial statements",
+		"to": "/app/finance/statements"
+	},
+	{
+		"module": "Finance",
+		"group": "Results",
+		"label": "General ledger",
+		"to": "/app/finance/reports/general-ledger"
+	},
+	{
+		"module": "Finance",
+		"group": "Results",
+		"label": "Trial balance",
+		"to": "/app/finance/reports/trial-balance"
+	},
+	{
+		"module": "Finance",
+		"group": "Results",
+		"label": "Profit and loss statement",
+		"to": "/app/finance/reports/profit-and-loss"
+	},
+	{
+		"module": "Finance",
+		"group": "Results",
+		"label": "Balance sheet",
+		"to": "/app/finance/reports/balance-sheet"
+	},
+	{
+		"module": "Finance",
+		"group": "Results",
+		"label": "Accounts receivable",
+		"to": "/app/finance/reports/receivable"
+	},
+	{
+		"module": "Finance",
+		"group": "Results",
+		"label": "Accounts payable",
+		"to": "/app/finance/reports/payable"
+	},
+	{
+		"module": "Finance",
+		"group": "Results",
+		"label": "Bank reconciliation statement",
+		"to": "/app/finance/reports/bank-reconciliation"
+	},
+	{
+		"module": "Finance",
+		"group": "Setup",
+		"label": "Chart of accounts",
+		"to": "/app/finance/accounts"
+	},
+	{
+		"module": "Finance",
+		"group": "Setup",
+		"label": "Cost centers",
+		"to": "/app/finance/cost-centers"
+	},
+	{
+		"module": "Finance",
+		"group": "Setup",
+		"label": "Currency exchange",
+		"to": "/app/finance/currency-exchange"
+	},
+	{
+		"module": "Finance",
+		"group": "Setup",
+		"label": "Payment terms",
+		"to": "/app/finance/payment-terms"
+	},
+	{
+		"module": "Finance",
+		"group": "Setup",
+		"label": "Payment terms templates",
+		"to": "/app/finance/payment-terms-templates"
+	},
+	{
+		"module": "Finance",
+		"group": "Setup",
+		"label": "Sales taxes and charges templates",
+		"to": "/app/finance/sales-tax-templates"
+	},
+	{
+		"module": "Finance",
+		"group": "Setup",
+		"label": "Purchase taxes and charges templates",
+		"to": "/app/finance/purchase-tax-templates"
+	},
+	{
+		"module": "Finance",
+		"group": "Setup",
+		"label": "Item tax templates",
+		"to": "/app/finance/item-tax-templates"
+	},
+	{
+		"module": "Production",
+		"group": "Plan",
+		"label": "Production plans",
+		"to": "/app/production/plan"
+	},
+	{
+		"module": "Production",
+		"group": "Plan",
+		"label": "Sales forecasts",
+		"to": "/app/production/sales-forecasts"
+	},
+	{
+		"module": "Production",
+		"group": "Plan",
+		"label": "Master production schedules",
+		"to": "/app/production/master-schedules"
+	},
+	{
+		"module": "Production",
+		"group": "Plan",
+		"label": "Blanket orders",
+		"to": "/app/production/blanket-orders"
+	},
+	{
+		"module": "Production",
+		"group": "Make",
+		"label": "Work orders",
+		"to": "/app/production/work-orders"
+	},
+	{
+		"module": "Production",
+		"group": "Make",
+		"label": "Shop floor",
+		"to": "/app/production/shop-floor"
+	},
+	{
+		"module": "Production",
+		"group": "Make",
+		"label": "Job cards",
+		"to": "/app/production/job-cards"
+	},
+	{
+		"module": "Production",
+		"group": "Make",
+		"label": "Subcontracting orders",
+		"to": "/app/production/subcontracting-orders"
+	},
+	{
+		"module": "Production",
+		"group": "Make",
+		"label": "Subcontracting receipts",
+		"to": "/app/production/subcontracting-receipts"
+	},
+	{
+		"module": "Production",
+		"group": "Make",
+		"label": "Downtime entries",
+		"to": "/app/production/downtime"
+	},
+	{
+		"module": "Production",
+		"group": "Make",
+		"label": "Plant floors",
+		"to": "/app/production/plant-floors"
+	},
+	{
+		"module": "Production",
+		"group": "Define",
+		"label": "Bills of materials",
+		"to": "/app/production/boms"
+	},
+	{
+		"module": "Production",
+		"group": "Define",
+		"label": "Routings",
+		"to": "/app/production/routings"
+	},
+	{
+		"module": "Production",
+		"group": "Define",
+		"label": "Workstations",
+		"to": "/app/production/workstations"
+	},
+	{
+		"module": "Production",
+		"group": "Define",
+		"label": "Workstation types",
+		"to": "/app/production/workstation-types"
+	},
+	{
+		"module": "Production",
+		"group": "Define",
+		"label": "Operations",
+		"to": "/app/production/operations"
+	},
+	{
+		"module": "Production",
+		"group": "Define",
+		"label": "Item alternatives",
+		"to": "/app/production/item-alternatives"
+	},
+	{
+		"module": "Production",
+		"group": "Reports",
+		"label": "Work order summary",
+		"to": "/app/production/reports/work-order-summary"
+	},
+	{
+		"module": "Production",
+		"group": "Reports",
+		"label": "BOM stock report",
+		"to": "/app/production/reports/bom-stock-report"
+	},
+	{
+		"module": "Production",
+		"group": "Reports",
+		"label": "BOM explorer",
+		"to": "/app/production/reports/bom-explorer"
+	},
+	{
+		"module": "Production",
+		"group": "Reports",
+		"label": "Job card summary",
+		"to": "/app/production/reports/job-card-summary"
+	},
+	{
+		"module": "Production",
+		"group": "Reports",
+		"label": "Downtime analysis",
+		"to": "/app/production/reports/downtime-analysis"
+	},
+	{
+		"module": "Production",
+		"group": "Reports",
+		"label": "Production analytics",
+		"to": "/app/production/reports/production-analytics"
+	},
+	{
+		"module": "Projects",
+		"group": "Work",
+		"label": "Projects",
+		"to": "/app/projects"
+	},
+	{
+		"module": "Projects",
+		"group": "Work",
+		"label": "Tasks",
+		"to": "/app/projects/task-list"
+	},
+	{
+		"module": "Projects",
+		"group": "Work",
+		"label": "Project updates",
+		"to": "/app/projects/updates"
+	},
+	{
+		"module": "Projects",
+		"group": "Time and money",
+		"label": "Time",
+		"to": "/app/projects/time"
+	},
+	{
+		"module": "Projects",
+		"group": "Time and money",
+		"label": "Expense claims",
+		"to": "/app/projects/expense-claims"
+	},
+	{
+		"module": "Projects",
+		"group": "Time and money",
+		"label": "Salary slips",
+		"to": "/app/projects/salary-slips"
+	},
+	{
+		"module": "Projects",
+		"group": "Reports",
+		"label": "Project summary",
+		"to": "/app/projects/reports/project-summary"
+	},
+	{
+		"module": "Projects",
+		"group": "Reports",
+		"label": "Delayed tasks summary",
+		"to": "/app/projects/reports/delayed-tasks-summary"
+	},
+	{
+		"module": "Projects",
+		"group": "Reports",
+		"label": "Daily timesheet summary",
+		"to": "/app/projects/reports/daily-timesheet-summary"
+	},
+	{
+		"module": "Projects",
+		"group": "Reports",
+		"label": "Timesheet billing summary",
+		"to": "/app/projects/reports/timesheet-billing-summary"
+	},
+	{
+		"module": "Projects",
+		"group": "Setup",
+		"label": "Project types",
+		"to": "/app/projects/types"
+	},
+	{
+		"module": "Projects",
+		"group": "Setup",
+		"label": "Project templates",
+		"to": "/app/projects/templates"
+	},
+	{
+		"module": "Projects",
+		"group": "Setup",
+		"label": "Task types",
+		"to": "/app/projects/task-types"
+	},
+	{
+		"module": "Projects",
+		"group": "Setup",
+		"label": "Activity types",
+		"to": "/app/projects/activity-types"
+	},
+	{
+		"module": "Projects",
+		"group": "Setup",
+		"label": "Activity costs",
+		"to": "/app/projects/activity-costs"
+	},
+	{
+		"module": "Projects",
+		"group": "Setup",
+		"label": "Expense claim types",
+		"to": "/app/projects/expense-claim-types"
+	},
+	{
+		"module": "Assets",
+		"group": "Register",
+		"label": "Assets",
+		"to": "/app/assets"
+	},
+	{
+		"module": "Assets",
+		"group": "Register",
+		"label": "Build an asset",
+		"to": "/app/assets/build"
+	},
+	{
+		"module": "Assets",
+		"group": "Register",
+		"label": "Locations",
+		"to": "/app/assets/locations"
+	},
+	{
+		"module": "Assets",
+		"group": "Register",
+		"label": "Asset categories",
+		"to": "/app/assets/categories"
+	},
+	{
+		"module": "Assets",
+		"group": "Register",
+		"label": "Employees",
+		"to": "/app/assets/employees"
+	},
+	{
+		"module": "Assets",
+		"group": "Care",
+		"label": "Maintenance",
+		"to": "/app/assets/maintenance"
+	},
+	{
+		"module": "Assets",
+		"group": "Care",
+		"label": "Repairs",
+		"to": "/app/assets/repairs"
+	},
+	{
+		"module": "Assets",
+		"group": "Care",
+		"label": "Move or hand over",
+		"to": "/app/assets/move"
+	},
+	{
+		"module": "Assets",
+		"group": "Care",
+		"label": "Maintenance logs",
+		"to": "/app/assets/maintenance-logs"
+	},
+	{
+		"module": "Assets",
+		"group": "Care",
+		"label": "Maintenance teams",
+		"to": "/app/assets/maintenance-teams"
+	},
+	{
+		"module": "Assets",
+		"group": "Value",
+		"label": "Depreciation",
+		"to": "/app/assets/depreciation"
+	},
+	{
+		"module": "Assets",
+		"group": "Value",
+		"label": "Revalue",
+		"to": "/app/assets/revalue"
+	},
+	{
+		"module": "Reports",
+		"group": "Find",
+		"label": "Report catalogue",
+		"to": "/app/reports"
+	},
+	{
+		"module": "Settings",
+		"group": "Company",
+		"label": "Company setup",
+		"to": "/app/settings/company"
+	},
+	{
+		"module": "Settings",
+		"group": "Company",
+		"label": "People and roles",
+		"to": "/app/settings/people"
+	},
+	{
+		"module": "Settings",
+		"group": "Data",
+		"label": "Setup records",
+		"to": "/app/settings/setup-records"
+	},
+	{
+		"module": "Settings",
+		"group": "Connections",
+		"label": "Module settings",
+		"to": "/app/settings/modules"
+	},
+	{
+		"module": "Finance",
+		"group": "Banking",
+		"label": "Bank clearance",
+		"to": "/app/finance/bank-clearance"
+	},
+	{
+		"module": "Production",
+		"group": "Plan",
+		"label": "Material requests",
+		"to": "/app/buying/requests"
+	},
+	{
+		"module": "Production",
+		"group": "Define",
+		"label": "BOM update tool",
+		"to": "/app/production/bom-update-tool"
+	},
+	{
+		"module": "Projects",
+		"group": "Work",
+		"label": "Project Gantt",
+		"to": "/app/projects/gantt"
+	},
+	{
+		"module": "Projects",
+		"group": "Work",
+		"label": "Task Kanban",
+		"to": "/app/projects/kanban"
+	},
+	{
+		"module": "Settings",
+		"group": "Company",
+		"label": "Users",
+		"to": "/app/settings/users"
+	},
+	{
+		"module": "Settings",
+		"group": "Company",
+		"label": "Roles",
+		"to": "/app/settings/roles"
+	},
+	{
+		"module": "Settings",
+		"group": "Company",
+		"label": "Role permissions",
+		"to": "/app/settings/role-permissions"
+	},
+	{
+		"module": "Settings",
+		"group": "Company",
+		"label": "Preferences",
+		"to": "/app/settings/preferences"
+	}
+]

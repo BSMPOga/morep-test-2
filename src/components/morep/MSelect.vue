@@ -15,6 +15,8 @@ defineProps<{
 	invalid?: boolean;
 	disabled?: boolean;
 	describedBy?: string;
+	// A required select keeps its placeholder unpickable; an optional one can go back to blank.
+	required?: boolean;
 }>();
 const model = defineModel<string>({ default: "" });
 </script>
@@ -30,7 +32,7 @@ const model = defineModel<string>({ default: "" });
 			:aria-invalid="invalid || undefined"
 			:aria-describedby="describedBy"
 		>
-			<option v-if="placeholder" value="" disabled>{{ placeholder }}</option>
+			<option v-if="placeholder" value="" :disabled="required">{{ placeholder }}</option>
 			<option v-for="option in options" :key="option.value" :value="option.value" :disabled="option.disabled">
 				{{ option.label }}
 			</option>
