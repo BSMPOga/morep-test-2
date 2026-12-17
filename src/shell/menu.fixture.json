@@ -734,6 +734,12 @@
 	{
 		"module": "Assets",
 		"group": "Care",
+		"label": "Maintenance plans",
+		"to": "/app/assets/maintenance-plans"
+	},
+	{
+		"module": "Assets",
+		"group": "Care",
 		"label": "Maintenance logs",
 		"to": "/app/assets/maintenance-logs"
 	},

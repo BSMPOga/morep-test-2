@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button } from "frappe-ui";
+import ActButton from "../../components/ui/ActButton.vue";
 import { computed, ref } from "vue";
 import { ApiError } from "../../api/client";
 import { can } from "../access/access";
@@ -56,9 +56,9 @@ const inputClass = "h-7 rounded border border-outline-gray-2 bg-surface-base px-
 				placeholder="Paid From"
 				class="w-56"
 			/>
-			<Button variant="subtle" :disabled="busy" @click="paying = false">Back</Button>
-			<Button variant="solid" :loading="busy" :disabled="!paidFromId" @click="pay">Make Payment</Button>
+			<ActButton variant="subtle" :disabled="busy" @click="paying = false">Back</ActButton>
+			<ActButton variant="solid" :loading="busy" :disabled="!paidFromId" @click="pay">Make Payment</ActButton>
 		</template>
-		<Button v-else variant="solid" @click="paying = true">Pay</Button>
+		<ActButton v-else variant="solid" @click="paying = true">Pay</ActButton>
 	</template>
 </template>

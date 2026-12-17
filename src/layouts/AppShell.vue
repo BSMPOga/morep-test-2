@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { loadWaiting, waitingCount } from "../screens/home/waiting";
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import MRail from "../components/morep/MRail.vue";
@@ -126,7 +127,6 @@ const phoneTab = computed(() => {
 	const p = route.path;
 	if (p.startsWith("/app/home/approvals")) return "inbox";
 	if (p.startsWith("/app/home/my-requests")) return "requests";
-	if (p.startsWith("/app/home/profile")) return "me";
 	if (p.startsWith("/app/stock/receive")) return "scan";
 	return p === "/app/home" ? "home" : undefined;
 });
@@ -143,6 +143,8 @@ function signOut() {
 	resetMe();
 	void router.push("/login");
 }
+// The bell's count: what is really waiting on this person (refreshed when their access is known).
+watch(grants, () => void loadWaiting().catch(() => (waitingCount.value = 0)), { immediate: true });
 </script>
 
 <template>
@@ -201,12 +203,12 @@ function signOut() {
 			<div class="flex min-w-0 flex-1 flex-col">
 				<MTopBar
 					:crumbs="crumbs"
-					:notifications="0"
+					:notifications="waitingCount"
 					:company-label="mode === 'tablet' ? companyLabel : undefined"
 					@go-to="paletteOpen = true"
 				/>
 				<main id="main" tabindex="-1" class="min-h-0 flex-1 overflow-y-auto focus:outline-none">
-					<RouterView />
+					<RouterView :key="route.path" />
 				</main>
 			</div>
 		</template>
@@ -218,16 +220,13 @@ function signOut() {
 				@avatar="phoneSheet = 'me'"
 			/>
 			<main id="main" tabindex="-1" class="min-h-0 flex-1 overflow-y-auto focus:outline-none">
-				<RouterView />
+				<RouterView :key="route.path" />
 			</main>
-			<MPhoneTabBar :active="phoneTab" />
+			<MPhoneTabBar :active="phoneTab" @me="phoneSheet = 'me'" />
 			<MBottomSheet :open="phoneSheet === 'me'" :title="who" @update:open="phoneSheet = $event ? 'me' : null">
 				<div class="flex flex-col">
-					<RouterLink to="/app/home/profile" class="flex h-touch items-center gap-2 px-2 text-body"
-						>My profile</RouterLink
-					>
-					<RouterLink to="/app/home/delegation" class="flex h-touch items-center gap-2 px-2 text-body"
-						>Delegation</RouterLink
+					<RouterLink to="/app/settings/preferences" class="flex h-touch items-center gap-2 px-2 text-body"
+						>Preferences</RouterLink
 					>
 					<button
 						type="button"

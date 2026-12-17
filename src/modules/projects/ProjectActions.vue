@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button } from "frappe-ui";
+import ActButton from "../../components/ui/ActButton.vue";
 import { computed, ref } from "vue";
 import { useRouter } from "vue-router";
 import { ApiError } from "../../api/client";
@@ -51,11 +51,11 @@ async function bill(itemId: string) {
 				placeholder="Service Item"
 				class="w-56"
 			/>
-			<Button variant="subtle" :disabled="busy" @click="choosing = false">Back</Button>
-			<Button variant="solid" :loading="busy" :disabled="!itemId" @click="bill(itemId)"
-				>Create Sales Invoice</Button
+			<ActButton variant="subtle" :disabled="busy" @click="choosing = false">Back</ActButton>
+			<ActButton variant="solid" :loading="busy" :disabled="!itemId" @click="bill(itemId)"
+				>Create Sales Invoice</ActButton
 			>
 		</template>
-		<Button v-else variant="solid" @click="choosing = true">Create Sales Invoice</Button>
+		<ActButton v-else variant="solid" @click="choosing = true">Create Sales Invoice</ActButton>
 	</template>
 </template>

@@ -13,6 +13,13 @@ import { company } from "../../shell/me";
 import { toFailure, type Failure } from "../../layouts/states";
 import { groupDigits } from "../../shared/format";
 import { TRANSACTION_FORMS } from "./forms";
+import {
+	capitalizationTarget,
+	loadCompositeDrafts,
+	movementRow,
+	repairInvoiceRow,
+	type Fill,
+} from "../assets/fills";
 import AppTransactionField from "./AppTransactionField.vue";
 
 const props = defineProps<{
@@ -104,6 +111,44 @@ watch(
 	},
 );
 
+// Asset forms fill a row from what was picked (a movement's source and custodian, a repair invoice's account), or
+// clear a pick the API would refuse and say why under that field.
+const pickErrors = ref<Record<string, string>>({});
+const errors = computed(() => ({ ...props.fieldErrors, ...pickErrors.value }));
+function onPick(table: string | null, key: string, fill: (id: string, line: Line) => Promise<Fill>) {
+	const values = () => (table ? rows(table).map((line) => line[key]) : [model.value[key]]);
+	const errorKey = (index: number) => (table ? `${table}.${index}.${key}` : key);
+	let previous = values();
+	watch(values, async (ids) => {
+		const changed = ids.map((id, index) => ({ id, index })).filter(({ id, index }) => id !== previous[index]);
+		previous = ids;
+		if (props.disabled) return;
+		for (const { id, index } of changed) {
+			const { [errorKey(index)]: _, ...rest } = pickErrors.value;
+			pickErrors.value = rest;
+			if (!id) continue;
+			try {
+				const line = table ? rows(table)[index] : model.value;
+				const result = await fill(String(id), line ?? {});
+				const now = table ? rows(table)[index] : model.value;
+				if (!now || now[key] !== id) continue;
+				if (typeof result === "string") pickErrors.value = { ...pickErrors.value, [errorKey(index)]: result };
+				const patch = typeof result === "string" ? { [key]: "" } : result;
+				if (!table) update(patch);
+				else update({ [table]: rows(table).map((row, i) => (i === index ? { ...row, ...patch } : row)) });
+			} catch (cause) {
+				pickErrors.value = { ...pickErrors.value, [errorKey(index)]: toFailure(cause).message };
+			}
+		}
+	});
+}
+if (props.doctype === "Asset Movement") onPick("assets", "assetId", movementRow);
+if (props.doctype === "Asset Capitalization") {
+	onPick(null, "targetAssetId", capitalizationTarget);
+	if (!props.disabled) void loadCompositeDrafts().catch(() => undefined);
+}
+if (props.doctype === "Asset Repair") onPick("invoices", "purchaseInvoiceId", repairInvoiceRow);
+
 // A quality inspection's template fills the readings with its parameters and limits, as on the classic desk.
 watch(
 	() => model.value.templateId,
@@ -158,7 +203,7 @@ onMounted(() => {
 				v-slot="f"
 				:label="field.label"
 				:required="field.required"
-				:error="fieldErrors?.[field.key]"
+				:error="errors[field.key]"
 				:disabled="disabled || field.readOnly"
 			>
 				<AppTransactionField
@@ -181,7 +226,7 @@ onMounted(() => {
 			:columns="columns(table)"
 			:new-line="() => blank(table.columns)"
 			:path="table.key"
-			:errors="fieldErrors"
+			:errors="errors"
 			:empty-text="table.emptyText"
 			:number-label="table.numberLabel"
 			:readonly="disabled || table.readOnly"

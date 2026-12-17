@@ -26,8 +26,14 @@ const register = useLoad(
 	},
 	(page) => page.total === 0,
 );
-// The totals above the table read every asset, not just this page.
-const totals = useLoad(async () => (await pageAssets(0, 200)).rows);
+// The totals above the table read every asset, not just this page, a page of 200 at a time.
+const totals = useLoad(async () => {
+	const first = await pageAssets(0, 200);
+	const rest = await Promise.all(
+		Array.from({ length: Math.ceil(first.total / 200) - 1 }, (_, i) => pageAssets((i + 1) * 200, 200)),
+	);
+	return [first, ...rest].flatMap((page) => page.rows);
+});
 
 onMounted(() => {
 	void register.reload();
@@ -39,6 +45,10 @@ function go(to: number) {
 	void register.reload();
 }
 
+// The column header carries the currency, so cells drop only its symbol (a minus sign stays).
+const symbol = computed(() => formatMoney("0", currency.value).replace(/0\.00$/, ""));
+const bare = (value: string) => formatMoney(value, currency.value).replace(symbol.value, "");
+
 type Line = Record<string, unknown> & {
 	name: string;
 	status: string;
@@ -48,13 +58,11 @@ const rows = computed<Line[]>(() =>
 	(register.data.value?.rows ?? []).map((r): Line => ({
 		...r,
 		code: r.name,
-		cost: costs.value[r.name] ? formatMoney(costs.value[r.name], currency.value).replace(/^\D+/, "") : "",
-		book: r.valueAfterDepreciation
-			? formatMoney(r.valueAfterDepreciation, currency.value).replace(/^\D+/, "")
-			: "",
+		cost: costs.value[r.name] ? bare(costs.value[r.name]) : "",
+		book: r.valueAfterDepreciation ? bare(r.valueAfterDepreciation) : "",
 	})),
 );
-const symbol = computed(() => formatMoney("0", currency.value).replace(/0\.00$/, ""));
+
 const columns = computed<TableColumn<Line>[]>(() => [
 	{
 		key: "code",

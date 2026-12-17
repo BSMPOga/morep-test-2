@@ -75,8 +75,8 @@ describe("application record routes", () => {
 		expect(router.currentRoute.value.matched.at(-1)?.path).toBe(routePath);
 	});
 
-	it("keeps the classic desk fallback for records without a Morep route", async () => {
+	it("never sends a record to the classic desk", async () => {
 		await router.push("/app/r/Expense%20Claim/HR-EXP-0001");
-		expect(router.currentRoute.value.fullPath).toBe("/desk/expense-claim/HR-EXP-0001");
+		expect(router.currentRoute.value.fullPath).toBe("/app/projects/expense-claims/HR-EXP-0001");
 	});
 });

@@ -56,7 +56,8 @@ const save = useAction(async () => {
 });
 async function send() {
 	const doc = await save.run();
-	if (doc) await router.push("/app/buying/supplier-quotes");
+	// The RFQ itself: when a supplier answers, "Create Supplier Quotation" there records their prices.
+	if (doc) await router.push(`/app/buying/rfq/${encodeURIComponent(doc.name)}`);
 }
 </script>
 

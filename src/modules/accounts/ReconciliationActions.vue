@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { allocate, type OutstandingVoucher } from "../../shared";
-import { Button } from "frappe-ui";
+import ActButton from "../../components/ui/ActButton.vue";
 import { computed, ref } from "vue";
 import { ApiError, apiRequest } from "../../api/client";
 import { can } from "../access/access";
@@ -42,7 +42,7 @@ async function fetchAndAllocate() {
 </script>
 
 <template>
-	<Button v-if="show" variant="subtle" :loading="busy" @click="fetchAndAllocate"
-		>Get Unreconciled Entries</Button
+	<ActButton v-if="show" variant="subtle" :loading="busy" @click="fetchAndAllocate"
+		>Get Unreconciled Entries</ActButton
 	>
 </template>

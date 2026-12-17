@@ -34,6 +34,8 @@ export async function assetCosts(names: string[]): Promise<Record<string, string
 	return costs;
 }
 
+export { assetSellable } from "../../modules/assets/sellable";
+
 export interface DepreciationResult {
 	posted: number;
 	failed: { asset: string; message: string }[];

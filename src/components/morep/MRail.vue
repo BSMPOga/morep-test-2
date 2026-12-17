@@ -87,13 +87,7 @@ const emit = defineEmits<{ open: [key: string]; signOut: [] }>();
 				</component>
 			</li>
 		</ul>
-		<RouterLink
-			to="/app/help"
-			class="mt-auto flex min-h-touch w-full flex-col items-center justify-center gap-1 rounded-md text-caption text-muted hover:text-ink"
-		>
-			<MIcon name="help" :size="20" />
-			<span>Help</span>
-		</RouterLink>
+		<span class="mt-auto" aria-hidden="true" />
 		<MMenu v-if="showAccount" align="start" width="sm" placement="top">
 			<template #trigger>
 				<button
@@ -113,9 +107,7 @@ const emit = defineEmits<{ open: [key: string]; signOut: [] }>();
 				><span class="block text-caption text-muted">{{ profileRole }}</span
 				><span class="block text-caption text-muted">{{ email }}</span></MMenuLabel
 			>
-			<MMenuItem icon="user" to="/app/home/profile">My profile</MMenuItem>
-			<MMenuItem icon="settings" to="/app/home/preferences">Preferences</MMenuItem>
-			<MMenuItem icon="people" to="/app/home/delegation">Delegation</MMenuItem>
+			<MMenuItem icon="settings" to="/app/settings/preferences">Preferences</MMenuItem>
 			<MMenuItem icon="link" to="/desk/setup">Advanced (classic desk)</MMenuItem>
 			<MMenuSeparator />
 			<MMenuItem icon="back" @select="emit('signOut')">Sign out</MMenuItem>

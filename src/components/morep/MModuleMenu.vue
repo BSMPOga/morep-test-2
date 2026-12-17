@@ -100,9 +100,7 @@ const folded = reactive<Record<string, boolean>>({});
 				><span class="block text-caption text-muted">{{ role }}</span
 				><span class="block text-caption text-muted">{{ email }}</span></MMenuLabel
 			>
-			<MMenuItem icon="user" to="/app/home/profile">My profile</MMenuItem>
-			<MMenuItem icon="settings" to="/app/home/preferences">Preferences</MMenuItem>
-			<MMenuItem icon="people" to="/app/home/delegation">Delegation</MMenuItem>
+			<MMenuItem icon="settings" to="/app/settings/preferences">Preferences</MMenuItem>
 			<MMenuItem icon="link" to="/desk/setup">Advanced (classic desk)</MMenuItem>
 			<MMenuSeparator />
 			<MMenuItem icon="back" @select="emit('signOut')">Sign out</MMenuItem>

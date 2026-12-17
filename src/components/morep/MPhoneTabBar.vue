@@ -8,9 +8,9 @@ const TABS: { key: string; label: string; icon: IconName; to: string }[] = [
 	{ key: "inbox", label: "Inbox", icon: "inbox", to: "/app/home/approvals" },
 	{ key: "scan", label: "Scan", icon: "scan", to: "/app/stock/receive" },
 	{ key: "requests", label: "Requests", icon: "doc", to: "/app/home/my-requests" },
-	{ key: "me", label: "Me", icon: "user", to: "/app/home/profile" },
 ];
 defineProps<{ active?: string }>();
+defineEmits<{ me: [] }>();
 </script>
 
 <template>
@@ -29,5 +29,13 @@ defineProps<{ active?: string }>();
 			<MIcon :name="tab.icon" :size="20" />
 			{{ tab.label }}
 		</RouterLink>
+		<button
+			type="button"
+			class="flex w-tab flex-col items-center justify-center gap-1 rounded-md text-caption text-muted"
+			@click="$emit('me')"
+		>
+			<MIcon name="user" :size="20" />
+			Me
+		</button>
 	</nav>
 </template>

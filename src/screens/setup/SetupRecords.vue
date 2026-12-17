@@ -58,7 +58,10 @@ const total = computed(() => groups.value.reduce((sum, group) => sum + group.typ
 			<MTable :columns="columns" :rows="groups" row-key="module" caption="Record types by module">
 				<template #cell-types="{ row }">
 					<template v-for="(type, i) in row.types" :key="type.doctype">
-						<router-link :to="type.path" class="text-brand hover:underline">{{ type.label }}</router-link
+						<router-link
+							:to="`/app/l/${encodeURIComponent(type.doctype)}`"
+							class="text-brand hover:underline"
+							>{{ type.label }}</router-link
 						><span v-if="i < row.types.length - 1">, </span>
 					</template>
 				</template>

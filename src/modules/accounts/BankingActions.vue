@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { Button } from "frappe-ui";
+import { recordLink } from "../../shell/links";
+import ActButton from "../../components/ui/ActButton.vue";
 import { computed, ref } from "vue";
-import { useRouter } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 import { ApiError, apiRequest } from "../../api/client";
 import { can } from "../access/access";
 import { documentAction, makeFrom, type DocumentRow } from "../documents/documents.api";
@@ -23,6 +24,7 @@ interface Match {
 const props = defineProps<{ doc: DocumentRow; dirty: boolean }>();
 const emit = defineEmits<{ changed: [doc: DocumentRow]; error: [message: string] }>();
 const router = useRouter();
+const route = useRoute();
 const busy = ref(false);
 const matches = ref<Match[] | null>(null);
 const mode = ref<"" | "payment" | "journal">("");
@@ -82,7 +84,7 @@ const create = () =>
 				? { [deposit.value ? "customerId" : "supplierId"]: chosen.value }
 				: { accountId: chosen.value };
 		const made = await makeFrom(target, props.doc.doctype, props.doc.name, body);
-		await router.push(`${doctypeFor(target)!.path}/${encodeURIComponent(made.name)}`);
+		await router.push(recordLink(target, made.name, route.path));
 	});
 </script>
 
@@ -97,37 +99,37 @@ const create = () =>
 				:placeholder="mode === 'payment' ? (deposit ? 'Customer' : 'Supplier') : 'Account'"
 				class="w-56"
 			/>
-			<Button variant="subtle" :disabled="busy" @click="mode = ''">Back</Button>
-			<Button variant="solid" :loading="busy" :disabled="!chosen" @click="create"
-				>Create {{ mode === "payment" ? "Payment Entry" : "Journal Entry" }}</Button
+			<ActButton variant="subtle" :disabled="busy" @click="mode = ''">Back</ActButton>
+			<ActButton variant="solid" :loading="busy" :disabled="!chosen" @click="create"
+				>Create {{ mode === "payment" ? "Payment Entry" : "Journal Entry" }}</ActButton
 			>
 		</template>
 		<template v-else>
-			<Button variant="solid" :loading="busy" @click="findMatches">Find Matches</Button>
-			<Button variant="subtle" :disabled="busy" @click="start('payment')">Create Payment Entry</Button>
-			<Button variant="subtle" :disabled="busy" @click="start('journal')">Create Journal Entry</Button>
+			<ActButton variant="solid" :loading="busy" @click="findMatches">Find Matches</ActButton>
+			<ActButton variant="subtle" :disabled="busy" @click="start('payment')">Create Payment Entry</ActButton>
+			<ActButton variant="subtle" :disabled="busy" @click="start('journal')">Create Journal Entry</ActButton>
 		</template>
 	</template>
 	<template v-if="matches">
 		<span v-if="!matches.length" class="text-base text-ink-gray-6">No vouchers to match</span>
-		<Button
+		<ActButton
 			v-for="row in matches"
 			:key="row.paymentEntryId"
 			variant="subtle"
 			:disabled="busy"
 			@click="match(row)"
-			>Match {{ row.name }} ({{ row.amount }})</Button
+			>Match {{ row.name }} ({{ row.amount }})</ActButton
 		>
 	</template>
 	<template v-if="writable">
-		<Button
+		<ActButton
 			v-for="row in matched"
 			:key="row.paymentEntryId"
 			variant="subtle"
 			theme="red"
 			:disabled="busy"
 			@click="act('unreconcile', { paymentEntryId: row.paymentEntryId })"
-			>Unmatch {{ row.name }}</Button
+			>Unmatch {{ row.name }}</ActButton
 		>
 	</template>
 </template>

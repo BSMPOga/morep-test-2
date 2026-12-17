@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import { recordLink } from "../../shell/links";
 import { TRACKING_STATUSES } from "../../shared";
-import { Button } from "frappe-ui";
+import ActButton from "../../components/ui/ActButton.vue";
 import { computed, ref } from "vue";
-import { useRouter } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 import { ApiError } from "../../api/client";
 import { can } from "../access/access";
 import { documentAction, makeFrom, type DocumentRow } from "../documents/documents.api";
@@ -15,6 +16,7 @@ import type { MasterOption } from "../masters/masters.api";
 const props = defineProps<{ doc: DocumentRow; dirty: boolean }>();
 const emit = defineEmits<{ changed: [doc: DocumentRow]; error: [message: string] }>();
 const router = useRouter();
+const route = useRoute();
 const busy = ref(false);
 const mode = ref<"" | "transfer" | "book" | "track">("");
 const target = ref("");
@@ -49,7 +51,7 @@ async function run(action: () => Promise<void>) {
 const make = (doctype: string, body: Record<string, unknown> = {}) =>
 	run(async () => {
 		const made = await makeFrom(doctype, props.doc.doctype, props.doc.name, body);
-		await router.push(`${doctypeFor(doctype)!.path}/${encodeURIComponent(made.name)}`);
+		await router.push(recordLink(doctype, made.name, route.path));
 	});
 
 const act = (action: string, body: Record<string, unknown>) =>
@@ -61,8 +63,8 @@ const inputClass = "h-7 rounded border border-outline-gray-2 bg-surface-base px-
 </script>
 
 <template>
-	<Button v-if="show.delivery" variant="solid" :loading="busy" @click="make('Delivery Note')"
-		>Create Delivery Note</Button
+	<ActButton v-if="show.delivery" variant="solid" :loading="busy" @click="make('Delivery Note')"
+		>Create Delivery Note</ActButton
 	>
 	<template v-if="show.transfer">
 		<template v-if="mode === 'transfer'">
@@ -74,16 +76,18 @@ const inputClass = "h-7 rounded border border-outline-gray-2 bg-surface-base px-
 				placeholder="Target Warehouse"
 				class="w-56"
 			/>
-			<Button variant="subtle" :disabled="busy" @click="mode = ''">Back</Button>
-			<Button
+			<ActButton variant="subtle" :disabled="busy" @click="mode = ''">Back</ActButton>
+			<ActButton
 				variant="solid"
 				:loading="busy"
 				:disabled="!target"
 				@click="make('Stock Entry', { warehouseId: target })"
-				>Create Stock Entry</Button
+				>Create Stock Entry</ActButton
 			>
 		</template>
-		<Button v-else variant="solid" :disabled="busy" @click="mode = 'transfer'">Create Stock Entry</Button>
+		<ActButton v-else variant="solid" :disabled="busy" @click="mode = 'transfer'"
+			>Create Stock Entry</ActButton
+		>
 	</template>
 	<template v-if="show.book">
 		<template v-if="mode === 'book'">
@@ -101,23 +105,23 @@ const inputClass = "h-7 rounded border border-outline-gray-2 bg-surface-base px-
 				inputmode="decimal"
 				:class="inputClass"
 			/>
-			<Button variant="subtle" :disabled="busy" @click="mode = ''">Back</Button>
-			<Button variant="solid" :loading="busy" :disabled="!booking.awbNumber" @click="act('book', booking)"
-				>Book Dispatch</Button
+			<ActButton variant="subtle" :disabled="busy" @click="mode = ''">Back</ActButton>
+			<ActButton variant="solid" :loading="busy" :disabled="!booking.awbNumber" @click="act('book', booking)"
+				>Book Dispatch</ActButton
 			>
 		</template>
-		<Button v-else variant="solid" :disabled="busy" @click="mode = 'book'">Book</Button>
+		<ActButton v-else variant="solid" :disabled="busy" @click="mode = 'book'">Book</ActButton>
 	</template>
 	<template v-if="show.track">
 		<template v-if="mode === 'track'">
 			<select v-model="tracking" aria-label="Tracking Status" :class="inputClass">
 				<option v-for="value in TRACKING_STATUSES" :key="value" :value="value">{{ value }}</option>
 			</select>
-			<Button variant="subtle" :disabled="busy" @click="mode = ''">Back</Button>
-			<Button variant="solid" :loading="busy" @click="act('track', { trackingStatus: tracking })"
-				>Save Tracking</Button
+			<ActButton variant="subtle" :disabled="busy" @click="mode = ''">Back</ActButton>
+			<ActButton variant="solid" :loading="busy" @click="act('track', { trackingStatus: tracking })"
+				>Save Tracking</ActButton
 			>
 		</template>
-		<Button v-else variant="subtle" :disabled="busy" @click="mode = 'track'">Update Tracking</Button>
+		<ActButton v-else variant="subtle" :disabled="busy" @click="mode = 'track'">Update Tracking</ActButton>
 	</template>
 </template>

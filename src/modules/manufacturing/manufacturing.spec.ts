@@ -9,7 +9,7 @@ import { doctypeFor } from "../documents/doctypes";
 import { TRANSACTION_FORMS } from "../transactions/forms";
 import ManufacturingActions from "./ManufacturingActions.vue";
 
-vi.mock("vue-router", () => ({ useRouter: () => ({ push: vi.fn() }) }));
+vi.mock("vue-router", () => ({ useRouter: () => ({ push: vi.fn() }), useRoute: () => ({ path: "/app" }) }));
 
 beforeEach(() => {
 	setSession({ accessToken: "tok", refreshToken: "ref" });

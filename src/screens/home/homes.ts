@@ -1,15 +1,32 @@
 import type { IconName } from "../../components/morep/icons";
 import type { Resource } from "../../shared";
+import { pageDocuments } from "../../modules/documents/documents.api";
+import { pageUsers } from "../../pages/users/users.api";
+import { myRequests, readyToOrder } from "../buying/buying.api";
+
+const usersWithoutRole = async () =>
+	(await pageUsers({ limit: 500 })).rows.filter((u) => !u.roles.length).length;
+const usersTotal = async () => (await pageUsers({ limit: 1 })).total;
+const unmatchedBank = async () =>
+	(await pageDocuments("Bank Transaction", { docstatus: 1, limit: 500 })).rows.filter(
+		(r) => r.status === "Unreconciled",
+	).length;
+const ordersPendingApproval = async () =>
+	(await pageDocuments("Purchase Order", { docstatus: 0, limit: 500 })).rows.filter(
+		(r) => r.status === "Pending Approval",
+	).length;
+const readyToOrderCount = async () => (await readyToOrder()).length;
+const myRequestsCount = async () => (await myRequests()).total;
 
 // The persona homes (Figma page 06, HOME.1–14). A tile is live when the API can give its exact figure
-// (`live`), otherwise it shows the design's sample figure behind the `homeSampleTiles` flag (api-gaps.md).
+// (`live`); a figure the API cannot give is left off.
 export interface HomeTile {
 	label: string;
 	definition: string;
 	to: string;
 	resource?: Resource;
-	live?: { doctype: string; docstatus: 0 | 1 | 2 };
-	sample: { value: string; change?: string; refresh: string };
+	// Its figure from the API: a count of documents in a docstatus, or a count of its own.
+	live: { doctype: string; docstatus: 0 | 1 | 2 } | { count: () => Promise<number> };
 }
 export interface HomeWaiting {
 	kind: string;
@@ -45,22 +62,18 @@ export const HOMES: Record<string, HomeConfig> = {
 		inboxCount: 1,
 		tiles: [
 			{
-				label: "Failed background jobs",
-				definition: "Scheduled jobs that ended with an error in the last 24 h.",
-				to: "/app/settings/activity",
-				sample: { value: "2", change: "Down 3 since yesterday", refresh: "Updated 09:40 · Owner Marc" },
-			},
-			{
 				label: "People without a role",
-				definition: "Enabled users with no role assigned.",
+				definition: "Users with no role assigned.",
 				to: "/app/settings/people",
-				sample: { value: "1", change: "New: Liam O.", refresh: "Updated 09:40" },
+				live: { count: usersWithoutRole },
+				resource: "core",
 			},
 			{
-				label: "Open data checks",
-				definition: "Migration and data-quality checks not yet passed.",
-				to: "/app/settings/data-check",
-				sample: { value: "4", refresh: "Updated 08:00" },
+				label: "Users",
+				definition: "Everyone who can sign in.",
+				to: "/app/settings/users",
+				live: { count: usersTotal },
+				resource: "core",
 			},
 		],
 		waiting: [
@@ -78,26 +91,22 @@ export const HOMES: Record<string, HomeConfig> = {
 		inboxCount: 2,
 		tiles: [
 			{
-				label: "Cash available today",
-				definition: "Bank balances (RBC Operating + TD USD in CA$) less approved unpaid payments.",
+				label: "Sales invoices to submit",
+				definition: "Sales invoices saved as drafts.",
+				to: "/app/finance/sales-invoices",
+				live: { doctype: "Sales Invoice", docstatus: 0 },
+			},
+			{
+				label: "Journals to post",
+				definition: "Journal entries saved as drafts.",
+				to: "/app/finance/journals",
+				live: { doctype: "Journal Entry", docstatus: 0 },
+			},
+			{
+				label: "Bank lines to match",
+				definition: "Bank transactions not yet reconciled.",
 				to: "/app/finance/bank-matching",
-				sample: {
-					value: "CA$482,310.00",
-					change: "Up CA$12,400 since yesterday",
-					refresh: "Updated 09:42 · 2 accounts · Owner Claire",
-				},
-			},
-			{
-				label: "Overdue from customers",
-				definition: "Receivable past due date, all currencies in CA$.",
-				to: "/app/finance/collect",
-				sample: { value: "CA$48,310.00", change: "4 customers", refresh: "Updated 09:40" },
-			},
-			{
-				label: "December close",
-				definition: "Steps done in the close checklist.",
-				to: "/app/finance/close",
-				sample: { value: "7 of 10", change: "Target 7 Jan 2027", refresh: "Updated 09:40" },
+				live: { count: unmatchedBank },
 			},
 		],
 		waiting: [
@@ -133,19 +142,12 @@ export const HOMES: Record<string, HomeConfig> = {
 				definition: "Supplier invoices received, not booked.",
 				to: "/app/finance/supplier-invoices",
 				live: { doctype: "Purchase Invoice", docstatus: 0 },
-				sample: { value: "7", change: "2 need you", refresh: "Updated 09:40" },
 			},
 			{
 				label: "Bank lines to match",
-				definition: "RBC Operating to 15 Dec 2026.",
+				definition: "Bank transactions not yet reconciled.",
 				to: "/app/finance/bank-matching",
-				sample: { value: "14", change: "9 suggested", refresh: "Updated 08:02" },
-			},
-			{
-				label: "Due this week",
-				definition: "Supplier invoices due by 15 Jan 2027.",
-				to: "/app/finance/pay-suppliers",
-				sample: { value: "CA$17,157.47", change: "5 invoices", refresh: "Updated 09:40" },
+				live: { count: unmatchedBank },
 			},
 		],
 		waiting: [
@@ -165,17 +167,17 @@ export const HOMES: Record<string, HomeConfig> = {
 		inboxCount: 2,
 		tiles: [
 			{
-				label: "Waiting on you",
-				definition: "Approvals assigned to you or delegated to you.",
-				to: "/app/home/approvals",
-				sample: { value: "3", change: "Oldest 1 day", refresh: "Updated 09:40" },
+				label: "Orders waiting for approval",
+				definition: "Purchase orders sent for your approval.",
+				to: "/app/buying/purchase-orders",
+				live: { count: ordersPendingApproval },
+				resource: "buying",
 			},
 			{
-				label: "Approved this month",
-				definition: "Requests and orders you approved in Dec 2026.",
+				label: "Drafts to submit",
+				definition: "Sales orders saved as drafts.",
 				to: "/app/home/approvals",
-				resource: "buying",
-				sample: { value: "CA$84,220.00", change: "22 items", refresh: "Updated 09:40" },
+				live: { doctype: "Sales Order", docstatus: 0 },
 			},
 		],
 		waiting: [
@@ -212,19 +214,20 @@ export const HOMES: Record<string, HomeConfig> = {
 				label: "Ready to order",
 				definition: "Approved purchase requests with no order yet.",
 				to: "/app/buying/ready-to-order",
-				sample: { value: "6", change: "CA$15,312.50", refresh: "Updated 09:40" },
+				live: { count: readyToOrderCount },
+				resource: "buying",
 			},
 			{
-				label: "Late deliveries",
-				definition: "Open orders past their delivery date.",
+				label: "Draft purchase orders",
+				definition: "Purchase orders not sent yet.",
 				to: "/app/buying/purchase-orders",
-				sample: { value: "3", change: "1 more than last week", refresh: "Updated 09:40" },
+				live: { doctype: "Purchase Order", docstatus: 0 },
 			},
 			{
-				label: "Quotes due today",
-				definition: "Supplier quote deadlines today.",
+				label: "Supplier quotes to review",
+				definition: "Supplier quotations saved as drafts.",
 				to: "/app/buying/supplier-quotes",
-				sample: { value: "2", change: "RFQ-2026-0031", refresh: "Updated 09:40" },
+				live: { doctype: "Supplier Quotation", docstatus: 0 },
 			},
 		],
 		waiting: [
@@ -244,22 +247,22 @@ export const HOMES: Record<string, HomeConfig> = {
 		inboxCount: 1,
 		tiles: [
 			{
-				label: "Arriving today",
-				definition: "Purchase orders due today at your warehouses.",
-				to: "/app/stock/arriving",
-				sample: { value: "4", change: "1 late", refresh: "Updated 07:00" },
+				label: "Receipts to post",
+				definition: "Goods received, receipt not posted.",
+				to: "/app/stock/goods-received",
+				live: { doctype: "Purchase Receipt", docstatus: 0 },
 			},
 			{
 				label: "To pick",
-				definition: "Released pick lists for today.",
+				definition: "Pick lists not finished.",
 				to: "/app/stock/pick",
-				sample: { value: "6 orders", change: "2 urgent", refresh: "Updated 07:00" },
+				live: { doctype: "Pick List", docstatus: 0 },
 			},
 			{
-				label: "Below reorder level",
-				definition: "Items under reorder level, projected quantity.",
-				to: "/app/stock/reorder",
-				sample: { value: "5", refresh: "Updated 06:00" },
+				label: "Stock moves to post",
+				definition: "Stock entries saved as drafts.",
+				to: "/app/stock/move",
+				live: { doctype: "Stock Entry", docstatus: 0 },
 			},
 		],
 		waiting: [
@@ -280,21 +283,15 @@ export const HOMES: Record<string, HomeConfig> = {
 		tiles: [
 			{
 				label: "My open quotes",
-				definition: "Quotes sent, not won or lost, valid today.",
+				definition: "Quotations saved as drafts.",
 				to: "/app/sales/quotes",
-				sample: { value: "9", change: "CA$212,400.00", refresh: "Updated 09:40" },
+				live: { doctype: "Quotation", docstatus: 0 },
 			},
 			{
-				label: "Orders blocked",
-				definition: "My orders waiting on credit or stock.",
+				label: "Orders to submit",
+				definition: "Sales orders saved as drafts.",
 				to: "/app/sales/orders",
-				sample: { value: "1", change: "Maple Ridge (credit)", refresh: "Updated 09:40" },
-			},
-			{
-				label: "Won this month",
-				definition: "Confirmed sales orders Dec 2026, before tax.",
-				to: "/app/sales/orders",
-				sample: { value: "CA$148,900.00", change: "62% of target", refresh: "Updated 09:40" },
+				live: { doctype: "Sales Order", docstatus: 0 },
 			},
 		],
 		waiting: [
@@ -316,26 +313,16 @@ export const HOMES: Record<string, HomeConfig> = {
 		inboxCount: 2,
 		tiles: [
 			{
-				label: "Team sales, December",
-				definition: "Confirmed sales orders before tax, team Ontario.",
+				label: "Open sales orders",
+				definition: "Submitted sales orders.",
 				to: "/app/sales/orders",
-				sample: {
-					value: "CA$412,800.00",
-					change: "71% of CA$580,000 target",
-					refresh: "Updated 09:40 · 3 people",
-				},
+				live: { doctype: "Sales Order", docstatus: 1 },
 			},
 			{
-				label: "Ready to invoice",
-				definition: "Dispatched, not invoiced.",
-				to: "/app/sales/ready-to-invoice",
-				sample: { value: "5", change: "oldest 12 Dec 2026", refresh: "Updated 09:40" },
-			},
-			{
-				label: "Discounts waiting",
-				definition: "Quotes above 10% discount waiting on you.",
-				to: "/app/home/approvals",
-				sample: { value: "2", refresh: "Updated 09:40" },
+				label: "Invoices to submit",
+				definition: "Sales invoices saved as drafts.",
+				to: "/app/finance/sales-invoices",
+				live: { doctype: "Sales Invoice", docstatus: 0 },
 			},
 		],
 		waiting: [
@@ -356,17 +343,16 @@ export const HOMES: Record<string, HomeConfig> = {
 		primary: { label: "Approve time", to: "/app/projects/time/approve" },
 		tiles: [
 			{
-				label: "Projects at risk",
-				definition: "Projects with cost > 90% of budget or late tasks.",
-				to: "/app/projects",
-				sample: { value: "2", change: "Vaughan townhomes, Oakville reno", refresh: "Updated 09:40" },
+				label: "Time to approve",
+				definition: "Timesheets waiting to be submitted.",
+				to: "/app/projects/time/approve",
+				live: { doctype: "Timesheet", docstatus: 0 },
 			},
 			{
-				label: "Time to approve",
-				definition: "Time entries submitted this week.",
-				to: "/app/projects/time/approve",
-
-				sample: { value: "38 h", change: "6 people", refresh: "Updated 09:40" },
+				label: "Expense claims to approve",
+				definition: "Expense claims not yet approved.",
+				to: "/app/projects/expense-claims",
+				live: { doctype: "Expense Claim", docstatus: 0 },
 			},
 		],
 		waiting: [],
@@ -380,16 +366,16 @@ export const HOMES: Record<string, HomeConfig> = {
 		primary: { label: "Start next job", to: "/app/production/shop-floor" },
 		tiles: [
 			{
-				label: "Jobs today",
-				definition: "Job cards scheduled for today, line 1.",
+				label: "Jobs open",
+				definition: "Job cards not yet completed.",
 				to: "/app/production/job-cards",
-				sample: { value: "7", change: "2 started", refresh: "Updated 06:00" },
+				live: { doctype: "Job Card", docstatus: 0 },
 			},
 			{
-				label: "Waiting for material",
-				definition: "Work orders with material not transferred.",
-				to: "/app/production/work-orders",
-				sample: { value: "1", change: "WO-2026-00091", refresh: "Updated 06:00" },
+				label: "Work orders to release",
+				definition: "Work orders saved as drafts.",
+				to: "/app/production/plan",
+				live: { doctype: "Work Order", docstatus: 0 },
 			},
 		],
 		waiting: [],
@@ -403,10 +389,10 @@ export const HOMES: Record<string, HomeConfig> = {
 		primary: { label: "Record output", to: "/app/production/job-cards" },
 		tiles: [
 			{
-				label: "My jobs today",
-				definition: "Job cards assigned to Tom today.",
+				label: "My jobs open",
+				definition: "Job cards not yet completed.",
 				to: "/app/production/job-cards",
-				sample: { value: "3", change: "1 in progress", refresh: "Updated 06:00" },
+				live: { doctype: "Job Card", docstatus: 0 },
 			},
 		],
 		waiting: [],
@@ -417,7 +403,14 @@ export const HOMES: Record<string, HomeConfig> = {
 	},
 	"HOME.12": {
 		primary: { label: "Scan or ask for something", to: "/app/buying/requests/new" },
-		tiles: [],
+		tiles: [
+			{
+				label: "My requests",
+				definition: "Purchase requests you sent.",
+				to: "/app/home/my-requests",
+				live: { count: myRequestsCount },
+			},
+		],
 		waiting: [],
 		today: [
 			{ text: "Cement delivery due 09:00 at Gate 2", state: "Today", icon: "truck" },
@@ -427,7 +420,20 @@ export const HOMES: Record<string, HomeConfig> = {
 	},
 	"HOME.13": {
 		primary: { label: "Scan", to: "/app/stock/receive" },
-		tiles: [],
+		tiles: [
+			{
+				label: "Receipts to post",
+				definition: "Goods received, receipt not posted.",
+				to: "/app/stock/goods-received",
+				live: { doctype: "Purchase Receipt", docstatus: 0 },
+			},
+			{
+				label: "To pick",
+				definition: "Pick lists not finished.",
+				to: "/app/stock/pick",
+				live: { doctype: "Pick List", docstatus: 0 },
+			},
+		],
 		waiting: [],
 		today: [
 			{ text: "Count aisle C (38 bins)", state: "Assigned", icon: "stock" },
@@ -437,7 +443,20 @@ export const HOMES: Record<string, HomeConfig> = {
 	},
 	"HOME.14": {
 		primary: { label: "Report a stop", to: "/app/production/stops/new" },
-		tiles: [],
+		tiles: [
+			{
+				label: "Repairs open",
+				definition: "Asset repairs not yet completed.",
+				to: "/app/assets/repairs",
+				live: { doctype: "Asset Repair", docstatus: 0 },
+			},
+			{
+				label: "Maintenance to log",
+				definition: "Maintenance logs not yet completed.",
+				to: "/app/assets/maintenance-logs",
+				live: { doctype: "Asset Maintenance Log", docstatus: 0 },
+			},
+		],
 		waiting: [],
 		today: [
 			{ text: "Forklift FL-02: monthly check due today", state: "Due", icon: "wrench" },

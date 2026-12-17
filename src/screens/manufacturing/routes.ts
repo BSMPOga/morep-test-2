@@ -77,6 +77,17 @@ const reportRoutes: RouteRecordRaw[] = MANUFACTURING_REPORTS.map(({ slug, title 
 
 export const routes: RouteRecordRaw[] = [
 	{
+		path: "production/plans/:name",
+		component: () => import("../../pages/documents/AppDocumentForm.vue"),
+		meta: {
+			title: "Production plans",
+			documentLabel: "Production plan",
+			doctype: "Production Plan",
+			listPath: "/app/production/plan",
+			detailPath: "/app/production/plans",
+		},
+	},
+	{
 		path: "production/bom-update-tool",
 		component: () => import("./BomUpdate.vue"),
 		meta: { title: "BOM update tool" },
