@@ -13,10 +13,9 @@ import {
 	showToast,
 } from "../../components/morep";
 import { formatMoney } from "../../shared/format";
-import { can } from "../../modules/access/access";
-import { loadDrafts, submitDraft, type InboxItem } from "./inbox.api";
+import { canSubmitDraft, loadDrafts, submitDraft, type InboxItem } from "./inbox.api";
 
-// Sales Order drafts the user can submit (approvals are on their own page, Home › Approvals). `?state=` previews states for design review.
+// Drafts the user can submit (approvals are on their own page, Home › Approvals). `?state=` previews states for design review.
 const route = useRoute();
 const preview = computed(() => route.query.state as ScreenState | undefined);
 
@@ -33,7 +32,7 @@ const pageState = computed<"default" | "loading" | "empty" | "denied">(() => {
 	return items.value.length === 0 ? "empty" : "default";
 });
 const offline = computed(() => preview.value === "offline" || drafts.state.value === "offline");
-const canSubmit = (item: InboxItem) => Boolean(item.real) && can("selling", "submit");
+const canSubmit = (item: InboxItem) => Boolean(item.real) && canSubmitDraft(item.real!.doctype);
 
 function amount(item: InboxItem) {
 	return item.amount && /^\d/.test(item.amount) && item.currency

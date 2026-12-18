@@ -11,6 +11,15 @@ const props = defineProps<{ doctype: string; docName: string }>();
 const rows = ref<(AuditRow & Record<string, unknown>)[]>([]);
 const error = ref<string | null>(null);
 
+// "create" → "Create", "create_new" or "createNew" → "Create new".
+const actionLabel = (value: unknown) => {
+	const words = String(value ?? "")
+		.replace(/([a-z])([A-Z])/g, "$1 $2")
+		.replace(/[_-]+/g, " ")
+		.trim()
+		.toLowerCase();
+	return words.charAt(0).toUpperCase() + words.slice(1);
+};
 const themes: Record<string, "gray" | "green" | "amber" | "red" | "blue"> = {
 	create: "gray",
 	update: "blue",
@@ -49,7 +58,7 @@ watch(() => [props.doctype, props.docName], load);
 		>
 			<template #cell-createdAt="{ row }">{{ when(row.createdAt) }}</template>
 			<template #cell-action="{ row }">
-				<Badge :theme="themes[row.action] ?? 'gray'" :label="row.action" />
+				<Badge :theme="themes[row.action] ?? 'gray'" :label="actionLabel(row.action)" />
 			</template>
 			<template #cell-actorId="{ row }">
 				<span class="text-ink-gray-6">{{ row.actorName ?? (row.actorId ? "Unknown user" : "System") }}</span>

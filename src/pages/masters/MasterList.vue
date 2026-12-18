@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Button } from "frappe-ui";
+import { formatDate, formatDateTime } from "../../shared/format";
 import { computed, onMounted, reactive, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import DeskHeader from "../../desk/DeskHeader.vue";
@@ -33,16 +34,40 @@ const treeVersion = ref(0);
 let query: ListQuery = { filters: {}, newestFirst: true, pageSize: 20 };
 let latest = 0;
 
+// Employees show the assets assigned to them (each asset's custodian).
+const assigned = ref<Map<string, string>>(new Map());
+watch(
+	() => definition.value.doctype,
+	async (doctype) => {
+		assigned.value = new Map();
+		if (doctype !== "Employee") return;
+		const { assetsByCustodian } = await import("../../screens/assets/assets.api");
+		assigned.value = await assetsByCustodian().catch(() => new Map());
+	},
+	{ immediate: true },
+);
+
 // Yes/No for flags, so the list reads like ERPNext's and the Yes/No filters match.
-const display = computed(() =>
-	rows.value.map((row) =>
-		Object.fromEntries(
+const display = computed<Record<string, unknown>[]>(() =>
+	rows.value.map((row) => ({
+		...(definition.value.doctype === "Employee"
+			? { assignedAssets: assigned.value.get(String(row.id)) ?? "" }
+			: {}),
+		...Object.fromEntries(
 			Object.entries(row).map(([key, value]) => [
 				key,
-				typeof value === "boolean" ? (value ? "Yes" : "No") : value,
+				typeof value === "boolean"
+					? value
+						? "Yes"
+						: "No"
+					: typeof value === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(value)
+						? formatDateTime(value)
+						: typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value)
+							? formatDate(value)
+							: value,
 			]),
 		),
-	),
+	})),
 );
 
 // `append` reads the next page after the rows shown; otherwise the first page replaces them.

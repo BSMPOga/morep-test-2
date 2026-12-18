@@ -134,10 +134,10 @@ onMounted(reload);
 		title="Import a bank statement"
 		description="A CSV with Date, Description, Deposit, Withdrawal, Reference Number and Transaction ID columns."
 	>
-		<MField label="Bank account" :error="doImport.fieldError('bankAccountId')" v-slot="f">
+		<MField required label="Bank account" :error="doImport.fieldError('bankAccountId')" v-slot="f">
 			<MLinkField v-model="bankAccountId" doctype="Bank Account" :id="f.id" :invalid="f.invalid" />
 		</MField>
-		<MField label="Statement file (CSV)" :error="doImport.fieldError('csv')" v-slot="f">
+		<MField required label="Statement file (CSV)" :error="doImport.fieldError('csv')" v-slot="f">
 			<input :id="f.id" type="file" accept=".csv,text/csv" class="text-body" @change="readFile" />
 		</MField>
 		<MBanner

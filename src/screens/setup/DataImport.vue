@@ -179,10 +179,10 @@ onMounted(load);
 
 		<MCard title="Import">
 			<div class="grid gap-4 sm:grid-cols-2">
-				<MField v-slot="f" label="Document Type">
+				<MField required v-slot="f" label="Document Type">
 					<MSelect v-model="doctype" :id="f.id" :options="doctypeOptions" placeholder="Select option" />
 				</MField>
-				<MField v-slot="f" label="Import Type">
+				<MField required v-slot="f" label="Import Type">
 					<MSelect v-model="importType" :id="f.id" :options="typeOptions" required />
 				</MField>
 			</div>

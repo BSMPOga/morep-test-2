@@ -14,8 +14,10 @@ import {
 	MKeyValue,
 	MLinkField,
 	MMoreDetails,
+	MSelect,
 	MStatusChip,
 } from "../../components/morep";
+import { getDocument, pageDocuments } from "../../modules/documents/documents.api";
 import type { ChainNode } from "../../components/morep/MDocumentChain.vue";
 import { useAction, useLoad, type Failure } from "../../layouts/states";
 import { formatMoney, statusLine } from "../../shared/format";
@@ -92,6 +94,45 @@ onMounted(async () => {
 const addLine = () =>
 	form.items.push({ itemId: "", qty: "1", rate: "", uomId: "", materialRequestItemId: "" });
 const removeLine = (i: number) => form.items.splice(i, 1);
+
+// Get items from a submitted material request, supplier quotation or another purchase order: its lines are added
+// to this order (an empty first line is replaced), and its supplier is taken when none is picked yet.
+const SOURCES = ["Material Request", "Supplier Quotation", "Purchase Order"].map((value) => ({
+	value,
+	label: value,
+}));
+const source = ref("");
+const sourceDoc = ref("");
+const sourceDocs = ref<{ value: string; label: string }[]>([]);
+watch(source, async (doctype) => {
+	sourceDoc.value = "";
+	sourceDocs.value = [];
+	if (!doctype) return;
+	const page = await pageDocuments(doctype, { docstatus: 1, limit: 50 }).catch(() => ({ rows: [] }));
+	sourceDocs.value = page.rows.map((row) => ({
+		value: row.name,
+		label: row.supplier ? `${row.name} · ${row.supplier}` : row.name,
+	}));
+});
+const getItems = useAction(async () => {
+	const doc = await getDocument(source.value, sourceDoc.value);
+	const p = (doc.payload ?? {}) as Record<string, unknown>;
+	const lines = ((p.items as Record<string, unknown>[]) ?? []).map((r) => ({
+		itemId: String(r.itemId ?? ""),
+		qty: String(r.qty ?? "1"),
+		rate: String(r.rate ?? ""),
+		uomId: String(r.uomId ?? ""),
+		materialRequestItemId: String(
+			source.value === "Material Request" ? (r.id ?? "") : (r.materialRequestItemId ?? ""),
+		),
+	}));
+	if (form.items.length === 1 && !form.items[0]!.itemId) form.items.splice(0, 1);
+	form.items.push(...lines);
+	if (!form.supplierId && p.supplierId) form.supplierId = String(p.supplierId);
+	if (!form.scheduleDate && p.scheduleDate) form.scheduleDate = String(p.scheduleDate);
+	if (!form.setWarehouseId && p.setWarehouseId) form.setWarehouseId = String(p.setWarehouseId);
+	sourceDoc.value = "";
+});
 
 // A supplier billing in another currency with no Currency Exchange row: the API names the pair, and the rate is
 // typed here (or added in Currency Exchange). A new supplier starts over.
@@ -172,11 +213,22 @@ async function sendForApproval() {
 }
 
 const failure = computed<Failure | null>(
-	() => send.failure.value ?? save.failure.value ?? clientErrors.value,
+	() => send.failure.value ?? save.failure.value ?? getItems.failure.value ?? clientErrors.value,
 );
 watch(failure, (f) => {
 	const pair = /exchange rate from ([A-Z]{3}) to ([A-Z]{3})/i.exec(f?.message ?? "");
 	if (pair) rateFor.value = { from: pair[1]!.toUpperCase(), to: pair[2]!.toUpperCase() };
+});
+// The API's "No buying exchange rate from FJD to NGN on or before …" in plain words, pointing at the rate field.
+const shownFailure = computed<Failure | null>(() => {
+	const f = failure.value;
+	const pair = /exchange rate from ([A-Z]{3}) to ([A-Z]{3})/i.exec(f?.message ?? "");
+	if (!f || !pair) return f;
+	const [from, to] = [pair[1]!.toUpperCase(), pair[2]!.toUpperCase()];
+	return {
+		...f,
+		message: `This order is in ${from}, but there is no ${from} to ${to} exchange rate yet. Type how many ${to} one ${from} is worth in "Exchange rate" below, then send again. To skip this next time, add the rate in Currency exchange.`,
+	};
 });
 const err = (field: string) =>
 	failure.value?.fieldErrors.find((e) => e.field === field || e.field.endsWith(`.${field}`))?.message;
@@ -223,7 +275,7 @@ const approvalRoute = computed(() => [
 		:status-line="line"
 		:chain="chain"
 		:state="state"
-		:failure="failure"
+		:failure="shownFailure"
 		@retry="prefill.reload"
 	>
 		<template #status
@@ -244,6 +296,22 @@ const approvalRoute = computed(() => [
 			<NextStepBar v-else-if="saved" message="Saved. You can come back to it any time." />
 		</template>
 
+		<div v-if="!sentTo" class="flex flex-col gap-3 sm:flex-row sm:items-end" data-get-items>
+			<MField v-slot="f" label="Get items from" class="sm:w-56">
+				<MSelect v-model="source" :id="f.id" :options="SOURCES" placeholder="Choose a source" />
+			</MField>
+			<MField v-if="source" v-slot="f" :label="source" class="sm:w-72">
+				<MSelect
+					v-model="sourceDoc"
+					:id="f.id"
+					:options="sourceDocs"
+					:placeholder="sourceDocs.length ? 'Choose one' : 'None submitted yet'"
+				/>
+			</MField>
+			<MButton v-if="source" :disabled="!sourceDoc" :loading="getItems.pending.value" @click="getItems.run()"
+				>Add its items</MButton
+			>
+		</div>
 		<MCard title="Order">
 			<div class="grid gap-4 md:grid-cols-2">
 				<MField v-slot="f" label="Supplier" required :error="err('supplierId')">
@@ -264,9 +332,7 @@ const approvalRoute = computed(() => [
 					:error="err('conversionRate')"
 				>
 					<MInput v-model="rate" :id="f.id" kind="amount" :described-by="f.describedBy" />
-					<RouterLink
-						to="/app/finance/currency-exchange/new"
-						class="text-caption text-brand hover:underline"
+					<RouterLink to="/app/finance/currency-exchange/new" class="text-caption text-brand hover:underline"
 						>Or add it in Currency Exchange</RouterLink
 					>
 				</MField>
@@ -313,6 +379,7 @@ const approvalRoute = computed(() => [
 				class="flex flex-wrap items-end gap-4 border-b border-line py-2"
 			>
 				<MField
+					required
 					v-slot="f"
 					class="min-w-0 flex-1"
 					label="Item"
@@ -328,7 +395,7 @@ const approvalRoute = computed(() => [
 					/>
 				</MField>
 				<div class="w-32">
-					<MField v-slot="f" label="Qty" :error="err('qty')">
+					<MField required v-slot="f" label="Qty" :error="err('qty')">
 						<MInput
 							v-model="row.qty"
 							kind="quantity"
@@ -339,7 +406,7 @@ const approvalRoute = computed(() => [
 					</MField>
 				</div>
 				<div class="w-32">
-					<MField v-slot="f" label="Rate" :error="err('rate')">
+					<MField v-slot="f" label="Rate (per unit)" :error="err('rate')">
 						<MInput
 							v-model="row.rate"
 							kind="amount"

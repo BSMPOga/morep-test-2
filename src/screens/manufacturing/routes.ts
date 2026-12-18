@@ -33,6 +33,12 @@ export const MANUFACTURING_DOCUMENTS = [
 		label: "Blanket order",
 	},
 	{
+		path: "production/material-requests",
+		doctype: "Material Request",
+		title: "Material requests",
+		label: "Material request",
+	},
+	{
 		path: "production/plans",
 		doctype: "Production Plan",
 		title: "Production plans",

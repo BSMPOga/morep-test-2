@@ -160,7 +160,7 @@ const details = computed(() => {
 						:invalid="f.invalid"
 					/>
 				</MField>
-				<MField v-slot="f" label="What failed" :error="log.fieldError('description')">
+				<MField required v-slot="f" label="What failed" :error="log.fieldError('description')">
 					<MTextarea
 						v-model="form.description"
 						:id="f.id"

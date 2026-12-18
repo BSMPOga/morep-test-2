@@ -1,5 +1,6 @@
 import { MANUFACTURING_REPORTS } from "./modules/manufacturing/reports";
 import { PROJECTS_REPORTS } from "./modules/projects/reports";
+import { trackBack } from "./layouts/back";
 import { createRouter, createWebHistory, type RouteComponent, type RouteRecordRaw } from "vue-router";
 import { DOCTYPES } from "./modules/documents/doctypes";
 import { MASTERS } from "./modules/masters/definitions";
@@ -99,6 +100,7 @@ const routes: RouteRecordRaw[] = [
 ];
 
 export const router = createRouter({ history: createWebHistory(), routes });
+trackBack(router);
 
 // Signed-out users go to sign in. Signed-in users skip the sign-in and register pages.
 router.beforeEach((to) => {

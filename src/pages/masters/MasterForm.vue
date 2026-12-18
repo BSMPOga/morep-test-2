@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Alert, Button } from "frappe-ui";
 import { computed, onMounted, ref, watch } from "vue";
+import { showFieldsToFix } from "../../layouts/states";
 import { useRoute, useRouter } from "vue-router";
 import AppAuditLog from "../../components/ui/AppAuditLog.vue";
 import FormSection from "../../desk/FormSection.vue";
@@ -71,6 +72,9 @@ watch(
 const error = ref<string | null>(null);
 // Field problems, each named as the form names it ("Maintenance Tasks, row 1 · Start Date: ...").
 const errorDetails = ref<string[]>([]);
+watch(errorDetails, (lines) => {
+	if (lines.length) void showFieldsToFix();
+});
 const message = ref<string | null>(null);
 const busy = ref(false);
 const refresh = ref(0);

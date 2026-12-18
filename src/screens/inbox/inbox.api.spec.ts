@@ -17,7 +17,8 @@ describe("inbox items", () => {
 		expect(item.title).toContain("Acme");
 		expect(item.openTo).toBe("/app/r/Sales%20Order/PUR-ORD-1");
 	});
-	it("only loads Sales Order drafts because Purchase Orders use a separate approval action", () => {
-		expect(DRAFT_DOCTYPES).toEqual(["Sales Order"]);
+	it("leaves Purchase Orders out because they use a separate approval action", () => {
+		expect(DRAFT_DOCTYPES).toContain("Purchase Invoice");
+		expect(DRAFT_DOCTYPES).not.toContain("Purchase Order");
 	});
 });

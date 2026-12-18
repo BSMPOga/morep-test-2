@@ -97,7 +97,7 @@ const mayFinish = computed(() => can("stock", "create") && left.value > 0 && dat
 				]"
 			/>
 			<div v-if="!done && left > 0" class="mt-4 w-side">
-				<MField v-slot="f" label="Quantity made" :error="finish.fieldError('qty')">
+				<MField required v-slot="f" label="Quantity made" :error="finish.fieldError('qty')">
 					<MInput
 						:id="f.id"
 						v-model="qty"

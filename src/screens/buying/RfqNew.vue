@@ -73,8 +73,12 @@ async function send() {
 		</template>
 		<MCard title="Request">
 			<div class="grid gap-4 md:grid-cols-2">
-				<MField v-slot="f" label="Date"><MDateInput v-model="form.transactionDate" :id="f.id" /></MField>
-				<MField v-slot="f" label="Required by"><MDateInput v-model="form.scheduleDate" :id="f.id" /></MField>
+				<MField required v-slot="f" label="Date"
+					><MDateInput v-model="form.transactionDate" :id="f.id"
+				/></MField>
+				<MField required v-slot="f" label="Required by"
+					><MDateInput v-model="form.scheduleDate" :id="f.id"
+				/></MField>
 			</div>
 			<MMoreDetails label="More details">
 				<MField v-slot="f" label="Message for supplier"
@@ -84,7 +88,7 @@ async function send() {
 		</MCard>
 		<MCard title="Suppliers">
 			<div v-for="(supplier, index) in form.suppliers" :key="index" class="grid gap-4 md:grid-cols-2">
-				<MField v-slot="f" label="Supplier"
+				<MField required v-slot="f" label="Supplier"
 					><MLinkField
 						v-model="supplier.supplierId"
 						doctype="Supplier"
@@ -97,14 +101,16 @@ async function send() {
 		</MCard>
 		<MCard title="Lines">
 			<div v-for="(item, index) in form.items" :key="index" class="grid gap-4 md:grid-cols-2">
-				<MField v-slot="f" label="Item"
+				<MField required v-slot="f" label="Item"
 					><MLinkField
 						v-model="item.itemId"
 						doctype="Item"
 						:pick="(o) => !o.disabled && o.enabled !== false"
 						:id="f.id"
 				/></MField>
-				<MField v-slot="f" label="Quantity"><MInput v-model="item.qty" kind="quantity" :id="f.id" /></MField>
+				<MField required v-slot="f" label="Quantity"
+					><MInput v-model="item.qty" kind="quantity" :id="f.id"
+				/></MField>
 			</div>
 			<MButton variant="tertiary" @click="addItem">Add line</MButton>
 		</MCard>

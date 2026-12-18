@@ -1417,6 +1417,7 @@ const DEFINITIONS: Omit<MasterDefinition, "path" | "resource">[] = [
 			{ key: "name", label: "Full Name" },
 			{ key: "designation", label: "Designation" },
 			{ key: "status", label: "Status" },
+			{ key: "assignedAssets", label: "Assigned assets" },
 		],
 		filters: [{ key: "name", label: "Full Name" }],
 		fields: [

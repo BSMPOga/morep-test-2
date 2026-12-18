@@ -202,6 +202,7 @@ export const MANUFACTURING_FORMS: Record<string, BuyingForm> = {
 				key: "materialItems",
 				label: "Raw Materials",
 				readOnly: true,
+				emptyText: "Worked out from each assembly item's BOM and planned qty.",
 				columns: [
 					itemColumn,
 					{ key: "requiredQty", label: "Required Qty", type: "decimal" },

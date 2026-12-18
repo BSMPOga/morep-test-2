@@ -121,7 +121,7 @@ onMounted(load);
 		/>
 
 		<MCard title="Form">
-			<MField v-slot="f" label="Form" class="sm:max-w-sm">
+			<MField required v-slot="f" label="Form" class="sm:max-w-sm">
 				<MSelect
 					:id="f.id"
 					:model-value="doctype"

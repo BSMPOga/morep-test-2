@@ -141,12 +141,12 @@ export async function claimsToApprove(): Promise<ExpenseClaimDoc[]> {
 	const docs = await Promise.all(
 		page.rows.map(async (row) => {
 			const doc = await getDocument("Expense Claim", row.name);
-			return { row: doc, payload: doc.payload as unknown as ExpenseClaimDoc["payload"] };
+			return { row: doc, payload: (doc.payload ?? {}) as unknown as ExpenseClaimDoc["payload"] };
 		}),
 	);
 	const names = await personNames(docs.map((d) => d.payload));
 	return docs
-		.filter((doc) => doc.payload.approvalStatus === "Draft")
+		.filter((doc) => (doc.payload.approvalStatus ?? "Draft") === "Draft")
 		.map((d) => ({ ...d, person: names(d.payload) }));
 }
 

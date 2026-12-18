@@ -97,7 +97,7 @@ const title = computed(() => (station.data.value ? `${station.data.value} stoppe
 						@update:model-value="station.reload"
 					/>
 				</MField>
-				<MField v-slot="f" label="Reason" :error="send.fieldError('stopReason')">
+				<MField required v-slot="f" label="Reason" :error="send.fieldError('stopReason')">
 					<MSelect
 						:id="f.id"
 						v-model="form.stopReason"

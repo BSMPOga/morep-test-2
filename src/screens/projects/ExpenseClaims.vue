@@ -38,7 +38,7 @@ const lines = computed<Line[]>(() =>
 		name: doc.row.name,
 		person: doc.person,
 		what:
-			doc.payload.expenses
+			(doc.payload.expenses ?? [])
 				.map((e) => e.description)
 				.filter(Boolean)
 				.join(", ") || doc.row.name,

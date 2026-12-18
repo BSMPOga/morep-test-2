@@ -233,3 +233,23 @@ export async function lastService(assetName: string): Promise<string | null> {
 	const dates = docs.map((d) => String(d.payload?.completionDate ?? "")).filter(Boolean);
 	return dates.sort().at(-1) ?? null;
 }
+
+// Assets by the employee they are assigned to (custodian), for the Employees list. The list route does not carry the
+// custodian, so each asset is read (the first 200, kept for a minute).
+let byCustodian: { at: number; value: Promise<Map<string, string>> } | null = null;
+export function assetsByCustodian(): Promise<Map<string, string>> {
+	if (byCustodian && Date.now() - byCustodian.at < 60_000) return byCustodian.value;
+	const value = (async () => {
+		const page = await pageDocuments("Asset", { limit: 200 });
+		const docs = await Promise.all(page.rows.map((row) => getDocument("Asset", row.name).catch(() => null)));
+		const map = new Map<string, string[]>();
+		for (const doc of docs) {
+			const who = String(doc?.payload?.custodianId ?? "");
+			if (!doc || !who || doc.docstatus === 2) continue;
+			map.set(who, [...(map.get(who) ?? []), String(doc.payload?.assetName ?? doc.name)]);
+		}
+		return new Map([...map].map(([who, names]) => [who, names.join(", ")]));
+	})();
+	byCustodian = { at: Date.now(), value };
+	return value;
+}

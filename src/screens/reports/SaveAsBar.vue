@@ -102,7 +102,7 @@ onMounted(() => apply(route.query.report));
 		description="Saves these filters and columns as your own version of this report."
 	>
 		<form @submit.prevent="save">
-			<MField v-slot="f" label="Report Name" :error="error ?? undefined">
+			<MField required v-slot="f" label="Report Name" :error="error ?? undefined">
 				<MInput v-model="name" :id="f.id" />
 			</MField>
 		</form>

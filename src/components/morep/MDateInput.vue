@@ -52,7 +52,7 @@ function openPicker() {
 			v-model="text"
 			type="text"
 			:class="innerControl"
-			placeholder="11 Dec 2026"
+			placeholder="Pick a date"
 			:disabled="disabled"
 			:aria-invalid="invalid || bad || undefined"
 			:aria-describedby="describedBy"

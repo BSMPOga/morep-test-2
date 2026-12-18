@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, watch } from "vue";
 import MPageHeader from "../components/morep/MPageHeader.vue";
 import MBanner from "../components/morep/MBanner.vue";
 import MSkeleton from "../components/morep/MSkeleton.vue";
 import MStateView from "../components/morep/MStateView.vue";
 import MErrorWithReference from "../components/morep/MErrorWithReference.vue";
 import type { ChainNode } from "../components/morep/MDocumentChain.vue";
-import type { Failure, ScreenState } from "./states";
+import { showFieldsToFix, type Failure, type ScreenState } from "./states";
 
 // PT-01 Job screen anatomy: title + status chip, ONE Primary top right with secondaries to its left (D-11),
 // document chain (PT-11), status line "status · who · date" (D-12), then a main column and a side column (360).
@@ -24,6 +24,13 @@ const props = defineProps<{
 }>();
 defineEmits<{ retry: [] }>();
 const st = computed<ScreenState>(() => props.state ?? "default");
+// A refused save or submit takes the user to the first field to fix.
+watch(
+	() => props.failure,
+	(failure) => {
+		if (failure?.state === "validation") void showFieldsToFix();
+	},
+);
 const whole = computed(
 	() =>
 		["denied", "unavailable", "loading"].includes(st.value) ||

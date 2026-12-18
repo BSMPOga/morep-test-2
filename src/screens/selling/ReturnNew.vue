@@ -137,7 +137,7 @@ const chain = computed<ChainNode[]>(() => [
 			>
 		</template>
 		<MCard title="Returned">
-			<MField v-slot="f" label="Customer invoice">
+			<MField required v-slot="f" label="Customer invoice">
 				<MLinkField
 					v-model="invoiceId"
 					doctype="Sales Invoice"

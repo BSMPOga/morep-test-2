@@ -248,7 +248,7 @@ export const MODULES: NavModule[] = [
 				// j("Production schedule", "/app/production/schedule"),
 				j("Production plans", "/app/production/plans"),
 				j("Release work orders", "/app/production/plan"),
-				j("Material requests", "/app/buying/requests"),
+				j("Material requests", "/app/production/material-requests"),
 				// j("Material needs", "/app/production/material-needs"),
 				j("Sales forecasts", "/app/production/sales-forecasts"),
 				j("Master production schedules", "/app/production/master-schedules"),

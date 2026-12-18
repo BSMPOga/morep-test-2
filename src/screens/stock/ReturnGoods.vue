@@ -198,7 +198,7 @@ const custom = useCustomFields("Purchase Receipt");
 		</template>
 
 		<MCard v-if="!data" title="Which delivery goes back?">
-			<MField label="Goods received">
+			<MField required label="Goods received">
 				<template #default="f">
 					<MLinkField
 						v-model="picked"

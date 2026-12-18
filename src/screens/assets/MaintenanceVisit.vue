@@ -127,7 +127,7 @@ const line = computed(() =>
 						>maintenance plan</RouterLink
 					>.
 				</p>
-				<MField v-else-if="!current" v-slot="f" label="Task">
+				<MField required v-else-if="!current" v-slot="f" label="Task">
 					<MSelect
 						v-model="taskKey"
 						:id="f.id"
@@ -137,7 +137,7 @@ const line = computed(() =>
 						:invalid="f.invalid"
 					/>
 				</MField>
-				<MField v-slot="f" label="Done on" :error="save.fieldError('completionDate')">
+				<MField required v-slot="f" label="Done on" :error="save.fieldError('completionDate')">
 					<MDateInput
 						v-model="completionDate"
 						:id="f.id"

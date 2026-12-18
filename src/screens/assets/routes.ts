@@ -42,8 +42,8 @@ export const ASSETS_DOCUMENTS = [
 		doctype: "Asset Maintenance Log",
 		title: "Maintenance logs",
 		label: "Asset maintenance log",
-		// The maintenance plan opens each log; one made by hand has no plan or task to save against.
-		createEnabled: false,
+		// A log belongs to a plan's task: New picks an open task and records the visit.
+		createPath: "/app/assets/maintenance/visits/new",
 	},
 ] as const;
 
@@ -121,8 +121,13 @@ export const routes: RouteRecordRaw[] = [
 	},
 	{
 		path: "assets/repairs/new",
-		component: () => import("./RepairNew.vue"),
-		meta: { title: "Log a repair" },
+		component: () => import("../../pages/documents/NewDocument.vue"),
+		meta: {
+			title: "Repairs",
+			doctype: "Asset Repair",
+			documentLabel: "Asset repair",
+			detailPath: "/app/assets/repairs",
+		},
 	},
 	{ path: "assets/stops/:id", component: () => import("./StopFix.vue"), meta: { title: "Fix a stop" } },
 	{

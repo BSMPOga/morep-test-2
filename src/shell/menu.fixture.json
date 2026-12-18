@@ -879,7 +879,7 @@
 		"module": "Production",
 		"group": "Plan",
 		"label": "Material requests",
-		"to": "/app/buying/requests"
+		"to": "/app/production/material-requests"
 	},
 	{
 		"module": "Production",

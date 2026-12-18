@@ -265,7 +265,7 @@ onMounted(start);
 		<MBanner v-if="error" type="blocked" :message="error" />
 
 		<MCard title="Report">
-			<MField v-slot="f" label="Document Type" class="sm:max-w-sm">
+			<MField required v-slot="f" label="Document Type" class="sm:max-w-sm">
 				<MSelect
 					:id="f.id"
 					:model-value="doctype"

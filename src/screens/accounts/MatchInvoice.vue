@@ -80,7 +80,7 @@ const lines = computed<Line[]>(() =>
 const columns = computed<TableColumn<Line>[]>(() => [
 	{ key: "item", label: "Item" },
 	{ key: "qty", label: "Qty", kind: "number" },
-	{ key: "rate", label: "Rate", kind: "number" },
+	{ key: "rate", label: "Rate (per unit)", kind: "number" },
 	{ key: "amount", label: "Amount", kind: "number" },
 	...(isOn("threeWayMatch") ? [{ key: "result", label: "Result", kind: "status" as const }] : []),
 ]);

@@ -1,4 +1,4 @@
-import { computed, ref, shallowRef } from "vue";
+import { computed, nextTick, ref, shallowRef } from "vue";
 import { ApiError, type FieldError } from "../api/client";
 import { errorLines } from "../shared/errors";
 
@@ -68,6 +68,8 @@ export function toFailure(cause: unknown): Failure {
 	if (typeof navigator !== "undefined" && navigator.onLine === false) {
 		return { state: "offline", message: "You are offline.", fieldErrors: [] };
 	}
+	// Not an API answer: a network failure or a bug in the screen. Logged so the cause can be found.
+	console.error(cause);
 	return { state: "error", message: "We could not reach Morep.", fieldErrors: [], reference: newReference() };
 }
 
@@ -116,4 +118,22 @@ export function useAction<A extends unknown[], R>(action: (...args: A) => Promis
 		}
 	}
 	return { pending, failure, fieldError, run };
+}
+
+// After a refused save: every required field that is still empty says so, and the page moves to the first field to
+// fix (or to the list of fixes when no field is marked).
+export async function showFieldsToFix() {
+	await nextTick();
+	const main = document.querySelector("main") ?? document.body;
+	main
+		.querySelectorAll<HTMLElement>("[data-field]")
+		.forEach((el) => el.dispatchEvent(new FocusEvent("focusout")));
+	setTimeout(() => {
+		const first =
+			main.querySelector<HTMLElement>("[aria-invalid='true']") ??
+			main.querySelector<HTMLElement>("[data-errors]");
+		if (!first) return;
+		first.scrollIntoView({ block: "center", behavior: "smooth" });
+		if (first.matches("input, select, textarea")) first.focus({ preventScroll: true });
+	}, 250);
 }

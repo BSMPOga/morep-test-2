@@ -285,7 +285,7 @@ watch(
 
 		<MCard title="Pick list details">
 			<div class="grid gap-4 md:grid-cols-2">
-				<MField v-slot="f" label="Purpose">
+				<MField required v-slot="f" label="Purpose">
 					<MSelect
 						v-model="purpose"
 						:id="f.id"

@@ -95,8 +95,8 @@ it("audit: shows each change with its action, time and who made it", async () =>
 
 	render(AppAuditLog, { props: { doctype: "Journal Entry", docName: "JE-1" } });
 
-	await waitFor(() => expect(screen.getByText("create")).toBeTruthy());
-	expect(screen.getByText("submit")).toBeTruthy();
+	await waitFor(() => expect(screen.getByText("Create")).toBeTruthy());
+	expect(screen.getByText("Submit")).toBeTruthy();
 	// Who acted, by name; no actor means the system.
 	expect(screen.getByText("Ada Lovelace")).toBeTruthy();
 	expect(screen.getByText("System")).toBeTruthy();

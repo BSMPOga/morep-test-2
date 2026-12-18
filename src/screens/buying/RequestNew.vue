@@ -91,7 +91,7 @@ const state = computed(() => {
 		<MCard title="What do you need?">
 			<div v-for="(row, index) in form.items" :key="index" class="flex flex-wrap items-end gap-4 py-2">
 				<div class="min-w-0 flex-1">
-					<MField v-slot="field" label="Item" :error="err('itemId')">
+					<MField required v-slot="field" label="Item" :error="err('itemId')">
 						<MLinkField
 							v-model="row.itemId"
 							doctype="Item"
@@ -103,7 +103,7 @@ const state = computed(() => {
 					</MField>
 				</div>
 				<div class="w-32">
-					<MField v-slot="field" label="Quantity" :error="err('qty')">
+					<MField required v-slot="field" label="Quantity" :error="err('qty')">
 						<MInput
 							v-model="row.qty"
 							kind="quantity"
@@ -121,7 +121,7 @@ const state = computed(() => {
 			<MButton variant="tertiary" icon="plus" @click="form.items.push({ itemId: '', qty: '1' })">
 				Add another item
 			</MButton>
-			<MField v-slot="field" label="Needed by" :error="err('scheduleDate')">
+			<MField required v-slot="field" label="Needed by" :error="err('scheduleDate')">
 				<MDateInput
 					v-model="form.scheduleDate"
 					:id="field.id"
