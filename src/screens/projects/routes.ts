@@ -118,12 +118,22 @@ export const routes: RouteRecordRaw[] = [
 	},
 	{
 		path: "projects/expense-claims/new",
-		component: () => import("./ExpenseNew.vue"),
-		meta: { title: "New expense" },
+		component: () => import("../../pages/documents/NewDocument.vue"),
+		meta: {
+			title: "Expense claims",
+			doctype: "Expense Claim",
+			documentLabel: "Expense claim",
+			detailPath: "/app/projects/expense-claims",
+		},
 	},
 	{
 		path: "projects/time/new",
-		component: () => import("./TimeLog.vue"),
-		meta: { title: "Time" },
+		component: () => import("../../pages/documents/NewDocument.vue"),
+		meta: {
+			title: "Timesheets",
+			doctype: "Timesheet",
+			documentLabel: "Timesheet",
+			detailPath: "/app/projects/time",
+		},
 	},
 ];

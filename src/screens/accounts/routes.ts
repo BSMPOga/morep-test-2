@@ -127,8 +127,13 @@ export const routes: RouteRecordRaw[] = [
 	},
 	{
 		path: "finance/journals/new",
-		component: () => import("./JournalNew.vue"),
-		meta: { title: "Post a journal" },
+		component: () => import("../../pages/documents/NewDocument.vue"),
+		meta: {
+			title: "Journals",
+			doctype: "Journal Entry",
+			documentLabel: "Journal entry",
+			detailPath: "/app/finance/journals",
+		},
 	},
 	{
 		path: "finance/journals/:name",

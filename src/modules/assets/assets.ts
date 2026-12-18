@@ -277,14 +277,15 @@ export const ASSET_FORMS: Record<AssetDoctype, BuyingForm> = {
 	},
 	"Asset Maintenance Log": {
 		header: [
-			{ ...asset, readOnly: true },
 			{
 				key: "assetMaintenanceId",
 				label: "Asset Maintenance",
 				type: "link",
 				link: "Asset Maintenance",
-				readOnly: true,
+				required: true,
 			},
+			{ ...asset, readOnly: true },
+			{ key: "taskId", label: "Task", type: "select", required: true },
 			{ key: "dueDate", label: "Due Date", type: "date", readOnly: true },
 			{
 				key: "maintenanceStatus",

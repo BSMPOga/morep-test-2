@@ -21,6 +21,7 @@ import {
 	type Fill,
 } from "../assets/fills";
 import AppTransactionField from "./AppTransactionField.vue";
+import GetItemsFrom from "./GetItemsFrom.vue";
 import { planRawMaterials } from "../../screens/manufacturing/manufacturing.api";
 
 const props = defineProps<{
@@ -268,6 +269,48 @@ watch(
 	},
 );
 
+// A maintenance log is made against a plan (one asset's maintenance): picking the plan shows its asset and offers its
+// tasks; picking a task brings its due date.
+const choices = ref<Record<string, { value: string; label: string }[]>>({});
+const withChoices = (field: Field) =>
+	choices.value[field.key] ? { ...field, choices: choices.value[field.key] } : field;
+watch(
+	() => (props.doctype === "Asset Maintenance Log" ? String(model.value.assetMaintenanceId ?? "") : null),
+	async (plan, previous) => {
+		if (plan === null) return;
+		if (!plan) return void (choices.value = {});
+		const row = (await getMaster("Asset Maintenance", plan).catch(() => null)) as Record<
+			string,
+			unknown
+		> | null;
+		const tasks = ((row?.tasks as Record<string, unknown>[] | undefined) ?? []).filter((task) => task.id);
+		choices.value = {
+			taskId: tasks.map((task) => ({
+				value: String(task.id),
+				label: [task.maintenanceTask, task.periodicity, task.maintenanceType].filter(Boolean).join(" · "),
+			})),
+		};
+		if (props.disabled) return;
+		const patch: Record<string, unknown> = { assetId: row?.assetId ?? model.value.assetId };
+		if (previous !== undefined && previous !== plan) patch.taskId = "";
+		update(patch);
+	},
+	{ immediate: true },
+);
+watch(
+	() => (props.doctype === "Asset Maintenance Log" ? String(model.value.taskId ?? "") : null),
+	async (task) => {
+		if (!task || props.disabled) return;
+		const row = (await getMaster("Asset Maintenance", String(model.value.assetMaintenanceId)).catch(
+			() => null,
+		)) as Record<string, unknown> | null;
+		const picked = ((row?.tasks as Record<string, unknown>[] | undefined) ?? []).find(
+			(t) => String(t.id) === task,
+		);
+		if (picked?.nextDueDate) update({ dueDate: picked.nextDueDate });
+	},
+);
+
 onMounted(() => {
 	previousItems = rows("items").map((line) => line.itemId);
 	if (Object.keys(model.value).length === 0 && !props.disabled) update(form.value.defaults());
@@ -293,7 +336,7 @@ onMounted(() => {
 			>
 				<AppTransactionField
 					v-model="model[field.key]"
-					:field="withLink(field, model)"
+					:field="withChoices(withLink(field, model))"
 					:id="f.id"
 					:invalid="f.invalid"
 					:described-by="f.describedBy"
@@ -304,6 +347,7 @@ onMounted(() => {
 		</div>
 	</MCard>
 
+	<GetItemsFrom v-if="doctype === 'Purchase Order' && !disabled" :model="model" @update="update" />
 	<MCard v-for="table in form.tables" :key="table.key" :title="table.label">
 		<p v-if="fieldErrors?.[table.key]" class="text-label text-danger">{{ fieldErrors[table.key] }}</p>
 		<MLinesTable

@@ -12,6 +12,28 @@ const invoices = {
 
 export const routes: RouteRecordRaw[] = [
 	{
+		path: "sales/quotes/:name",
+		component: () => import("../../pages/documents/AppDocumentForm.vue"),
+		meta: {
+			title: "Quotes",
+			documentLabel: "Quote",
+			doctype: "Quotation",
+			listPath: "/app/sales/quotes",
+			detailPath: "/app/sales/quotes",
+		},
+	},
+	{
+		path: "sales/orders/:name/edit",
+		component: () => import("../../pages/documents/AppDocumentForm.vue"),
+		meta: {
+			title: "Sales orders",
+			documentLabel: "Sales order",
+			doctype: "Sales Order",
+			listPath: "/app/sales/orders",
+			detailPath: "/app/sales/orders",
+		},
+	},
+	{
 		path: "sales/customers",
 		component: () => import("../../pages/masters/MasterList.vue"),
 		meta: { title: "Customers", doctype: "Customer", listPath: "/app/sales/customers" },
@@ -55,14 +77,10 @@ export const routes: RouteRecordRaw[] = [
 	},
 	{
 		path: "sales/quotes/new",
-		component: () => import("./QuoteNew.vue"),
-		meta: { title: "Quotes" },
+		component: () => import("../../pages/documents/NewDocument.vue"),
+		meta: { title: "Quotes", doctype: "Quotation", documentLabel: "Quote", detailPath: "/app/sales/quotes" },
 	},
-	{
-		path: "sales/quotes/:id",
-		component: () => import("./QuoteNew.vue"),
-		meta: { title: "Quotes" },
-	},
+
 	{
 		path: "sales/orders",
 		component: () => import("../../pages/documents/AppDocumentList.vue"),
@@ -77,8 +95,15 @@ export const routes: RouteRecordRaw[] = [
 	},
 	{
 		path: "sales/orders/new",
-		component: () => import("./OrderNew.vue"),
-		meta: { title: "Sales orders" },
+		component: () => import("../../pages/documents/NewDocument.vue"),
+		meta: {
+			title: "Sales orders",
+			doctype: "Sales Order",
+			documentLabel: "Sales order",
+			detailPath: "/app/sales/orders",
+			formSuffix: "/edit",
+			sources: { quote: "Quotation" },
+		},
 	},
 	{
 		path: "sales/orders/:id",
@@ -112,13 +137,29 @@ export const routes: RouteRecordRaw[] = [
 	),
 	{
 		path: "sales/invoices/new",
-		component: () => import("./InvoiceNew.vue"),
-		meta: { title: "Customer invoices" },
+		component: () => import("../../pages/documents/NewDocument.vue"),
+		meta: {
+			title: "Sales invoices",
+			doctype: "Sales Invoice",
+			documentLabel: "Sales invoice",
+			detailPath: "/app/finance/sales-invoices",
+			sources: { order: "Sales Order", delivery: "Delivery Note" },
+		},
 	},
 	{
 		path: "sales/returns/new",
-		component: () => import("./ReturnNew.vue"),
-		meta: { title: "Returns and credits" },
+		component: () => import("../../pages/documents/NewDocument.vue"),
+		meta: {
+			title: "Returns",
+			doctype: "Sales Invoice",
+			documentLabel: "Credit note",
+			detailPath: "/app/finance/sales-invoices",
+			pickFrom: {
+				doctype: "Sales Invoice",
+				label: "Which sales invoice is being returned?",
+				query: "invoice",
+			},
+		},
 	},
 	{
 		path: "sales/credits/:id",

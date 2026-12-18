@@ -26,6 +26,7 @@ const route = useRoute();
 const taskKey = ref(String(route.query.task ?? ""));
 const completionDate = ref(isoToday());
 const actions = ref("");
+const status = ref<"Completed" | "Cancelled">("Completed");
 const done = ref<{ log: OpenLog; doneAt: string; nextDue: string | null; next: OpenLog | null } | null>(null);
 
 const logs = useLoad(openLogs);
@@ -41,7 +42,7 @@ const label = (l: OpenLog) => `${l.assetName} ${l.task}`.trim();
 
 const save = useAction(async () => {
 	const log = current.value!;
-	const submitted = await completeTask(log, completionDate.value, actions.value);
+	const submitted = await completeTask(log, completionDate.value, actions.value, status.value);
 	const after = await openLogs();
 	const sameTask = after.filter((l) => l.key === log.key);
 	done.value = {
@@ -135,6 +136,17 @@ const line = computed(() =>
 						placeholder="Choose the task you did"
 						:described-by="f.describedBy"
 						:invalid="f.invalid"
+					/>
+				</MField>
+				<MField required v-slot="f" label="Status">
+					<MSelect
+						v-model="status"
+						:id="f.id"
+						required
+						:options="[
+							{ value: 'Completed', label: 'Completed' },
+							{ value: 'Cancelled', label: 'Cancelled' },
+						]"
 					/>
 				</MField>
 				<MField required v-slot="f" label="Done on" :error="save.fieldError('completionDate')">

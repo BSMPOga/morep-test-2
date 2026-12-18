@@ -56,6 +56,8 @@ export interface Field {
 	// Which link options to offer, such as only group accounts for a parent.
 	pick?: (option: MasterOption) => boolean;
 	options?: readonly string[];
+	// A select whose values are ids, shown by name (filled while the form runs, e.g. a plan's tasks).
+	choices?: { value: string; label: string }[];
 	required?: boolean;
 	// Set when creating; fixed afterwards (fiscal year dates).
 	createOnly?: boolean;

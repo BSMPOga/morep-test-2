@@ -3,14 +3,30 @@ import type { RouteRecordRaw } from "vue-router";
 // Buying screens use the document and master APIs already available to this frontend.
 export const routes: RouteRecordRaw[] = [
 	{
+		path: "buying/purchase-orders/:name/edit",
+		component: () => import("../../pages/documents/AppDocumentForm.vue"),
+		meta: {
+			title: "Purchase orders",
+			documentLabel: "Purchase order",
+			doctype: "Purchase Order",
+			listPath: "/app/buying/purchase-orders",
+			detailPath: "/app/buying/purchase-orders",
+		},
+	},
+	{
 		path: "buying/requests",
 		component: () => import("./MyRequests.vue"),
 		meta: { title: "Purchase requests" },
 	},
 	{
 		path: "buying/requests/new",
-		component: () => import("./RequestNew.vue"),
-		meta: { title: "Ask to buy something" },
+		component: () => import("../../pages/documents/NewDocument.vue"),
+		meta: {
+			title: "Requests",
+			doctype: "Material Request",
+			documentLabel: "Material request",
+			detailPath: "/app/buying/request-details",
+		},
 	},
 	{
 		path: "buying/requests/:id/approve",
@@ -53,8 +69,13 @@ export const routes: RouteRecordRaw[] = [
 	},
 	{
 		path: "buying/rfq/new",
-		component: () => import("./RfqNew.vue"),
-		meta: { title: "Ask suppliers for prices" },
+		component: () => import("../../pages/documents/NewDocument.vue"),
+		meta: {
+			title: "Requests for quotation",
+			doctype: "Request for Quotation",
+			documentLabel: "Request for quotation",
+			detailPath: "/app/buying/rfq",
+		},
 	},
 	{
 		path: "buying/ready-to-order",
@@ -95,8 +116,15 @@ export const routes: RouteRecordRaw[] = [
 	},
 	{
 		path: "buying/purchase-orders/new",
-		component: () => import("./PurchaseOrderNew.vue"),
-		meta: { title: "Create a purchase order" },
+		component: () => import("../../pages/documents/NewDocument.vue"),
+		meta: {
+			title: "Purchase orders",
+			doctype: "Purchase Order",
+			documentLabel: "Purchase order",
+			detailPath: "/app/buying/purchase-orders",
+			formSuffix: "/edit",
+			sources: { request: "Material Request", quote: "Supplier Quotation" },
+		},
 	},
 	{
 		path: "buying/purchase-orders/:id",
@@ -105,8 +133,19 @@ export const routes: RouteRecordRaw[] = [
 	},
 	{
 		path: "buying/supplier-credits/new",
-		component: () => import("./SupplierCreditNew.vue"),
-		meta: { title: "Book the supplier credit" },
+		component: () => import("../../pages/documents/NewDocument.vue"),
+		meta: {
+			title: "Supplier credits",
+			doctype: "Purchase Invoice",
+			documentLabel: "Debit note",
+			detailPath: "/app/finance/supplier-invoices",
+			formSuffix: "/edit",
+			pickFrom: {
+				doctype: "Purchase Invoice",
+				label: "Which supplier invoice is it against?",
+				query: "invoice",
+			},
+		},
 	},
 	{
 		path: "buying/suppliers",

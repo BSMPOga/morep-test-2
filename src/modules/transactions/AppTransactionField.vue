@@ -31,7 +31,9 @@ const moment = computed({
 	},
 	set: (value: string) => (model.value = value ? new Date(value).toISOString() : ""),
 });
-const options = computed(() => (props.field.options ?? []).map((value) => ({ value, label: value })));
+const options = computed(
+	() => props.field.choices ?? (props.field.options ?? []).map((value) => ({ value, label: value })),
+);
 const inputKind = computed(() => {
 	if (
 		[
