@@ -40,7 +40,7 @@ describe("maintenance tasks", () => {
 	});
 
 	it("open a log for a task that has none, then complete and submit it", async () => {
-		const fetchMock = vi.fn(async () =>
+		const fetchMock = vi.fn(async (_url: string | URL | Request, _init?: RequestInit) =>
 			json({ id: "L1", name: "LOG-1", doctype: "Asset Maintenance Log", docstatus: 0 }),
 		);
 		vi.stubGlobal("fetch", fetchMock);
