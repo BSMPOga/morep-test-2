@@ -220,7 +220,7 @@ export const MANUFACTURING_FORMS: Record<string, BuyingForm> = {
 			{
 				key: "materialRequestType",
 				label: "Purpose",
-				type: "select",
+				type: "radio",
 				options: MATERIAL_REQUEST_TYPES,
 				required: true,
 			},

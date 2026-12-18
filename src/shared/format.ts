@@ -115,3 +115,25 @@ export function groupDigits(value: unknown): string {
 	if (!match) return text;
 	return `${match[1]}${match[2]!.replace(/\B(?=(\d{3})+(?!\d))/g, ",")}${match[3] ?? ""}`;
 }
+
+/** One form of a record for "has it changed?": empty values dropped, numbers as numbers, keys sorted. */
+export function sameRecord(a: unknown, b: unknown): boolean {
+	return JSON.stringify(canonical(a)) === JSON.stringify(canonical(b));
+}
+function canonical(value: unknown): unknown {
+	if (value === null || value === undefined || value === "") return undefined;
+	if (typeof value === "string" && /^-?\d+(\.\d+)?$/.test(value.trim())) return Number(value);
+	if (Array.isArray(value)) {
+		const rows = value.map(canonical).filter((row) => row !== undefined);
+		return rows.length ? rows : undefined;
+	}
+	if (typeof value === "object") {
+		const out: Record<string, unknown> = {};
+		for (const key of Object.keys(value as object).sort()) {
+			const v = canonical((value as Record<string, unknown>)[key]);
+			if (v !== undefined) out[key] = v;
+		}
+		return Object.keys(out).length ? out : undefined;
+	}
+	return value === false ? undefined : value;
+}

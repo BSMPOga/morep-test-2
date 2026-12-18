@@ -2,6 +2,7 @@
 import { Alert, Button } from "frappe-ui";
 import { computed, onMounted, ref, watch } from "vue";
 import { showFieldsToFix } from "../../layouts/states";
+import { sameRecord } from "../../shared/format";
 import { useRoute, useRouter } from "vue-router";
 import AppAuditLog from "../../components/ui/AppAuditLog.vue";
 import FormSection from "../../desk/FormSection.vue";
@@ -123,9 +124,8 @@ const sections = computed(() => {
 	return out;
 });
 
-const snapshot = (row: Record<string, unknown>) => JSON.stringify(body(row));
 const dirty = computed(
-	() => isNew.value || (saved.value !== null && snapshot(values.value) !== snapshot(saved.value)),
+	() => isNew.value || (saved.value !== null && !sameRecord(body(values.value), body(toValues(saved.value)))),
 );
 const status = computed(() => {
 	if (dirty.value) return { label: "Not Saved", theme: "amber" as const };

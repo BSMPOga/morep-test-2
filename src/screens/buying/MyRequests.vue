@@ -14,6 +14,7 @@ const { data, state, failure, reload } = useLoad(myRequests, (d) => d.rows.lengt
 onMounted(reload);
 const columns: TableColumn<Row>[] = [
 	{ key: "name", label: "Request", kind: "code" },
+	{ key: "purpose", label: "Purpose" },
 	{ key: "date", label: "Date", value: (r) => formatDate(r.date as string) },
 	{ key: "status", label: "Status", kind: "status" },
 ];

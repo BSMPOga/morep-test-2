@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { sameRecord } from "../../shared/format";
 import { documentPayloadSchemas, errorLines } from "../../shared";
 import { TRANSACTION_FORMS, wholeNumbers } from "../../modules/transactions/forms";
 import { computed, onMounted, ref } from "vue";
@@ -62,9 +63,7 @@ const customValues = computed({
 
 const isDraft = computed(() => doc.value?.docstatus === 0);
 const ownStatus = computed(() => String(doc.value?.payload?.status ?? ""));
-const dirty = computed(
-	() => isDraft.value && JSON.stringify(draft.value) !== JSON.stringify(doc.value?.payload ?? {}),
-);
+const dirty = computed(() => isDraft.value && !sameRecord(draft.value, doc.value?.payload ?? {}));
 const editable = computed(
 	() =>
 		isDraft.value &&
@@ -96,11 +95,21 @@ const actions = computed(() => ({
 	amend: doc.value?.docstatus === 2 && can(definition.value.module, "create"),
 }));
 const fieldErrors = computed(() =>
-	Object.fromEntries(
-		(operationFailure.value?.fieldErrors ?? []).map(({ field, message }) => [field, message]),
-	),
+	Object.fromEntries((failure.value?.fieldErrors ?? []).map(({ field, message }) => [field, message])),
 );
-const failure = computed(() => operationFailure.value ?? loadFailure.value);
+// The API's "No selling exchange rate from CAD to NGN on or before …" in plain words, with the rate field to type in.
+const failure = computed(() => {
+	const f = operationFailure.value ?? loadFailure.value;
+	const pair = /exchange rate from ([A-Z]{3}) to ([A-Z]{3})/i.exec(f?.message ?? "");
+	if (!f || !pair) return f;
+	const [from, to] = [pair[1]!.toUpperCase(), pair[2]!.toUpperCase()];
+	return {
+		...f,
+		state: "validation" as const,
+		message: `This document is in ${from}, but there is no ${from} to ${to} exchange rate yet. Type how many ${to} one ${from} is worth in "Exchange Rate" below and save again. To skip this next time, add the rate in Currency exchange.`,
+		fieldErrors: [{ field: "conversionRate", message: `Enter the ${from} to ${to} rate` }],
+	};
+});
 const state = computed(() => {
 	if (loading.value && !doc.value) return "loading" as const;
 	if (failure.value) return failure.value.state;

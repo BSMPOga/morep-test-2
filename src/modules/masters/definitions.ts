@@ -26,7 +26,7 @@ import type { MasterOption } from "./masters.api";
 // every rule; these definitions only lay the fields out. Link fields hold ids (itemGroupId); list columns show the
 // names the API sends beside them (itemGroup). A link default is a name, swapped for its id when the form loads.
 export type FieldType =
-	"data" | "link" | "check" | "select" | "date" | "datetime" | "text" | "decimal" | "int" | "table";
+	"data" | "link" | "check" | "select" | "radio" | "date" | "datetime" | "text" | "decimal" | "int" | "table";
 // What a link field can point at: a master, an asset or a purchase invoice, or a user or role of the company.
 export type LinkDoctype =
 	| MasterDoctype
@@ -58,6 +58,8 @@ export interface Field {
 	options?: readonly string[];
 	// A select whose values are ids, shown by name (filled while the form runs, e.g. a plan's tasks).
 	choices?: { value: string; label: string }[];
+	// Required only in some cases (a bank entry's reference); `bank` is true when a bank account is involved.
+	requiredWhen?: (values: Record<string, unknown>, context: { bank: boolean }) => boolean;
 	required?: boolean;
 	// Set when creating; fixed afterwards (fiscal year dates).
 	createOnly?: boolean;
