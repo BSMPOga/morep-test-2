@@ -61,6 +61,39 @@ const count = {
 
 // Stock package: receiving, returns, moving and counting stock, tracing a batch.
 export const routes: RouteRecordRaw[] = [
+	{
+		path: "stock/stock-entries/:name",
+		component: () => import("../../pages/documents/AppDocumentForm.vue"),
+		meta: {
+			title: "Stock entries",
+			documentLabel: "Stock entry",
+			doctype: "Stock Entry",
+			listPath: "/app/stock/move",
+			detailPath: "/app/stock/stock-entries",
+		},
+	},
+	{
+		path: "stock/reconciliations/:name",
+		component: () => import("../../pages/documents/AppDocumentForm.vue"),
+		meta: {
+			title: "Stock counts",
+			documentLabel: "Stock count",
+			doctype: "Stock Reconciliation",
+			listPath: "/app/stock/count",
+			detailPath: "/app/stock/reconciliations",
+		},
+	},
+	{
+		path: "stock/receipts/:name",
+		component: () => import("../../pages/documents/AppDocumentForm.vue"),
+		meta: {
+			title: "Goods received",
+			documentLabel: "Purchase receipt",
+			doctype: "Purchase Receipt",
+			listPath: "/app/stock/goods-received",
+			detailPath: "/app/stock/receipts",
+		},
+	},
 	...stockReports,
 	// Every stock entry (receipts, issues, transfers, manufacture) on the classic fields; Move stock is the
 	// transfer job.
@@ -108,8 +141,18 @@ export const routes: RouteRecordRaw[] = [
 	},
 	{
 		path: "stock/returns/new",
-		component: () => import("./ReturnGoods.vue"),
-		meta: { title: "Return goods" },
+		component: () => import("../../pages/documents/NewDocument.vue"),
+		meta: {
+			title: "Returns",
+			doctype: "Purchase Receipt",
+			documentLabel: "Return",
+			detailPath: "/app/stock/receipts",
+			pickFrom: {
+				doctype: "Purchase Receipt",
+				label: "Which goods received are being returned?",
+				query: "receipt",
+			},
+		},
 	},
 	{
 		path: "stock/move",
@@ -118,8 +161,13 @@ export const routes: RouteRecordRaw[] = [
 	},
 	{
 		path: "stock/move/new",
-		component: () => import("./MoveStock.vue"),
-		meta: { title: "Move stock" },
+		component: () => import("../../pages/documents/NewDocument.vue"),
+		meta: {
+			title: "Move stock",
+			doctype: "Stock Entry",
+			documentLabel: "Stock entry",
+			detailPath: "/app/stock/stock-entries",
+		},
 	},
 	{
 		path: "stock/trace",
@@ -138,8 +186,13 @@ export const routes: RouteRecordRaw[] = [
 	},
 	{
 		path: "stock/count/new",
-		component: () => import("./CountStock.vue"),
-		meta: { title: "Count stock" },
+		component: () => import("../../pages/documents/NewDocument.vue"),
+		meta: {
+			title: "Count stock",
+			doctype: "Stock Reconciliation",
+			documentLabel: "Stock count",
+			detailPath: "/app/stock/reconciliations",
+		},
 	},
 	{
 		path: "stock/count/:name",

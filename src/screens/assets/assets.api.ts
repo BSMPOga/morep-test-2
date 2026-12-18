@@ -130,12 +130,17 @@ export async function openLogs(): Promise<OpenLog[]> {
 }
 
 // Record a visit: complete the task's open log, or open one for it first, then submit it.
-export async function completeTask(task: OpenLog, completionDate: string, actionsPerformed: string) {
+export async function completeTask(
+	task: OpenLog,
+	completionDate: string,
+	actionsPerformed: string,
+	maintenanceStatus: "Completed" | "Cancelled" = "Completed",
+) {
 	const name = task.name || (await createDocument("Asset Maintenance Log")).name;
 	await saveDraft("Asset Maintenance Log", name, {
 		assetMaintenanceId: task.planId,
 		taskId: task.taskId,
-		maintenanceStatus: "Completed",
+		maintenanceStatus,
 		completionDate,
 		actionsPerformed,
 	});

@@ -36,6 +36,7 @@ export const MANUFACTURING_FORMS: Record<string, BuyingForm> = {
 			{ key: "quantity", label: "Quantity", type: "decimal", required: true },
 			{ key: "isActive", label: "Is Active", type: "check" },
 			{ key: "isDefault", label: "Is Default", type: "check" },
+			{ key: "withOperations", label: "With Operations", type: "check" },
 			{ key: "isPhantomBom", label: "Is Phantom BOM", type: "check" },
 			{ key: "processLossPercentage", label: "% Process Loss", type: "decimal" },
 			{ key: "routingId", label: "Routing", type: "link", link: "Routing", section: "Operations" },

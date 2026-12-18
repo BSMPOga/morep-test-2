@@ -89,6 +89,17 @@ const reportRoutes: RouteRecordRaw[] = MANUFACTURING_REPORTS.map(({ slug, title 
 
 export const routes: RouteRecordRaw[] = [
 	{
+		path: "production/boms/:name",
+		component: () => import("../../pages/documents/AppDocumentForm.vue"),
+		meta: {
+			title: "Bills of material",
+			documentLabel: "BOM",
+			doctype: "BOM",
+			listPath: "/app/production/boms",
+			detailPath: "/app/production/boms",
+		},
+	},
+	{
 		path: "production/bom-update-tool",
 		component: () => import("./BomUpdate.vue"),
 		meta: { title: "BOM update tool" },
@@ -215,22 +226,19 @@ export const routes: RouteRecordRaw[] = [
 	},
 	{
 		path: "production/boms/new",
-		component: () => import("./BomPage.vue"),
-		meta: { title: "Define how a product is made" },
+		component: () => import("../../pages/documents/NewDocument.vue"),
+		meta: {
+			title: "Bills of material",
+			doctype: "BOM",
+			documentLabel: "BOM",
+			detailPath: "/app/production/boms",
+		},
 	},
-	{
-		path: "production/boms/:id",
-		component: () => import("./BomPage.vue"),
-		meta: { title: "Bill of materials" },
-	},
+
 	{
 		path: "production/job-cards/:id",
 		component: () => import("./JobCardPage.vue"),
 		meta: { title: "Record output on a job" },
 	},
-	{
-		path: "production/stops/new",
-		component: () => import("./StopReport.vue"),
-		meta: { title: "Report a stop" },
-	},
+	{ path: "production/stops/new", redirect: "/app/production/downtime/new" },
 ];

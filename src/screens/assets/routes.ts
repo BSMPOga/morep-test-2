@@ -42,8 +42,6 @@ export const ASSETS_DOCUMENTS = [
 		doctype: "Asset Maintenance Log",
 		title: "Maintenance logs",
 		label: "Asset maintenance log",
-		// A log belongs to a plan's task: New picks an open task and records the visit.
-		createPath: "/app/assets/maintenance/visits/new",
 	},
 ] as const;
 
@@ -113,7 +111,11 @@ export const routes: RouteRecordRaw[] = [
 		component: () => import("../../pages/masters/MasterForm.vue"),
 		meta: { title: "Location", doctype: "Location", listPath: "/app/assets/locations" },
 	},
-	{ path: "assets/new", component: () => import("./AssetNew.vue"), meta: { title: "Register an asset" } },
+	{
+		path: "assets/new",
+		component: () => import("../../pages/documents/NewDocument.vue"),
+		meta: { title: "Assets", doctype: "Asset", documentLabel: "Asset", detailPath: "/app/assets" },
+	},
 	{
 		path: "assets/depreciation",
 		component: () => import("./Depreciation.vue"),

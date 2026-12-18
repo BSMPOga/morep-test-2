@@ -61,7 +61,7 @@ describe("navigation", () => {
 			createPath: "/app/sales/quotes/new",
 		});
 		expect(appRoutes.some((route) => route.path === "sales/quotes/new")).toBe(true);
-		expect(appRoutes.some((route) => route.path === "sales/quotes/:id")).toBe(true);
+		expect(appRoutes.some((route) => route.path === "sales/quotes/:name")).toBe(true);
 	});
 	it("routes Sales Orders through the live list and preserves the existing order workflow", () => {
 		expect(appRoutes.find((route) => route.path === "sales/orders")?.meta).toMatchObject({
@@ -113,7 +113,7 @@ describe("navigation", () => {
 			createPath: "/app/production/boms/new",
 		});
 		expect(appRoutes.some((route) => route.path === "production/boms/new")).toBe(true);
-		expect(appRoutes.some((route) => route.path === "production/boms/:id")).toBe(true);
+		expect(appRoutes.some((route) => route.path === "production/boms/:name")).toBe(true);
 	});
 	it("routes Routings and Workstations to their API-backed master forms", () => {
 		for (const [slug, doctype, title] of [
