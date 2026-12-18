@@ -7,7 +7,17 @@ import FormSection from "../../desk/FormSection.vue";
 import FormView from "../../desk/FormView.vue";
 import { ApiError } from "../../api/client";
 import { can } from "../../modules/access/access";
-import { blank, masterFor, toBody, type Field } from "../../modules/masters/definitions";
+import {
+	blank,
+	masterFor,
+	missingRequired,
+	toBody,
+	withLink,
+	type Field,
+} from "../../modules/masters/definitions";
+import { errorLines } from "../../shared";
+import type { CustomizationMeta } from "../../shared/customization";
+import { getMeta, isHidden, toFields, withProperties } from "../../modules/customization/customization";
 import {
 	createMaster,
 	deleteMaster,
@@ -25,7 +35,9 @@ import MBanner from "../../components/morep/MBanner.vue";
 import MStatusChip from "../../components/morep/MStatusChip.vue";
 
 // A setup master's form: fields in sections, Save, and Delete. A new row starts from the fields' defaults; the
-// API names it, and the page moves to its id. Editing the name fields renames the row; links follow by id.
+// API names it, and the page moves to its id. Editing the name fields renames the row; links follow by id. Customize
+// Form changes standard fields' labels, mandatory, defaults and visibility; custom fields go after their insert-after
+// field (else in a Custom Fields section) and save as the body's `custom`.
 const route = useRoute();
 const router = useRouter();
 const appRoute = computed(() => route.path.startsWith("/app/"));
@@ -40,20 +52,65 @@ const id = computed(() => String(route.params.id ?? ""));
 const saved = ref<MasterRow | null>(null);
 // A new form starts filled in right away, so nothing typed before mount is reset by the load.
 const values = ref<Record<string, unknown>>(isNew.value ? blank(definition.value.fields) : {});
+// A link whose doctype another field names (User Permission's For Value) clears when that field changes.
+watch(
+	() => [
+		values.value,
+		...definition.value.fields.filter((f) => f.linkBy).map((f) => values.value[f.linkBy!]),
+	],
+	(now, before) => {
+		// A record loaded in place of another keeps its own values.
+		if (!before || now[0] !== before[0]) return;
+		definition.value.fields
+			.filter((f) => f.linkBy)
+			.forEach((f, i) => {
+				if (before[i + 1] !== undefined && now[i + 1] !== before[i + 1]) values.value[f.key] = null;
+			});
+	},
+);
 const error = ref<string | null>(null);
+// Field problems, each named as the form names it ("Maintenance Tasks, row 1 · Start Date: ...").
+const errorDetails = ref<string[]>([]);
 const message = ref<string | null>(null);
 const busy = ref(false);
 const refresh = ref(0);
 
-const fields = computed(() =>
-	definition.value.fields.filter(
+const meta = ref<CustomizationMeta | null>(null);
+const properties = computed(() => meta.value?.properties ?? []);
+const standard = computed(() =>
+	definition.value.fields.map((field) => withProperties(field, properties.value)),
+);
+const customFields = computed(() => toFields(meta.value?.fields ?? []));
+// A custom field is drawn in place of a standard one with its key under `custom`.
+type Placed = Field & { custom?: boolean };
+const fields = computed(() => {
+	const out: Placed[] = standard.value.filter(
 		(field) =>
 			!(field.newOnly && !isNew.value) &&
+			!isHidden(field, properties.value) &&
 			(!field.showWhen || values.value[field.showWhen.key] === field.showWhen.value),
-	),
-);
+	);
+	for (const field of customFields.value) {
+		const after = meta.value?.fields.find((def) => def.fieldname === field.key)?.insertAfter;
+		const at = out.findIndex((row) => !row.custom && row.key === after);
+		if (at < 0) {
+			out.push({ ...field, custom: true, section: "Custom Fields" });
+			continue;
+		}
+		// After its field and the custom fields already placed there.
+		let next = at + 1;
+		while (out[next]?.custom) next += 1;
+		out.splice(next, 0, { ...field, custom: true, section: out[at].section });
+	}
+	return out;
+});
+const customValues = () => (values.value.custom ??= {}) as Record<string, unknown>;
+const body = (row: Record<string, unknown>) => ({
+	...toBody(standard.value, row, isNew.value),
+	custom: toBody(customFields.value, (row.custom ?? {}) as Record<string, unknown>, true),
+});
 const sections = computed(() => {
-	const out: { title?: string; fields: Field[] }[] = [];
+	const out: { title?: string; fields: Placed[] }[] = [];
 	for (const field of fields.value) {
 		const last = out[out.length - 1];
 		if (last && last.title === field.section) last.fields.push(field);
@@ -62,8 +119,7 @@ const sections = computed(() => {
 	return out;
 });
 
-const snapshot = (row: Record<string, unknown>) =>
-	JSON.stringify(toBody(definition.value.fields, row, isNew.value));
+const snapshot = (row: Record<string, unknown>) => JSON.stringify(body(row));
 const dirty = computed(
 	() => isNew.value || (saved.value !== null && snapshot(values.value) !== snapshot(saved.value)),
 );
@@ -83,21 +139,35 @@ const canDelete = computed(() => !isNew.value && can(definition.value.resource, 
 
 // A saved row as form values: the name field shows the saved name where no column keeps it (an Item's code).
 function toValues(row: MasterRow): Record<string, unknown> {
-	const out: Record<string, unknown> = { ...blank(definition.value.fields), ...row };
+	const out: Record<string, unknown> = { ...blank(standard.value), ...row };
 	const nameField = definition.value.nameField;
 	if (nameField && !row[nameField]) out[nameField] = row.name;
 	for (const field of definition.value.fields) {
 		if (out[field.key] === null) out[field.key] = field.type === "table" ? [] : "";
 	}
+	const custom = { ...blank(customFields.value), ...((row.custom ?? {}) as Record<string, unknown>) };
+	for (const field of customFields.value) if (custom[field.key] === null) custom[field.key] = "";
+	out.custom = custom;
 	return out;
 }
 
 async function load() {
 	error.value = null;
 	message.value = null;
+	try {
+		meta.value = await getMeta(definition.value.doctype);
+	} catch {
+		meta.value = null;
+	}
 	if (isNew.value) {
 		saved.value = null;
-		values.value = blank(definition.value.fields);
+		// Keeps what was typed while the customizations loaded; fills the rest from the defaults.
+		const typed = values.value;
+		values.value = {
+			...blank(standard.value),
+			...typed,
+			custom: { ...blank(customFields.value), ...(typed.custom as object) },
+		};
 		return;
 	}
 	try {
@@ -108,26 +178,60 @@ async function load() {
 	}
 }
 
+const labels = computed(() => {
+	const fields = [...standard.value, ...customFields.value];
+	return {
+		table: (key: string) => fields.find((field) => field.key === key)?.label,
+		field: (key: string, table?: string) =>
+			(table ? fields.find((field) => field.key === table)?.columns : fields)?.find(
+				(field) => field.key === key,
+			)?.label,
+	};
+});
+
 async function save() {
 	busy.value = true;
 	error.value = null;
 	message.value = null;
+	errorDetails.value = [];
+	const missing = [
+		...missingRequired(standard.value, values.value),
+		...missingRequired(customFields.value, customValues()),
+	];
+	if (missing.length) {
+		error.value = "Fix these and try again:";
+		errorDetails.value = errorLines(missing, labels.value);
+		busy.value = false;
+		return;
+	}
 	try {
-		const body = toBody(definition.value.fields, values.value, isNew.value);
+		// Some masters go on to where they are used once saved (a maintenance plan to Maintenance).
+		const afterSave = route.meta.afterSave ? String(route.meta.afterSave) : null;
 		if (isNew.value) {
-			const created = await createMaster(definition.value.doctype, body);
+			const created = await createMaster(definition.value.doctype, body(values.value));
+			if (afterSave) {
+				await router.push(afterSave);
+				return;
+			}
 			await router.push({
 				path: `${listPath.value}/${encodeURIComponent(created.id)}`,
 				state: { saved: true },
 			});
 			return;
 		}
-		saved.value = await updateMaster(definition.value.doctype, id.value, body);
+		saved.value = await updateMaster(definition.value.doctype, id.value, body(values.value));
+		if (afterSave) {
+			await router.push(afterSave);
+			return;
+		}
 		values.value = toValues(saved.value);
 		message.value = "Saved.";
 		refresh.value += 1;
 	} catch (cause) {
-		error.value = cause instanceof ApiError ? cause.message : "Could not save. Try again.";
+		if (cause instanceof ApiError && cause.fieldErrors.length) {
+			error.value = "Fix these and try again:";
+			errorDetails.value = errorLines(cause.fieldErrors, labels.value);
+		} else error.value = cause instanceof ApiError ? cause.message : "Could not save. Try again.";
 	} finally {
 		busy.value = false;
 	}
@@ -154,7 +258,7 @@ async function show() {
 }
 
 watch(() => route.fullPath, show);
-onMounted(() => (isNew.value ? undefined : show()));
+onMounted(show);
 </script>
 
 <template>
@@ -177,20 +281,33 @@ onMounted(() => (isNew.value ? undefined : show()));
 			<MButton v-if="canSave && dirty" variant="primary" :loading="busy" @click="save">Save</MButton>
 		</template>
 		<template #banner>
-			<MBanner v-if="error" type="blocked" :message="error" />
+			<MBanner v-if="error" type="blocked" :message="error">
+				<template v-if="errorDetails.length" #details>
+					<ul class="list-disc pl-5 text-body text-ink">
+						<li v-for="line in errorDetails" :key="line">{{ line }}</li>
+					</ul>
+				</template>
+			</MBanner>
 			<MBanner v-else-if="message" type="success" :message="message" />
 		</template>
 		<template v-if="isNew || saved">
 			<MCard v-for="(section, index) in sections" :key="index" :title="section.title">
 				<div class="grid gap-4 md:grid-cols-2">
-					<AppMasterField
-						v-for="field in section.fields"
-						:key="field.key"
-						v-model="values[field.key]"
-						:field="field"
-						:disabled="!canSave || (field.createOnly && !isNew)"
-						:class="field.type === 'table' ? 'md:col-span-2' : ''"
-					/>
+					<template v-for="field in section.fields" :key="field.key">
+						<AppMasterField
+							v-if="field.custom"
+							v-model="customValues()[field.key]"
+							:field="withLink(field, customValues())"
+							:disabled="!canSave"
+						/>
+						<AppMasterField
+							v-else
+							v-model="values[field.key]"
+							:field="withLink(field, values)"
+							:disabled="!canSave || (field.createOnly && !isNew)"
+							:class="field.type === 'table' ? 'md:col-span-2' : ''"
+						/>
+					</template>
 				</div>
 			</MCard>
 		</template>
@@ -221,9 +338,15 @@ onMounted(() => (isNew.value ? undefined : show()));
 						/>
 					</div>
 					<MasterField
+						v-else-if="field.custom"
+						v-model="customValues()[field.key]"
+						:field="withLink(field, customValues())"
+						:disabled="!canSave"
+					/>
+					<MasterField
 						v-else
 						v-model="values[field.key]"
-						:field="field"
+						:field="withLink(field, values)"
 						:disabled="!canSave || (field.createOnly && !isNew)"
 					/>
 				</template>

@@ -6,19 +6,20 @@ import MInboxCard from "../../components/morep/MInboxCard.vue";
 import MStatusChip from "../../components/morep/MStatusChip.vue";
 import MBanner from "../../components/morep/MBanner.vue";
 import MCard from "../../components/morep/MCard.vue";
-import MIcon from "../../components/morep/MIcon.vue";
+import MEmptyState from "../../components/morep/MEmptyState.vue";
 import MSkeleton from "../../components/morep/MSkeleton.vue";
-import { HOMES, greeting, type HomeTile, type HomeToday, type HomeWaiting } from "./homes";
+import { HOMES, greeting, type HomeTile } from "./homes";
 import { firstName, loaded, persona } from "../../shell/me";
 import { can } from "../../modules/access/access";
 import { moduleOfPath } from "../../shell/nav";
 import { useShellMode } from "../../shell/breakpoint";
-import { flags } from "../../shared/flags";
-import { formatDate, formatNumber, formatTime, inCurrency } from "../../shared/format";
+import { formatDate, formatDateTime, formatNumber, formatTime, inCurrency } from "../../shared/format";
 import type { Resource } from "../../shared";
 import { pageDocuments } from "../../modules/documents/documents.api";
 import { toFailure } from "../../layouts/states";
 import { loadWaiting, type WaitingItem } from "./waiting";
+import { isSendBack } from "../../modules/documents/documents.api";
+import { bell, notificationLink, refreshBell } from "../../modules/notifications/notifications.api";
 
 const mode = useShellMode();
 const home = computed(() => inCurrency(HOMES[persona.value.home] ?? HOMES["HOME.3"]!));
@@ -62,8 +63,9 @@ async function loadLive() {
 }
 watch(home, () => void loadLive(), { immediate: true });
 
-// Real work waiting on this person; the design's sample cards (actions disabled) only when there is none.
+// Real work waiting on this person: workflow approvals with their own actions, and drafts to submit.
 const realWaiting = ref<WaitingItem[]>([]);
+const waitingLoaded = ref(false);
 const acting = ref("");
 const actionError = ref("");
 async function refreshWaiting() {
@@ -71,6 +73,8 @@ async function refreshWaiting() {
 		realWaiting.value = await loadWaiting();
 	} catch {
 		realWaiting.value = [];
+	} finally {
+		waitingLoaded.value = true;
 	}
 }
 async function act(item: WaitingItem, action: WaitingItem["actions"][number]) {
@@ -78,7 +82,7 @@ async function act(item: WaitingItem, action: WaitingItem["actions"][number]) {
 	actionError.value = "";
 	try {
 		await action.run();
-		await refreshWaiting();
+		await Promise.all([refreshWaiting(), refreshBell()]);
 	} catch (cause) {
 		actionError.value = `${item.kind}: ${toFailure(cause).message}`;
 	} finally {
@@ -97,15 +101,6 @@ function canOpen(path: string, explicitResource?: Resource) {
 		resources === undefined || resources === "any" || resources.some((resource) => can(resource, "read"))
 	);
 }
-function canReadWaitingMoney(item: HomeWaiting) {
-	if (!/CA\$|US\$|NGN/.test(`${item.amount ?? ""} ${item.budget ?? ""}`)) return true;
-	return Boolean(item.resource && can(item.resource, "read"));
-}
-const visibleToday = computed(() =>
-	(home.value.today ?? []).filter(
-		(item) => !/CA\$|US\$|NGN/.test(item.text) || Boolean(item.resource && can(item.resource, "read")),
-	),
-);
 function tileProps(tile: HomeTile) {
 	const value = live.value[tile.label];
 	if (value === "error") return { value: "—", change: "Could not load", refresh: "" };
@@ -131,16 +126,12 @@ const showNewRequest = computed(() => persona.value.key !== "grace");
 const failedCards = computed(() =>
 	visibleTiles.value.filter((tile) => live.value[tile.label] === "error").map((tile) => tile.label),
 );
+// On phones and tablets the list shows its first few items; Approvals has the rest.
+const shownWaiting = computed(() =>
+	phone.value || tablet.value ? realWaiting.value.slice(0, 3) : realWaiting.value,
+);
+const recentNotifications = computed(() => bell.value.rows.slice(0, 5));
 const offline = computed(() => typeof navigator !== "undefined" && !navigator.onLine);
-
-function todayTone(state?: string): "neutral" | "info" | "success" | "warning" | "danger" | "waiting" {
-	if (!state) return "neutral";
-	if (["Over", "Blocked", "Open"].includes(state)) return "danger";
-	if (["Due", "Above 10%", "Needed"].includes(state)) return "warning";
-	if (["Approved", "Cleared"].includes(state)) return "success";
-	if (["Waiting on you", "Waiting on Claire"].includes(state)) return "waiting";
-	return "info";
-}
 </script>
 
 <template>
@@ -213,85 +204,66 @@ function todayTone(state?: string): "neutral" | "info" | "success" | "warning" |
 			/>
 		</section>
 
-		<MCard v-if="(tablet || phone) && home.today" :title="phone ? 'Today' : 'My work today'">
-			<ul class="flex flex-col gap-2">
-				<li v-for="item in visibleToday" :key="item.text" class="flex min-h-touch items-center gap-2">
-					<MIcon v-if="item.icon" :name="item.icon" :size="20" class="text-muted" />
-					<span class="min-w-0 flex-1 text-label text-ink">{{ item.text }}</span>
-					<MStatusChip v-if="item.state" :label="item.state" :tone="todayTone(item.state)" />
+		<section aria-labelledby="waiting-title" class="flex flex-col gap-4">
+			<div class="flex items-center gap-4">
+				<h2 id="waiting-title" class="min-w-0 flex-1 text-heading text-ink">Waiting on you</h2>
+				<MButton
+					v-if="realWaiting.length > shownWaiting.length"
+					variant="tertiary"
+					to="/app/home/workflow-approvals"
+					>See all {{ realWaiting.length }}</MButton
+				>
+			</div>
+			<MBanner v-if="actionError" type="blocked" :message="actionError" />
+			<MSkeleton v-if="!waitingLoaded" class="h-32 w-full rounded-md" />
+			<MEmptyState
+				v-else-if="!realWaiting.length"
+				title="Nothing waiting on you"
+				reason="Approvals and drafts that need you appear here."
+			/>
+			<MInboxCard
+				v-for="item in shownWaiting"
+				:key="item.key"
+				:kind="item.kind"
+				:amount="item.amount"
+				:title="item.title"
+				:meta="item.meta"
+			>
+				<template v-if="item.overdue" #flags>
+					<MStatusChip label="Overdue" tone="danger" />
+				</template>
+				<template #actions>
+					<MButton
+						v-for="(action, index) in item.actions"
+						:key="action.label"
+						:variant="isSendBack(action.label) ? 'secondary' : index === 0 ? 'primary' : 'secondary'"
+						:size="phone ? 'touch' : 'md'"
+						:loading="acting === item.key && index === 0"
+						:disabled="Boolean(acting) || offline"
+						@click="act(item, action)"
+					>
+						{{ action.label }}
+					</MButton>
+					<MButton variant="tertiary" :size="phone ? 'touch' : 'md'" :to="item.to">Open</MButton>
+				</template>
+			</MInboxCard>
+		</section>
+
+		<MCard v-if="recentNotifications.length" title="Recent notifications">
+			<ul class="flex flex-col divide-y divide-line">
+				<li v-for="row in recentNotifications" :key="row.id">
+					<RouterLink
+						:to="notificationLink(row)"
+						class="flex min-h-touch flex-col justify-center gap-1 py-2 hover:underline"
+					>
+						<span class="text-label" :class="row.read ? 'text-muted' : 'text-ink'">{{ row.subject }}</span>
+						<span class="text-caption text-muted"
+							>{{ row.documentType }} {{ row.documentName }} · {{ formatDateTime(row.createdAt) }}</span
+						>
+					</RouterLink>
 				</li>
 			</ul>
 		</MCard>
-
-		<section
-			v-if="!phone && !tablet && (realWaiting.length || home.waiting.length)"
-			aria-labelledby="waiting-title"
-			class="flex flex-col gap-4"
-		>
-			<h2 id="waiting-title" class="text-heading text-ink">Waiting on you</h2>
-			<div class="grid gap-4" :class="persona.key === 'marc' ? 'grid-cols-[688px_360px]' : 'grid-cols-1'">
-				<div class="flex min-w-0 flex-col gap-2">
-					<!-- <p class="text-caption text-muted">
-						Sample items. Approval actions are unavailable until the workflow is supported.
-					</p> -->
-					<MBanner v-if="actionError" type="blocked" :message="actionError" />
-					<MInboxCard
-						v-for="item in realWaiting"
-						:key="item.key"
-						:kind="item.kind"
-						:amount="item.amount"
-						:title="item.title"
-						:meta="item.meta"
-					>
-						<template v-if="item.overdue" #flags>
-							<MStatusChip label="Overdue" tone="danger" />
-						</template>
-						<template #actions>
-							<MButton
-								v-for="(action, index) in item.actions"
-								:key="action.label"
-								:variant="index === 0 ? 'primary' : 'tertiary'"
-								:loading="acting === item.key && index === 0"
-								:disabled="Boolean(acting)"
-								@click="act(item, action)"
-							>
-								{{ action.label }}
-							</MButton>
-							<MButton variant="tertiary" :to="item.to">Open</MButton>
-						</template>
-					</MInboxCard>
-					<MInboxCard
-						v-for="item in realWaiting.length ? [] : home.waiting"
-						:key="item.kind"
-						:kind="item.kind"
-						:amount="canReadWaitingMoney(item) ? item.amount : undefined"
-						:title="item.title"
-						:meta="item.meta"
-						:budget="canReadWaitingMoney(item) ? item.budget : undefined"
-					>
-						<template v-if="item.flag" #flags>
-							<MStatusChip :label="item.flag" :tone="item.flagTone ?? 'info'" />
-						</template>
-						<template #actions>
-							<MButton
-								v-for="(action, index) in item.actions"
-								:key="action"
-								:variant="index === 0 ? 'secondary' : 'tertiary'"
-								disabled
-							>
-								{{ action }}
-							</MButton>
-							<MButton variant="tertiary" disabled>{{ item.open }}</MButton>
-						</template>
-					</MInboxCard>
-				</div>
-				<MCard v-if="persona.key === 'marc' && !realWaiting.length" title="Why this home looks like this">
-					<p class="text-body text-ink">
-						Marc sees no amounts: System Manager has no read on money DocTypes (separation of duties).
-					</p>
-				</MCard>
-			</div>
-		</section>
 
 		<section v-if="phone" class="mt-auto flex flex-col border-t border-line bg-surface-0 p-2">
 			<MButton variant="primary" size="touch" block :to="home.primary.to">{{ home.primary.label }}</MButton>

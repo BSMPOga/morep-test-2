@@ -7,7 +7,12 @@ export const ASSETS_MASTERS = [
 	{ path: "assets/categories", doctype: "Asset Category", title: "Asset categories" },
 	{ path: "assets/maintenance-teams", doctype: "Asset Maintenance Team", title: "Maintenance teams" },
 	// The plan for an asset: its recurring tasks, each opening a maintenance log when due.
-	{ path: "assets/maintenance-plans", doctype: "Asset Maintenance", title: "Maintenance plans" },
+	{
+		path: "assets/maintenance-plans",
+		doctype: "Asset Maintenance",
+		title: "Maintenance plans",
+		afterSave: "/app/assets/maintenance",
+	},
 	{ path: "assets/employees", doctype: "Employee", title: "Employees" },
 ] as const;
 
@@ -42,8 +47,14 @@ export const ASSETS_DOCUMENTS = [
 	},
 ] as const;
 
-const masterRoutes: RouteRecordRaw[] = ASSETS_MASTERS.flatMap(({ path, doctype, title }) => {
-	const meta = { title, doctype, listPath: `/app/${path}` };
+const masterRoutes: RouteRecordRaw[] = ASSETS_MASTERS.flatMap((master) => {
+	const { path, doctype, title } = master;
+	const meta = {
+		title,
+		doctype,
+		listPath: `/app/${path}`,
+		...("afterSave" in master ? { afterSave: master.afterSave } : {}),
+	};
 	return [
 		{ path, component: () => import("../../pages/masters/MasterList.vue"), meta },
 		{ path: `${path}/new`, component: () => import("../../pages/masters/MasterForm.vue"), meta },

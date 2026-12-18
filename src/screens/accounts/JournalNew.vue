@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
+import CustomFieldsCard from "../../components/ui/CustomFieldsCard.vue";
+import { useCustomFields } from "../../modules/customization/useCustomFields";
 import { useRouter } from "vue-router";
 import JobPage from "../../layouts/JobPage.vue";
 import { MButton, MStatusChip } from "../../components/morep";
@@ -10,7 +12,6 @@ import { useAction, type ScreenState } from "../../layouts/states";
 import { journalEntrySchema } from "../../shared";
 import { sum } from "../../modules/money/amounts";
 import { statusLine } from "../../shared/format";
-import { isOn } from "../../shared/flags";
 import { can } from "../../modules/access/access";
 import AppTransactionForm from "../../modules/transactions/AppTransactionForm.vue";
 
@@ -37,11 +38,13 @@ async function persist(submit: boolean) {
 	if (submit && !balanced.value)
 		throw new ApiError(422, "Total debit and total credit must match and be greater than zero.", []);
 	if (!draftName.value) draftName.value = (await createDocument("Journal Entry")).name;
-	await saveDraft("Journal Entry", draftName.value, parsed.data);
+	await saveDraft("Journal Entry", draftName.value, { ...parsed.data, custom: custom.body() });
 	if (submit) await submitDocument("Journal Entry", draftName.value);
 	return draftName.value;
 }
 const save = useAction(() => persist(false));
+// Custom fields (Customize Form): shown in their own card, saved as the body's custom.
+const custom = useCustomFields("Journal Entry");
 const post = useAction(() => persist(true));
 const failure = computed(() => post.failure.value ?? save.failure.value);
 const pending = computed(() => post.pending.value || save.pending.value);
@@ -77,7 +80,6 @@ async function postJournal() {
 		<template #status><MStatusChip tone="neutral" :label="draftName ? 'Draft' : 'New'" /></template>
 		<template #actions>
 			<MButton :disabled="pending" @click="saveForLater">Save for later</MButton>
-			<MButton v-if="isOn('journalApproval')" disabled>Reverse on a date</MButton>
 			<MButton
 				variant="primary"
 				:disabled="pending || !balanced || !can('accounts', 'submit')"
@@ -86,5 +88,6 @@ async function postJournal() {
 			>
 		</template>
 		<AppTransactionForm v-model="draft" doctype="Journal Entry" :field-errors="fieldErrors" />
+		<CustomFieldsCard :state="custom" />
 	</JobPage>
 </template>

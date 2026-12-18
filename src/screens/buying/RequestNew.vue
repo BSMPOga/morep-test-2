@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from "vue";
+import CustomFieldsCard from "../../components/ui/CustomFieldsCard.vue";
+import { useCustomFields } from "../../modules/customization/useCustomFields";
 import JobPage from "../../layouts/JobPage.vue";
 import NextStepBar from "../../layouts/NextStepBar.vue";
 import { MButton, MCard, MDateInput, MField, MInput, MLinkField, MStatusChip } from "../../components/morep";
@@ -23,7 +25,9 @@ const body = computed(() => ({
 	setWarehouseId: form.setWarehouseId || null,
 	items: form.items.map((row) => ({ itemId: row.itemId, qty: row.qty })),
 }));
-const send = useAction(async () => sendPurchaseRequest(body.value));
+// Custom fields (Customize Form): shown in their own card, saved as the body's custom.
+const custom = useCustomFields("Material Request");
+const send = useAction(async () => sendPurchaseRequest({ ...body.value, custom: custom.body() }));
 const sent = ref("");
 
 async function submit() {
@@ -136,5 +140,6 @@ const state = computed(() => {
 				/>
 			</MField>
 		</MCard>
+		<CustomFieldsCard :state="custom" />
 	</JobPage>
 </template>

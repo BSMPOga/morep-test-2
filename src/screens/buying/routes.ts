@@ -104,28 +104,6 @@ export const routes: RouteRecordRaw[] = [
 		meta: { title: "Purchase order" },
 	},
 	{
-		path: "buying/landed-costs",
-		component: () => import("../../pages/documents/AppDocumentList.vue"),
-		meta: {
-			title: "Landed costs",
-			documentLabel: "Landed cost voucher",
-			doctype: "Landed Cost Voucher",
-			listPath: "/app/buying/landed-costs",
-			detailPath: "/app/buying/landed-costs",
-		},
-	},
-	{
-		path: "buying/landed-costs/:name",
-		component: () => import("../../pages/documents/AppDocumentForm.vue"),
-		meta: {
-			title: "Landed cost voucher",
-			documentLabel: "Landed cost voucher",
-			doctype: "Landed Cost Voucher",
-			listPath: "/app/buying/landed-costs",
-			detailPath: "/app/buying/landed-costs",
-		},
-	},
-	{
 		path: "buying/supplier-credits/new",
 		component: () => import("./SupplierCreditNew.vue"),
 		meta: { title: "Book the supplier credit" },

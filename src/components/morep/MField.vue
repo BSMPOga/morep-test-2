@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, useId } from "vue";
+import { computed, provide, useId } from "vue";
+import { FIELD_REQUIRED } from "./useUserDefault";
 import MIcon from "./MIcon.vue";
 
 // Figma "Field": visible label (WCAG), the control, then help or the server's validation message for this field.
@@ -12,6 +13,7 @@ const props = defineProps<{
 	disabled?: boolean;
 	id?: string;
 }>();
+provide(FIELD_REQUIRED, () => Boolean(props.required));
 const autoId = useId();
 const id = computed(() => props.id ?? `f-${autoId}`);
 const describedBy = computed(() => (props.error || props.help ? `${id.value}-msg` : undefined));

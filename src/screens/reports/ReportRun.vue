@@ -18,7 +18,6 @@ import {
 } from "../../components/morep";
 import type { TableColumn } from "../../components/morep/MTable.vue";
 import { formatDate, formatDateTime, groupDigits } from "../../shared/format";
-import { isOn } from "../../shared/flags";
 import type { Field } from "../../modules/masters/definitions";
 import { leaf } from "../../modules/buying/buying";
 import { reportStart } from "../../modules/projects/reports";
@@ -32,9 +31,12 @@ import {
 	stockDefinition,
 	type ReportResult,
 } from "./reports.api";
+import SaveAsBar from "./SaveAsBar.vue";
+import { csvLine } from "../../shared/data-import";
+import { download } from "../../modules/reports/report-builder.api";
 
 // REP.1.2: run one report. Filters sit above the metric tiles and the table; read-only, so the only action is Run.
-// Save, export and schedule (CAP-60) and drill-down from a figure (CAP-02) are held back behind `reportShare`.
+// Save as and Export (CSV) are in the actions; drill-down from a figure (CAP-02) is not built.
 // A module's own report route (Stock › Stock ledger) names its report in meta.report and leaves out the catalogue link.
 const route = useRoute();
 const fixed = computed(() => (route.meta.report ? String(route.meta.report) : null));
@@ -46,12 +48,15 @@ const STOCK_FILTERS: Field[] = [
 	{ key: "warehouseId", label: "Warehouse", type: "link", link: "Warehouse", pick: leaf },
 ];
 const filters = ref<Record<string, unknown>>({});
+// Columns hidden by the Columns dialog or a saved report (Save as).
+const hidden = ref<string[]>([]);
 const fields = ref<Field[]>([]);
 const refreshed = ref("");
 
 function reset() {
 	const current = entry.value;
 	if (!current) return;
+	hidden.value = [];
 	if (current.kind === "accounts") {
 		const definition = accountsDefinition(current);
 		fields.value = definition.filters;
@@ -95,8 +100,18 @@ watch(
 	{ immediate: true },
 );
 
+const allColumns = computed(() => data.value?.table.columns ?? []);
+const visibleColumns = computed(() => allColumns.value.filter((c) => !hidden.value.includes(c.key)));
+// A saved version's filters, on top of the report's own defaults.
+function applySaved(saved: Record<string, unknown>) {
+	const keep = hidden.value;
+	reset();
+	hidden.value = keep;
+	filters.value = { ...filters.value, ...saved };
+	void reload();
+}
 const columns = computed<TableColumn<Record<string, unknown>>[]>(() =>
-	(data.value?.table.columns ?? []).map((c, index) => ({
+	visibleColumns.value.map((c, index) => ({
 		key: c.key,
 		label: c.label,
 		kind: c.numeric ? "number" : "text",
@@ -136,6 +151,17 @@ const pageState = computed(() => {
 	if (!entry.value) return "unavailable" as const;
 	return state.value === "loading" || state.value === "empty" ? "default" : state.value;
 });
+// The table as shown (hidden columns left out) as a CSV file.
+function exportCsv() {
+	const cols = visibleColumns.value;
+	const lines = [
+		csvLine(cols.map((c) => c.label)),
+		...(data.value?.table.rows ?? []).map((row) =>
+			csvLine(cols.map((c) => String((row as { cells: Record<string, unknown> }).cells[c.key] ?? ""))),
+		),
+	];
+	download(lines.join("\r\n") + "\r\n", `${title.value}.csv`);
+}
 const text = (key: string) => String(filters.value[key] ?? "");
 const set = (key: string, value: unknown) => (filters.value = { ...filters.value, [key]: value });
 const optionsOf = (field: Field) => (field.options ?? []).map((value) => ({ value, label: value }));
@@ -151,8 +177,17 @@ const optionsOf = (field: Field) => (field.options ?? []).map((value) => ({ valu
 	>
 		<template #actions>
 			<MButton v-if="!fixed" to="/app/reports">All reports</MButton>
-			<MButton v-if="isOn('reportShare')" disabled>Export</MButton>
-			<MButton v-if="isOn('reportShare')" variant="primary" disabled>Save view</MButton>
+			<MButton v-if="entry" icon="download" :disabled="!data?.table.rows.length" @click="exportCsv"
+				>Export CSV</MButton
+			>
+			<SaveAsBar
+				v-if="entry"
+				v-model:hidden="hidden"
+				:slug="entry.slug"
+				:columns="allColumns"
+				:filters="filters"
+				@apply="applySaved"
+			/>
 		</template>
 		<template #filters>
 			<MField
@@ -200,12 +235,7 @@ const optionsOf = (field: Field) => (field.options ?? []).map((value) => ({ valu
 					@update:model-value="set(field.key, $event)"
 				/>
 			</MField>
-			<MButton
-				:variant="isOn('reportShare') ? 'secondary' : 'primary'"
-				:loading="state === 'loading'"
-				@click="reload"
-				>Run report</MButton
-			>
+			<MButton variant="primary" :loading="state === 'loading'" @click="reload">Run report</MButton>
 		</template>
 		<template #metrics>
 			<MMetricTile

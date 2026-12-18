@@ -35,6 +35,31 @@ export const routes: RouteRecordRaw[] = [
 		meta: { title: "Preferences" },
 	},
 	{
+		path: "settings/customize-form",
+		component: () => import("./CustomizeForm.vue"),
+		meta: { title: "Customize form" },
+	},
+	{
+		path: "settings/custom-documents",
+		component: () => import("./CustomDocuments.vue"),
+		meta: { title: "Custom documents" },
+	},
+	{
+		path: "settings/custom-documents/:slug",
+		component: () => import("./CustomDocumentList.vue"),
+		meta: { title: "Custom documents" },
+	},
+	{
+		path: "settings/custom-documents/:slug/:name",
+		component: () => import("./CustomDocumentForm.vue"),
+		meta: { title: "Custom document" },
+	},
+	{
+		path: "settings/data-import",
+		component: () => import("./DataImport.vue"),
+		meta: { title: "Data import" },
+	},
+	{
 		path: "settings/setup-records",
 		component: () => import("./SetupRecords.vue"),
 		meta: { title: "Setup records" },

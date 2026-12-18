@@ -1,4 +1,4 @@
-import { apiRequest, listParams } from "../../api/client";
+import { ApiError, apiRequest, listParams } from "../../api/client";
 import type { DocumentPageQuery } from "../../shared";
 
 export interface DocumentRow {
@@ -15,6 +15,26 @@ export interface DocumentRow {
 	date?: string | null;
 	grandTotal?: string | null;
 	currency?: string | null;
+	// The state an active workflow has put the document in.
+	workflowState?: { name: string; style: string | null };
+}
+
+// What the user may do to a document under its workflow (GET /documents/:doctype/:name/workflow).
+export interface WorkflowInfo {
+	state: { id: string; name: string; style: string | null; docStatus: number; message: string | null } | null;
+	actions?: { action: string; nextState: string }[];
+	canEdit?: boolean;
+	submitByWorkflow?: boolean;
+	cancelByWorkflow?: boolean;
+}
+
+// Pending workflow items for the user's roles (GET /workflow/actions).
+export interface WorkflowPending {
+	doctype: string;
+	name: string;
+	state: string;
+	style: string | null;
+	since: string;
 }
 
 const path = (doctype: string, name?: string) =>
@@ -79,4 +99,32 @@ export function itemDetails(itemId: string, uomId?: string | null, priceListId?:
 	if (uomId) query.set("uomId", uomId);
 	if (priceListId) query.set("priceListId", priceListId);
 	return apiRequest<ItemDetails>(`/buying/item-details?${query}`, { auth: true });
+}
+
+export const getWorkflow = (doctype: string, name: string) =>
+	apiRequest<WorkflowInfo>(`${path(doctype, name)}/workflow`, { auth: true });
+
+// Takes a workflow action (Request Approval, Approve, Reject, ...): the document as it is now.
+export const applyWorkflow = (doctype: string, name: string, action: string) =>
+	apiRequest<DocumentRow>(`${path(doctype, name)}/workflow`, {
+		auth: true,
+		method: "POST",
+		body: { action },
+	});
+
+export const pendingWorkflow = () => apiRequest<WorkflowPending[]>("/workflow/actions", { auth: true });
+
+// A send-back action (Reject, Send Back, Return, Cancel) shows as a secondary button.
+export const isSendBack = (action: string) => /reject|send back|return|cancel|decline/i.test(action);
+
+// Sends a draft into its approval workflow: the first forward action open to the user. Throws when none is set up.
+export async function requestWorkflowApproval(doctype: string, name: string) {
+	const info = await getWorkflow(doctype, name);
+	const step = info.actions?.find((a) => !isSendBack(a.action));
+	if (!step)
+		throw new ApiError(
+			400,
+			`No approval step is set up for this ${doctype}. Ask your admin to set up its workflow.`,
+		);
+	return applyWorkflow(doctype, name, step.action);
 }

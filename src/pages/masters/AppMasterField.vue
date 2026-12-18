@@ -81,6 +81,7 @@ function setLine(line: Record<string, unknown>, key: string, value: unknown) {
 			:doctype="field.link"
 			:pick="field.pick"
 			:id="cellId"
+			:required="field.required"
 			:disabled="disabled || field.readOnly"
 		/>
 		<MSelect

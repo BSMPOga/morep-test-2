@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import MIcon from "./MIcon.vue";
 import MAvatar from "./MAvatar.vue";
+import NotificationBell from "../ui/NotificationBell.vue";
 
-// Figma "Phone / Top bar" (5:657): back, job title, + New, avatar. Targets 48 px or more.
+// Figma "Phone / Top bar" (5:657): back, job title, + New, notifications, avatar. Targets 48 px or more.
 defineProps<{ title: string; back?: string; initials: string }>();
 const emit = defineEmits<{ new: []; avatar: [] }>();
 </script>
@@ -21,6 +22,7 @@ const emit = defineEmits<{ new: []; avatar: [] }>();
 		<button type="button" class="flex h-touch items-center gap-2 text-label text-brand" @click="emit('new')">
 			<MIcon name="plus" :size="20" />New
 		</button>
+		<NotificationBell size="touch" />
 		<button
 			type="button"
 			class="flex h-touch w-12 items-center justify-center"

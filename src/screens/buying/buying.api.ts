@@ -1,6 +1,6 @@
 import {
 	createDocument,
-	documentAction,
+	requestWorkflowApproval,
 	getDocument,
 	makeFrom,
 	pageDocuments,
@@ -69,9 +69,8 @@ export async function savePurchaseOrder(name: string | null, body: Record<string
 	return saveDraft("Purchase Order", target, body);
 }
 
-export const requestApproval = (name: string) => documentAction("Purchase Order", name, "request-approval");
-export const approveOrder = (name: string) => documentAction("Purchase Order", name, "approve");
-export const rejectOrder = (name: string) => documentAction("Purchase Order", name, "reject");
+// Approval runs on the workflow engine (Approve and Reject are its buttons on the order).
+export const requestApproval = (name: string) => requestWorkflowApproval("Purchase Order", name);
 export const getOrder = (name: string) => getDocument("Purchase Order", name);
 export const openQuotations = async () =>
 	((await pageDocuments("Supplier Quotation", { limit: 50, docstatus: 1 })).rows as Row[]).filter(

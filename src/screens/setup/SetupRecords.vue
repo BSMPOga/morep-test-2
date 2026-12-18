@@ -7,11 +7,10 @@ import MStatusChip from "../../components/morep/MStatusChip.vue";
 import MTable, { type TableColumn } from "../../components/morep/MTable.vue";
 import { can } from "../../modules/access/access";
 import { MASTERS } from "../../modules/masters/definitions";
-import { flags } from "../../shared/flags";
 
 // SET.5.1 Edit setup records: every master without its own job screen, grouped by module. Each type opens its
-// list and form (the classic desk list for now). Import, Export and New record (CAP-13, CAP-29, CAP-30) show only
-// with the setupRecordTools flag. The groups come from the masters the API serves, so the count is exact.
+// list and form. Import opens Data import; Export opens the Report builder (CSV). The groups come from the masters
+// the API serves, so the count is exact.
 const label = (resource: string) => resource.charAt(0).toUpperCase() + resource.slice(1);
 const groups = computed(() => {
 	const by = new Map<string, typeof MASTERS>();
@@ -48,11 +47,8 @@ const total = computed(() => groups.value.reduce((sum, group) => sum + group.typ
 			<MStatusChip tone="info" :label="`${total} record types`" />
 		</template>
 		<template #actions>
-			<template v-if="flags.setupRecordTools">
-				<MButton disabled>Import</MButton>
-				<MButton disabled>Export</MButton>
-			</template>
-			<MButton v-if="flags.setupRecordTools" variant="primary" disabled>New record</MButton>
+			<MButton to="/app/settings/data-import" icon="upload">Import</MButton>
+			<MButton to="/app/reports/builder" icon="download">Export</MButton>
 		</template>
 		<MCard title="Record types by module">
 			<MTable :columns="columns" :rows="groups" row-key="module" caption="Record types by module">

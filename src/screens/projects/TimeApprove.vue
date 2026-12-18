@@ -97,7 +97,6 @@ const screenFailure = computed(() => approve.failure.value ?? failure.value);
 			<MStatusChip v-if="flags.timeApproval && data?.length" tone="waiting" label="Waiting on you" />
 		</template>
 		<template #actions>
-			<MButton v-if="flags.timeApproval && data?.length" disabled>Return for changes</MButton>
 			<MButton
 				variant="primary"
 				:disabled="!clean.length || !can('projects', 'submit') || approve.pending.value"

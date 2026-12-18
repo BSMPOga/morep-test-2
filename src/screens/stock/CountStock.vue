@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
+import CustomFieldsCard from "../../components/ui/CustomFieldsCard.vue";
+import { useCustomFields } from "../../modules/customization/useCustomFields";
 import JobPage from "../../layouts/JobPage.vue";
 import NextStepBar from "../../layouts/NextStepBar.vue";
 import {
@@ -216,8 +218,9 @@ async function run() {
 			};
 			return;
 		}
+		const customBody = custom.body();
 		const doc = await createDocument("Stock Reconciliation");
-		await saveDraft("Stock Reconciliation", doc.name, body);
+		await saveDraft("Stock Reconciliation", doc.name, { ...body, custom: customBody });
 		if (flags.countReview) {
 			sent.value = true;
 			posted.value = null;
@@ -238,6 +241,8 @@ const chain = computed<ChainNode[]>(() => [
 	{ job: "Stock count", number: draftName.value, state: posted.value ? "done" : "current" },
 	...(flags.countReview ? [{ job: "Variance approval", number: null, state: "next" as const }] : []),
 ]);
+// Custom fields (Customize Form): shown in their own card, saved as the body's custom.
+const custom = useCustomFields("Stock Reconciliation");
 </script>
 
 <template>
@@ -446,5 +451,6 @@ const chain = computed<ChainNode[]>(() => [
 				}}</MButton>
 			</div>
 		</template>
+		<CustomFieldsCard :state="custom" />
 	</JobPage>
 </template>

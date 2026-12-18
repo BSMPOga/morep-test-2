@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { computed, onMounted, reactive, ref } from "vue";
+import { computed, onMounted, reactive, ref, watch } from "vue";
+import CustomFieldsCard from "../../components/ui/CustomFieldsCard.vue";
+import { useCustomFields } from "../../modules/customization/useCustomFields";
 import JobPage from "../../layouts/JobPage.vue";
 import NextStepBar from "../../layouts/NextStepBar.vue";
 import { useAction, useLoad } from "../../layouts/states";
@@ -48,7 +50,14 @@ onMounted(() => void reload());
 const hours = computed(() => (data.value?.logs ?? []).reduce((sum, l) => sum + Number(l.hours), 0));
 const adding = ref(false);
 const form = reactive({ activityTypeId: "", projectId: "", taskId: "", hours: "", isBillable: true });
+// Custom fields (Customize Form): shown in their own card, saved as the body's custom.
+const custom = useCustomFields("Timesheet");
+watch(
+	() => data.value?.doc?.payload,
+	(payload) => custom.load(payload as Record<string, unknown> | undefined),
+);
 const add = useAction(async () => {
+	const customBody = custom.body();
 	const start = nextStart(today, data.value?.logs ?? []);
 	const end = new Date(start.getTime() + Number(form.hours || 0) * 3_600_000);
 	const log: Omit<TimeLog, "id" | "billingHours" | "hours"> = {
@@ -60,7 +69,7 @@ const add = useAction(async () => {
 		isBillable: form.isBillable,
 	};
 	const doc = data.value?.doc;
-	return doc ? addLog(doc, log) : newDayTimesheet(me.value!.id, log);
+	return doc ? addLog(doc, log, customBody) : newDayTimesheet(me.value!.id, log, customBody);
 });
 async function onAdd() {
 	if (await add.run()) {
@@ -156,5 +165,6 @@ const name = (id: string | null) => (id ? (data.value?.label.get(id) ?? "") : ""
 				>Submit day ({{ formatNumber(hours, 1) }} h)</MButton
 			>
 		</template>
+		<CustomFieldsCard :state="custom" />
 	</JobPage>
 </template>

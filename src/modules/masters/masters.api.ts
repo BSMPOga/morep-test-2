@@ -1,3 +1,4 @@
+import type { MyUserPermission } from "../../shared/user-permissions";
 import type { MasterDoctype } from "../../shared";
 import { apiRequest, listParams } from "../../api/client";
 import type { LinkDoctype } from "./definitions";
@@ -115,3 +116,13 @@ export const updateMaster = (doctype: MasterDoctype, id: string, body: Record<st
 
 export const deleteMaster = (doctype: MasterDoctype, id: string) =>
 	apiRequest<void>(path(doctype, id), { auth: true, method: "DELETE" });
+
+// The signed-in user's user permissions, read once per page load (they change rarely; a reload picks up changes).
+let mine: Promise<MyUserPermission[]> | null = null;
+export function myUserPermissions(): Promise<MyUserPermission[]> {
+	mine ??= apiRequest<MyUserPermission[]>("/user-permissions/mine", { auth: true }).catch(() => {
+		mine = null;
+		return [];
+	});
+	return mine;
+}

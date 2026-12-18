@@ -58,6 +58,7 @@ const inputKind = computed(() => {
 	<MLinkField
 		v-if="field.type === 'link' && field.link"
 		v-model="text"
+		:required="field.required"
 		:doctype="field.link"
 		:pick="field.pick"
 		:id="id"

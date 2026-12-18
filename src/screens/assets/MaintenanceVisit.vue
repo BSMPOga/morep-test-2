@@ -8,32 +8,32 @@ import {
 	MCard,
 	MDateInput,
 	MField,
+	MKeyValue,
 	MSelect,
 	MStatusChip,
 	MTextarea,
 } from "../../components/morep";
 import { formatDate, statusLine } from "../../shared/format";
 import { can } from "../../modules/access/access";
-import { getDocument, saveDraft, submitDocument } from "../../modules/documents/documents.api";
 import { me } from "../../shell/me";
 import { useAction, useLoad } from "../../layouts/states";
-import { openLogs, type OpenLog } from "./assets.api";
+import { completeTask, openLogs, type OpenLog } from "./assets.api";
 import { isoToday } from "./assets";
 
-// MNT.1.2 Record a maintenance visit: complete a planned task (date and what was done) and submit its log. The API
-// then moves the task's next due date on and opens the next log.
+// MNT.1.2 Record a maintenance visit: complete a plan's task (date and what was done) and submit its log, opening
+// the log first when the API has not. The API then moves the task's next due date on.
 const route = useRoute();
-const logName = ref(String(route.query.log ?? ""));
+const taskKey = ref(String(route.query.task ?? ""));
 const completionDate = ref(isoToday());
 const actions = ref("");
 const done = ref<{ log: OpenLog; doneAt: string; nextDue: string | null; next: OpenLog | null } | null>(null);
 
 const logs = useLoad(openLogs);
 onMounted(() => void logs.reload());
-const current = computed(() => logs.data.value?.find((l) => l.name === logName.value) ?? null);
+const current = computed(() => logs.data.value?.find((l) => l.key === taskKey.value) ?? null);
 const choices = computed(() =>
 	(logs.data.value ?? []).map((l) => ({
-		value: l.name,
+		value: l.key,
 		label: `${l.assetName} · ${l.task} · due ${formatDate(l.due)}`,
 	})),
 );
@@ -41,24 +41,25 @@ const label = (l: OpenLog) => `${l.assetName} ${l.task}`.trim();
 
 const save = useAction(async () => {
 	const log = current.value!;
-	const doc = await getDocument("Asset Maintenance Log", log.name);
-	const body = {
-		assetMaintenanceId: doc.payload?.assetMaintenanceId,
-		taskId: doc.payload?.taskId,
-		maintenanceStatus: "Completed",
-		completionDate: completionDate.value,
-		actionsPerformed: actions.value,
-	};
-	await saveDraft(doc.doctype, doc.name, body);
-	await submitDocument(doc.doctype, doc.name);
+	const submitted = await completeTask(log, completionDate.value, actions.value);
 	const after = await openLogs();
-	const sameTask = after.filter((l) => l.assetName === log.assetName && l.task === log.task);
+	const sameTask = after.filter((l) => l.key === log.key);
 	done.value = {
-		log,
+		log: { ...log, name: submitted.name },
 		doneAt: new Date().toISOString(),
 		nextDue: sameTask[0]?.due ?? null,
-		next: after.find((l) => l.name !== log.name && l.due <= isoToday()) ?? null,
+		next: after.find((l) => l.key !== log.key) ?? null,
 	};
+});
+const details = computed(() => {
+	const l = current.value;
+	if (!l) return [];
+	return [
+		{ label: "Asset", value: l.assetName || "Not named" },
+		{ label: "Task", value: l.task },
+		{ label: "Due", value: formatDate(l.due) },
+		{ label: "Assigned to", value: l.who || "No one" },
+	];
 });
 const failure = computed(() => save.failure.value ?? logs.failure.value);
 const state = computed(() => {
@@ -85,7 +86,11 @@ const line = computed(() =>
 	<JobPage :title="title" :status-line="line" :state="state" :failure="failure" @retry="logs.reload()">
 		<template #status>
 			<MStatusChip v-if="done" tone="success" label="Done" />
-			<MStatusChip v-else tone="neutral" label="Planned" />
+			<MStatusChip
+				v-else-if="current"
+				:tone="current.status === 'Overdue' ? 'warning' : 'neutral'"
+				:label="current.status || 'Planned'"
+			/>
 		</template>
 		<template #actions>
 			<MButton
@@ -93,7 +98,7 @@ const line = computed(() =>
 				variant="primary"
 				:to="
 					done.next
-						? `/app/assets/maintenance/visits/new?log=${encodeURIComponent(done.next.name)}`
+						? `/app/assets/maintenance/visits/new?task=${encodeURIComponent(done.next.key)}`
 						: '/app/assets/maintenance'
 				"
 				>{{ done.next ? "Next task" : "Back to maintenance" }}</MButton
@@ -111,7 +116,10 @@ const line = computed(() =>
 			type="success"
 			:message="`Logged on Asset Maintenance Log ${done.log.name}.${done.nextDue ? ` Next due ${formatDate(done.nextDue)}.` : ''}`"
 		/>
-		<MCard v-else title="Visit">
+		<MCard v-if="!done && current" title="Task">
+			<MKeyValue :items="details" />
+		</MCard>
+		<MCard v-if="!done" title="Visit">
 			<div class="grid max-w-xl gap-4">
 				<p v-if="!current && logs.data.value && !choices.length" class="text-body text-muted">
 					No maintenance task is open. Tasks come from an asset's
@@ -121,7 +129,7 @@ const line = computed(() =>
 				</p>
 				<MField v-else-if="!current" v-slot="f" label="Task">
 					<MSelect
-						v-model="logName"
+						v-model="taskKey"
 						:id="f.id"
 						:options="choices"
 						placeholder="Choose the task you did"

@@ -65,6 +65,13 @@ const show = computed(() => {
 			payload.value.materialRequestType === "Purchase" &&
 			number("perOrdered") < 100 &&
 			can("buying", "create"),
+		// A purchase request already ordered (fully or in part): its orders are the next place to look.
+		ordered:
+			is("Material Request") &&
+			submitted.value &&
+			type === "Purchase" &&
+			number("perOrdered") > 0 &&
+			can("buying", "read"),
 		transfer: request && type === "Material Transfer" && can("stock", "create"),
 		issue: request && type === "Material Issue" && can("stock", "create"),
 		workOrder: request && type === "Manufacture" && can("manufacturing", "create"),
@@ -184,6 +191,9 @@ const blanketTarget = computed(() =>
 			})
 		"
 		>Create Stock Entry</ActButton
+	>
+	<ActButton v-if="show.ordered" variant="subtle" @click="router.push('/app/buying/purchase-orders')"
+		>View purchase orders</ActButton
 	>
 	<ActButton v-if="show.issue" variant="solid" :loading="busy" @click="make('Stock Entry', {})"
 		>Create Stock Entry</ActButton

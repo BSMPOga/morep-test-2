@@ -10,7 +10,9 @@ import { formatDate, formatMoney, statusLine } from "../../shared/format";
 import { can } from "../../modules/access/access";
 import { makeFrom } from "../../modules/documents/documents.api";
 import { optionsByIds } from "../../modules/masters/masters.api";
-import { approveOrder, getOrder, rejectOrder, statusTone } from "./buying.api";
+import { getOrder, statusTone } from "./buying.api";
+import WorkflowButtons from "../../components/ui/WorkflowButtons.vue";
+import type { WorkflowInfo } from "../../modules/documents/documents.api";
 
 // P2P.2.4: the order after it is made: its approval state and what comes next. Sending to the supplier by e-mail
 // and portal is held back (CAP-01, CAP-63): flag sendToSupplier.
@@ -38,17 +40,21 @@ onMounted(reload);
 const payload = computed(() => (data.value?.payload ?? {}) as Record<string, unknown>);
 const items = computed(() => (payload.value.items as Record<string, string>[]) ?? []);
 const currency = computed(() => (payload.value.currency as string | undefined) || undefined);
-const status = computed(() => String(payload.value.status ?? payload.value.approvalState ?? "Draft"));
-const pendingApproval = computed(() => status.value === "Pending Approval");
-const decide = useAction(async (approve: boolean) =>
-	approve ? approveOrder(name.value) : rejectOrder(name.value),
+// Approval runs on the workflow engine: its state names a draft's status; its actions are the buttons.
+const workflow = ref<WorkflowInfo | null>(null);
+const flowState = computed(() => (data.value?.docstatus === 0 ? workflow.value?.state?.name : undefined));
+const status = computed(() =>
+	String(flowState.value ?? payload.value.status ?? payload.value.approvalState ?? "Draft"),
+);
+const pendingApproval = computed(
+	() =>
+		payload.value.approvalState === "Pending Approval" ||
+		(Boolean(flowState.value) && flowState.value !== "Draft"),
 );
 const decided = ref("");
-async function act(approve: boolean) {
-	if (await decide.run(approve)) {
-		decided.value = approve ? "Approved. Next: receive the goods." : "Sent back to the buyer.";
-		await reload();
-	}
+async function stepped(action: string) {
+	decided.value = `${action}: done.`;
+	await reload();
 }
 const invoice = useAction(async () => makeFrom("Purchase Invoice", "Purchase Order", name.value));
 async function toInvoice() {
@@ -80,8 +86,8 @@ const nextStep = computed(() => {
 	if (billed.value < 100) return "Goods received. Create the supplier invoice.";
 	return "Received and billed. Nothing else is waiting on this order.";
 });
-const pageState = computed(() => (decide.failure.value?.state === "blocked" ? "blocked" : state.value));
-const pageFailure = computed(() => decide.failure.value ?? failure.value);
+const pageState = state;
+const pageFailure = failure;
 </script>
 
 <template>
@@ -95,19 +101,13 @@ const pageFailure = computed(() => decide.failure.value ?? failure.value);
 	>
 		<template #status><MStatusChip :tone="statusTone(status)" :label="status" /></template>
 		<template #actions>
-			<MButton
-				v-if="pendingApproval && can('buying', 'approve')"
-				:loading="decide.pending.value"
-				@click="act(false)"
-				>Reject</MButton
-			>
-			<MButton
-				v-if="pendingApproval && can('buying', 'approve')"
-				variant="primary"
-				:loading="decide.pending.value"
-				@click="act(true)"
-				>Approve</MButton
-			>
+			<WorkflowButtons
+				v-if="data"
+				doctype="Purchase Order"
+				:name="name"
+				@loaded="workflow = $event"
+				@done="stepped"
+			/>
 			<MButton
 				v-if="isDraft && can('buying', 'create')"
 				variant="primary"

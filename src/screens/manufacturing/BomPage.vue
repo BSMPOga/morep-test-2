@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from "vue";
+import CustomFieldsCard from "../../components/ui/CustomFieldsCard.vue";
+import { useCustomFields } from "../../modules/customization/useCustomFields";
 import { useRoute, useRouter } from "vue-router";
 import JobPage from "../../layouts/JobPage.vue";
 import NextStepBar from "../../layouts/NextStepBar.vue";
@@ -52,6 +54,7 @@ const {
 		if (!name.value) return null;
 		const bom = await loadBom(name.value);
 		draft.value = { ...TRANSACTION_FORMS.BOM.defaults(), ...bom.doc.payload };
+		custom.load(bom.doc.payload);
 		return bom;
 	},
 	(bom) => bom === null && Boolean(name.value),
@@ -79,6 +82,8 @@ watch(
 	{ deep: true },
 );
 
+// Custom fields (Customize Form): shown in their own card, saved as the body's custom.
+const custom = useCustomFields("BOM");
 function validatedDraft() {
 	const rows = (key: string) =>
 		Array.isArray(draft.value[key]) ? (draft.value[key] as Record<string, unknown>[]) : [];
@@ -107,7 +112,7 @@ function validatedDraft() {
 		};
 		return null;
 	}
-	return result.data;
+	return { ...result.data, custom: custom.body() };
 }
 
 const saveDraftAction = useAction(async () => {
@@ -222,7 +227,7 @@ const screenState = computed(() => {
 		<NextStepBar
 			v-if="made && data"
 			:message="`${data.name} is active. Work orders for ${data.item} use it from now on.`"
-			:next="{ label: 'Plan what to make', to: '/app/production/plan' }"
+			:next="{ label: 'Plan what to make', to: '/app/production/plans' }"
 		/>
 
 		<MStateView v-if="name && loadState === 'empty'" state="empty" empty-title="BOM not found" />
@@ -253,5 +258,6 @@ const screenState = computed(() => {
 				>
 			</template>
 		</MDialog>
+		<CustomFieldsCard :state="custom" />
 	</JobPage>
 </template>

@@ -2,6 +2,7 @@
 import { computed } from "vue";
 import MCombobox from "./MCombobox.vue";
 import { useLinkSearch } from "./useLinkSearch";
+import { useUserDefault } from "./useUserDefault";
 import type { LinkDoctype } from "../../modules/masters/definitions";
 import type { MasterOption } from "../../modules/masters/masters.api";
 
@@ -14,8 +15,16 @@ const props = defineProps<{
 	invalid?: boolean;
 	disabled?: boolean;
 	describedBy?: string;
+	// Required: an empty value takes the user's default record (user permissions). Inside MField, its own flag.
+	required?: boolean;
 }>();
 const model = defineModel<string>({ default: "" });
+useUserDefault(
+	() => props.doctype,
+	() => props.required,
+	() => props.disabled,
+	model,
+);
 const link = useLinkSearch({ doctype: () => props.doctype, model, pick: props.pick });
 const value = computed({ get: () => model.value, set: (id: string) => link.choose(id ?? "") });
 const { query, open } = link;

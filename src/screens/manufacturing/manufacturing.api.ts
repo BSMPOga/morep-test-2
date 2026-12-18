@@ -148,6 +148,18 @@ export async function workOrderById(id: string): Promise<WorkOrder | null> {
 	return workOrderByName(page.rows[0].name);
 }
 
+// What a draft still lacks before it can be released (the API refuses it otherwise).
+export function missingOf(order: WorkOrder): string[] {
+	const p = payloadOf(order.doc);
+	return [
+		!order.itemId && "item to manufacture",
+		!order.bomId && "BOM",
+		!(order.qty > 0) && "quantity",
+		!str(p.plannedStartDate) && "planned start date",
+		!order.materials.length && "materials",
+	].filter((x): x is string => Boolean(x));
+}
+
 export const releaseWorkOrder = (name: string) => submitDocument("Work Order", name);
 
 // Manufacture for a quantity: a stock entry made from the work order, then posted.

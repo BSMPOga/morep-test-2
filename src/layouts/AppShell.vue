@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { loadWaiting, waitingCount } from "../screens/home/waiting";
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import MRail from "../components/morep/MRail.vue";
@@ -143,8 +142,6 @@ function signOut() {
 	resetMe();
 	void router.push("/login");
 }
-// The bell's count: what is really waiting on this person (refreshed when their access is known).
-watch(grants, () => void loadWaiting().catch(() => (waitingCount.value = 0)), { immediate: true });
 </script>
 
 <template>
@@ -203,7 +200,6 @@ watch(grants, () => void loadWaiting().catch(() => (waitingCount.value = 0)), { 
 			<div class="flex min-w-0 flex-1 flex-col">
 				<MTopBar
 					:crumbs="crumbs"
-					:notifications="waitingCount"
 					:company-label="mode === 'tablet' ? companyLabel : undefined"
 					@go-to="paletteOpen = true"
 				/>

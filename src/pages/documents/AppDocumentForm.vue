@@ -28,6 +28,11 @@ import AppTransactionForm from "../../modules/transactions/AppTransactionForm.vu
 import { statusTone } from "../../screens/buying/buying.api";
 import { statusLine } from "../../shared/format";
 import { toUnits } from "../../modules/money/amounts";
+import WorkflowButtons from "../../components/ui/WorkflowButtons.vue";
+import CustomFieldsGrid from "../../components/ui/CustomFieldsGrid.vue";
+import type { WorkflowInfo } from "../../modules/documents/documents.api";
+import { getMeta, toFields } from "../../modules/customization/customization";
+import { missingRequired, toBody, type Field } from "../../modules/masters/definitions";
 
 const route = useRoute();
 const router = useRouter();
@@ -44,13 +49,27 @@ const message = ref("");
 const loading = ref(true);
 const busy = ref(false);
 const refresh = ref(0);
+// Under an active workflow, the workflow decides who edits the document and offers its actions in place of Submit
+// and Cancel. Custom fields show in their own card and save as the body's `custom`.
+const workflow = ref<WorkflowInfo | null>(null);
+const flow = ref<InstanceType<typeof WorkflowButtons> | null>(null);
+const flowState = computed(() => workflow.value?.state ?? null);
+const customFields = ref<Field[]>([]);
+const customValues = computed({
+	get: () => (draft.value.custom ?? {}) as Record<string, unknown>,
+	set: (value) => (draft.value = { ...draft.value, custom: value }),
+});
 
 const isDraft = computed(() => doc.value?.docstatus === 0);
 const ownStatus = computed(() => String(doc.value?.payload?.status ?? ""));
 const dirty = computed(
 	() => isDraft.value && JSON.stringify(draft.value) !== JSON.stringify(doc.value?.payload ?? {}),
 );
-const editable = computed(() => isDraft.value && ownStatus.value !== "Pending Approval");
+const editable = computed(
+	() =>
+		isDraft.value &&
+		(flowState.value ? workflow.value?.canEdit === true : ownStatus.value !== "Pending Approval"),
+);
 const journalBalanced = computed(() => {
 	if (definition.value.doctype !== "Journal Entry") return true;
 	const debit = toUnits(String(doc.value?.payload?.totalDebit ?? "0"));
@@ -59,6 +78,7 @@ const journalBalanced = computed(() => {
 });
 const status = computed(() => {
 	if (!doc.value) return "Draft";
+	if (flowState.value && isDraft.value) return flowState.value.name;
 	return ownStatus.value || ["Draft", "Submitted", "Cancelled"][doc.value.docstatus] || "Draft";
 });
 const actions = computed(() => ({
@@ -69,8 +89,10 @@ const actions = computed(() => ({
 		journalBalanced.value &&
 		definition.value.submit !== false &&
 		ownStatus.value !== "Pending Approval" &&
+		!workflow.value?.submitByWorkflow &&
 		can(definition.value.module, "submit"),
-	cancel: doc.value?.docstatus === 1 && can(definition.value.module, "cancel"),
+	cancel:
+		doc.value?.docstatus === 1 && !workflow.value?.cancelByWorkflow && can(definition.value.module, "cancel"),
 	amend: doc.value?.docstatus === 2 && can(definition.value.module, "create"),
 }));
 const fieldErrors = computed(() =>
@@ -96,8 +118,13 @@ async function load() {
 	loading.value = true;
 	loadFailure.value = null;
 	try {
-		doc.value = await getDocument(definition.value.doctype, name.value);
-		draft.value = { ...(doc.value.payload ?? {}) };
+		const [row, meta] = await Promise.all([
+			getDocument(definition.value.doctype, name.value),
+			getMeta(definition.value.doctype).catch(() => null),
+		]);
+		doc.value = row;
+		draft.value = { ...(row.payload ?? {}) };
+		customFields.value = toFields(meta?.fields ?? []);
 	} catch (cause) {
 		loadFailure.value = toFailure(cause);
 	} finally {
@@ -118,6 +145,7 @@ async function run(action: () => Promise<DocumentRow>, success: string) {
 		}
 		doc.value = result;
 		draft.value = { ...(result.payload ?? {}) };
+		await flow.value?.reload();
 		message.value = success;
 		refresh.value += 1;
 	} catch (cause) {
@@ -157,7 +185,13 @@ function save() {
 		operationFailure.value = described({ state: "validation", message: "", fieldErrors });
 		return;
 	}
-	void run(() => saveDraft(definition.value.doctype, name.value, parsed.data), "Saved.");
+	const missing = missingRequired(customFields.value, customValues.value);
+	if (missing.length) {
+		operationFailure.value = described({ state: "validation", message: "", fieldErrors: missing });
+		return;
+	}
+	const body = { ...parsed.data, custom: toBody(customFields.value, customValues.value, true) };
+	void run(() => saveDraft(definition.value.doctype, name.value, body), "Saved.");
 }
 
 const submit = () => run(() => submitDocument(definition.value.doctype, name.value), "Submitted.");
@@ -167,9 +201,15 @@ const amend = () => run(() => amendDocument(definition.value.doctype, name.value
 const changed = (updated: DocumentRow) => {
 	doc.value = updated;
 	draft.value = { ...(updated.payload ?? {}) };
+	void flow.value?.reload();
 	operationFailure.value = null;
 	message.value = "Updated.";
 	refresh.value += 1;
+};
+// A workflow action: the buttons confirm it in a toast.
+const stepped = (_action: string, updated: DocumentRow) => {
+	changed(updated);
+	message.value = "";
 };
 const actionError = (text: string) => {
 	operationFailure.value = { state: "error", message: text, fieldErrors: [] };
@@ -206,14 +246,25 @@ onMounted(load);
 				v-if="actionsComponent && doc"
 				:doc="doc"
 				:dirty="dirty"
+				own-workflow
 				@changed="changed"
 				@error="actionError"
+			/>
+			<WorkflowButtons
+				v-if="doc"
+				ref="flow"
+				:doctype="definition.doctype"
+				:name="name"
+				:disabled="busy || dirty"
+				@loaded="workflow = $event"
+				@done="stepped"
 			/>
 			<MButton v-if="actions.save" variant="primary" :loading="busy" @click="save">Save</MButton>
 			<MButton v-else-if="actions.submit" variant="primary" :loading="busy" @click="submit">Submit</MButton>
 		</template>
 		<template #banner>
 			<MBanner v-if="message" type="success" :message="message" />
+			<MBanner v-if="flowState?.message" type="info" :message="flowState.message" />
 		</template>
 		<MStateView v-if="state === 'empty'" state="empty" empty-title="Document not found" />
 		<template v-if="doc">
@@ -223,6 +274,9 @@ onMounted(load);
 				:disabled="!editable"
 				:field-errors="fieldErrors"
 			/>
+			<MCard v-if="customFields.length" title="Custom fields">
+				<CustomFieldsGrid v-model="customValues" :fields="customFields" :disabled="!editable" />
+			</MCard>
 			<MCard title="Print">
 				<PrintPreview :doctype="definition.doctype" :name="name" />
 			</MCard>

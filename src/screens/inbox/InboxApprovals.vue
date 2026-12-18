@@ -7,20 +7,16 @@ import {
 	MBanner,
 	MBulkActionBar,
 	MButton,
-	MCard,
 	MCheckbox,
 	MInboxCard,
-	MKeyValue,
 	MStatusChip,
 	showToast,
 } from "../../components/morep";
-import { flags } from "../../shared/flags";
-import { formatMoney, inCurrency } from "../../shared/format";
+import { formatMoney } from "../../shared/format";
 import { can } from "../../modules/access/access";
-import { loadDrafts, SAMPLE_AUTHORITY, SAMPLE_ITEMS, submitDraft, type InboxItem } from "./inbox.api";
+import { loadDrafts, submitDraft, type InboxItem } from "./inbox.api";
 
-// The API has no approvals workflow. Show real Sales Order drafts as drafts to submit; sample approval cards are
-// disabled and only appear with the `inbox` preview flag. `?state=` previews states for design review.
+// Sales Order drafts the user can submit (approvals are on their own page, Home › Approvals). `?state=` previews states for design review.
 const route = useRoute();
 const preview = computed(() => route.query.state as ScreenState | undefined);
 
@@ -29,10 +25,7 @@ onMounted(() => void drafts.reload());
 
 const selected = ref<Set<string>>(new Set());
 
-const items = computed<InboxItem[]>(() => [
-	...(flags.inbox ? inCurrency(SAMPLE_ITEMS) : []),
-	...(drafts.data.value ?? []),
-]);
+const items = computed<InboxItem[]>(() => [...(drafts.data.value ?? [])]);
 const pageState = computed<"default" | "loading" | "empty" | "denied">(() => {
 	if (preview.value === "empty" || preview.value === "loading") return preview.value;
 	if (drafts.state.value === "loading") return "loading";
@@ -77,19 +70,12 @@ const selectable = (item: InboxItem) => canSubmit(item);
 <template>
 	<InboxPage
 		title="Drafts to submit"
-		:count="pageState === 'default' && !flags.inbox ? items.length : undefined"
-		:status-line="
-			pageState !== 'default'
-				? undefined
-				: flags.inbox
-					? 'Sample approval cards are read-only.'
-					: 'Oldest first'
-		"
+		:count="pageState === 'default' ? items.length : undefined"
+		:status-line="pageState === 'default' ? 'Oldest first. Approvals are under Home › Approvals.' : undefined"
 		:state="pageState"
 	>
 		<template #actions>
-			<MButton variant="secondary" disabled>Delegation</MButton>
-			<MButton variant="secondary" disabled>Filters</MButton>
+			<MButton variant="secondary" to="/app/home/workflow-approvals">Approvals</MButton>
 			<MButton variant="primary" :disabled="selected.size === 0" @click="submitSelected"
 				>Submit selected ({{ selected.size }})</MButton
 			>
@@ -142,9 +128,6 @@ const selectable = (item: InboxItem) => canSubmit(item);
 						<MButton v-if="item.openTo" variant="tertiary" :to="item.openTo">{{ item.openLabel }}</MButton>
 					</template>
 				</MInboxCard>
-			</div>
-			<div v-if="flags.inbox" class="flex w-side shrink-0 flex-col gap-4">
-				<MCard title="Your authority"><MKeyValue :items="inCurrency(SAMPLE_AUTHORITY)" /></MCard>
 			</div>
 		</div>
 		<MBulkActionBar :count="selected.size" noun="selected" @clear="selected = new Set()" />

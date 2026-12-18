@@ -11,10 +11,15 @@ import {
 	DEPRECIATION_METHODS,
 	MAINTENANCE_PERIODICITIES,
 	MASTER_DOCTYPES,
+	documentPayloadSchemas,
 	type MasterDoctype,
 	type Resource,
 } from "../../shared";
 import { countries } from "../../data/countries";
+import { FIELD_TYPES } from "../../shared/customization";
+import { RESOURCES } from "../../shared/permissions";
+import { WORKFLOW_DOCSTATUSES, WORKFLOW_OPERATORS, WORKFLOW_STATE_STYLES } from "../../shared/workflow";
+import { NOTIFICATION_CHANNELS, NOTIFICATION_EVENTS } from "../../shared/notifications";
 import type { MasterOption } from "./masters.api";
 
 // How each setup master looks on the desk: list columns, filters, and the form's fields in sections. The API holds
@@ -1493,7 +1498,13 @@ const DEFINITIONS: Omit<MasterDefinition, "path" | "resource">[] = [
 						required: true,
 						default: "Monthly",
 					},
-					{ key: "startDate", label: "Start Date", type: "date", required: true },
+					{
+						key: "startDate",
+						label: "Start Date",
+						type: "date",
+						required: true,
+						default: () => new Date().toLocaleDateString("en-CA"),
+					},
 					{ key: "endDate", label: "End Date", type: "date" },
 					{ key: "assignToId", label: "Assign To", type: "link", link: "User", required: true },
 					{ key: "nextDueDate", label: "Next Due Date", type: "date" },
@@ -1852,6 +1863,292 @@ const DEFINITIONS: Omit<MasterDefinition, "path" | "resource">[] = [
 			{ key: "description", label: "Description", type: "text" },
 		],
 	},
+	{
+		doctype: "Custom Field",
+		label: "Custom Field",
+		icon: "lucide-text-cursor-input",
+		description:
+			"A field added to a standard form. Its values are saved with each record; Link fields hold the linked record's id.",
+		columns: [
+			{ key: "doctype", label: "Document Type" },
+			{ key: "label", label: "Label" },
+			{ key: "fieldtype", label: "Type" },
+			{ key: "reqd", label: "Mandatory" },
+		],
+		filters: [
+			{ key: "doctype", label: "Document Type" },
+			{ key: "fieldtype", label: "Type" },
+		],
+		fields: [
+			{
+				key: "doctype",
+				label: "Document Type",
+				type: "select",
+				options: [
+					...Object.entries(MASTER_DOCTYPES)
+						.filter(([, meta]) => meta.resource !== "core")
+						.map(([doctype]) => doctype),
+					...Object.keys(documentPayloadSchemas),
+				].sort(),
+				required: true,
+				createOnly: true,
+			},
+			{ key: "label", label: "Label", type: "data", required: true },
+			{ key: "fieldname", label: "Fieldname (empty: from the label)", type: "data", createOnly: true },
+			{
+				key: "fieldtype",
+				label: "Type",
+				type: "select",
+				options: FIELD_TYPES.filter((type) => type !== "Table"),
+				required: true,
+				default: "Data",
+			},
+			{ key: "options", label: "Options (Select: one per line; Link: the doctype)", type: "text" },
+			{ key: "insertAfter", label: "Insert After (a field's key)", type: "data" },
+			{ key: "default", label: "Default", type: "data" },
+			{ key: "description", label: "Description", type: "data" },
+			{ key: "reqd", label: "Mandatory", type: "check", section: "Properties" },
+			{ key: "hidden", label: "Hidden", type: "check", section: "Properties" },
+			{ key: "readOnly", label: "Read Only", type: "check", section: "Properties" },
+			{ key: "inListView", label: "In List View", type: "check", section: "Properties" },
+			{ key: "idx", label: "Order", type: "int", section: "Properties", default: "0" },
+		],
+	},
+	{
+		doctype: "Workflow",
+		label: "Workflow",
+		icon: "lucide-workflow",
+		description:
+			"The states a document moves through and who may move it. One workflow per document type is active.",
+		nameField: "workflowName",
+		columns: [
+			{ key: "name", label: "Workflow" },
+			{ key: "documentType", label: "Document Type" },
+			{ key: "isActive", label: "Active" },
+		],
+		filters: [
+			{ key: "name", label: "Workflow" },
+			{ key: "documentType", label: "Document Type" },
+		],
+		fields: [
+			{ key: "workflowName", label: "Workflow Name", type: "data", required: true },
+			{
+				key: "documentType",
+				label: "Document Type",
+				type: "select",
+				options: Object.keys(documentPayloadSchemas).sort(),
+				required: true,
+			},
+			{ key: "isActive", label: "Is Active", type: "check" },
+			{ key: "sendEmailAlert", label: "Send Email Alert", type: "check" },
+			{
+				key: "states",
+				label: "States",
+				type: "table",
+				section: "States",
+				columns: [
+					{ key: "stateId", label: "State", type: "link", link: "Workflow State", required: true },
+					{
+						key: "docStatus",
+						label: "Doc Status (0 Draft, 1 Submitted, 2 Cancelled)",
+						type: "select",
+						options: WORKFLOW_DOCSTATUSES.map(String),
+						default: "0",
+						required: true,
+					},
+					{
+						key: "allowEditRoleId",
+						label: "Only Allow Edit For",
+						type: "link",
+						link: "Role",
+						required: true,
+					},
+					{ key: "sendEmail", label: "Send Email On State", type: "check", default: true },
+					{ key: "message", label: "Message", type: "data" },
+				],
+			},
+			{
+				key: "transitions",
+				label: "Transitions",
+				type: "table",
+				section: "Transition Rules",
+				columns: [
+					{ key: "stateId", label: "State", type: "link", link: "Workflow State", required: true },
+					{ key: "actionId", label: "Action", type: "link", link: "Workflow Action", required: true },
+					{ key: "nextStateId", label: "Next State", type: "link", link: "Workflow State", required: true },
+					{ key: "allowedRoleId", label: "Allowed", type: "link", link: "Role", required: true },
+					{ key: "allowSelfApproval", label: "Allow Self Approval", type: "check", default: true },
+					{ key: "conditionField", label: "Condition Field", type: "data" },
+					{ key: "conditionOperator", label: "Operator", type: "select", options: WORKFLOW_OPERATORS },
+					{ key: "conditionValue", label: "Value", type: "data" },
+				],
+			},
+		],
+	},
+	{
+		doctype: "Workflow State",
+		label: "Workflow State",
+		icon: "lucide-circle-dot",
+		description: "A state a document can be in under a workflow, such as Pending Approval.",
+		nameField: "workflowStateName",
+		columns: [
+			{ key: "name", label: "State" },
+			{ key: "style", label: "Style" },
+		],
+		filters: [{ key: "name", label: "State" }],
+		fields: [
+			{ key: "workflowStateName", label: "State", type: "data", required: true },
+			{ key: "style", label: "Style", type: "select", options: WORKFLOW_STATE_STYLES },
+		],
+	},
+	{
+		doctype: "Workflow Action",
+		label: "Workflow Action",
+		icon: "lucide-mouse-pointer-click",
+		description: "An action that moves a document between workflow states, such as Approve.",
+		nameField: "workflowActionName",
+		columns: [{ key: "name", label: "Action" }],
+		filters: [{ key: "name", label: "Action" }],
+		fields: [{ key: "workflowActionName", label: "Action", type: "data", required: true }],
+	},
+	{
+		doctype: "Notification",
+		label: "Notification",
+		icon: "lucide-bell-ring",
+		description:
+			"An email or bell alert when a record is created, saved, submitted, cancelled, changes a field, or nears a date. Subject and message take {{ doc.field }}.",
+		nameField: "notificationName",
+		columns: [
+			{ key: "name", label: "Notification" },
+			{ key: "documentType", label: "Document Type" },
+			{ key: "event", label: "Event" },
+			{ key: "channel", label: "Channel" },
+			{ key: "enabled", label: "Enabled" },
+		],
+		filters: [
+			{ key: "documentType", label: "Document Type" },
+			{ key: "event", label: "Event" },
+		],
+		fields: [
+			{ key: "notificationName", label: "Name", type: "data", required: true },
+			{
+				key: "documentType",
+				label: "Document Type",
+				type: "select",
+				options: [
+					...Object.entries(MASTER_DOCTYPES)
+						.filter(([, meta]) => meta.resource !== "core")
+						.map(([doctype]) => doctype),
+					...Object.keys(documentPayloadSchemas),
+				].sort(),
+				required: true,
+			},
+			{ key: "event", label: "Send Alert On", type: "select", options: NOTIFICATION_EVENTS, required: true },
+			{ key: "channel", label: "Channel", type: "select", options: NOTIFICATION_CHANNELS, default: "Email" },
+			{ key: "enabled", label: "Enabled", type: "check", default: true },
+			{ key: "valueChanged", label: "Value Changed (field, for Value Change)", type: "data" },
+			{ key: "dateField", label: "Date Field (for Days Before / After)", type: "data" },
+			{ key: "days", label: "Days Before or After", type: "int" },
+			{ key: "conditionField", label: "Condition Field", type: "data", section: "Condition" },
+			{ key: "conditionOperator", label: "Operator", type: "select", options: WORKFLOW_OPERATORS },
+			{ key: "conditionValue", label: "Value", type: "data" },
+			{ key: "subject", label: "Subject", type: "data", required: true, section: "Message" },
+			{ key: "message", label: "Message", type: "text" },
+			{
+				key: "recipients",
+				label: "Recipients",
+				type: "table",
+				section: "Recipients",
+				columns: [
+					{ key: "receiverByField", label: "Document Field (owner, or a user / email field)", type: "data" },
+					{ key: "receiverByRoleId", label: "Role", type: "link", link: "Role" },
+					{ key: "email", label: "Email", type: "data" },
+				],
+			},
+		],
+	},
+	{
+		doctype: "Custom DocType",
+		label: "Custom DocType",
+		icon: "lucide-file-cog",
+		description:
+			"A document type of your own: its fields, whether it is submitted, and who may use it (its module). Its records are under Custom documents.",
+		nameField: "docTypeName",
+		columns: [
+			{ key: "name", label: "Name" },
+			{ key: "module", label: "Module" },
+			{ key: "isSubmittable", label: "Is Submittable" },
+			{ key: "isChildTable", label: "Is Child Table" },
+		],
+		fields: [
+			{ key: "docTypeName", label: "Name", type: "data", required: true, createOnly: true },
+			{
+				key: "module",
+				label: "Module",
+				type: "select",
+				options: RESOURCES.filter((resource) => resource !== "core"),
+				required: true,
+				default: "setup",
+			},
+			{ key: "namingSeries", label: "Naming Series (such as BOOK)", type: "data" },
+			{ key: "isSubmittable", label: "Is Submittable", type: "check" },
+			{ key: "isChildTable", label: "Is Child Table", type: "check" },
+			{ key: "description", label: "Description", type: "text" },
+			{
+				key: "fields",
+				label: "Fields",
+				type: "table",
+				section: "Fields",
+				columns: [
+					{ key: "label", label: "Label", type: "data", required: true },
+					{ key: "fieldname", label: "Fieldname", type: "data" },
+					{ key: "fieldtype", label: "Type", type: "select", options: [...FIELD_TYPES], default: "Data" },
+					{ key: "options", label: "Options", type: "text" },
+					{ key: "reqd", label: "Mandatory", type: "check" },
+					{ key: "inListView", label: "In List View", type: "check" },
+					{ key: "default", label: "Default", type: "data" },
+				],
+			},
+		],
+	},
+	{
+		doctype: "User Permission",
+		label: "User Permission",
+		icon: "lucide-user-lock",
+		description:
+			"A record a user may work with. A user with user permissions on a doctype sees and uses only those records, and the documents that link to them.",
+		titleField: "value",
+		columns: [
+			{ key: "user", label: "User" },
+			{ key: "allow", label: "Allow" },
+			{ key: "value", label: "For Value" },
+			{ key: "applicableFor", label: "Applicable For" },
+			{ key: "isDefault", label: "Is Default" },
+		],
+		filters: [
+			{ key: "allow", label: "Allow" },
+			{ key: "applicableFor", label: "Applicable For" },
+		],
+		fields: [
+			{ key: "userId", label: "User", type: "link", link: "User", required: true },
+			{
+				key: "allow",
+				label: "Allow",
+				type: "select",
+				options: Object.keys(MASTER_DOCTYPES).sort(),
+				required: true,
+			},
+			{ key: "forValue", label: "For Value", type: "link", linkBy: "allow", required: true },
+			{ key: "isDefault", label: "Is Default", type: "check" },
+			{
+				key: "applicableFor",
+				label: "Applicable For (empty: every doctype)",
+				type: "select",
+				options: [...Object.keys(MASTER_DOCTYPES), ...Object.keys(documentPayloadSchemas)].sort(),
+			},
+			{ key: "hideDescendants", label: "Hide Descendants", type: "check" },
+		],
+	},
 ];
 
 export const MASTERS: MasterDefinition[] = DEFINITIONS.map((definition) => ({
@@ -1867,13 +2164,35 @@ export function blank(fields: Field[]): Record<string, unknown> {
 	const row: Record<string, unknown> = {};
 	for (const field of fields) {
 		if (field.readOnly) continue;
-		row[field.key] = field.default ?? (field.type === "check" ? false : field.type === "table" ? [] : "");
+		// A default may be worked out when the row is made (a date that starts as today).
+		const value = typeof field.default === "function" ? (field.default as () => unknown)() : field.default;
+		row[field.key] = value ?? (field.type === "check" ? false : field.type === "table" ? [] : "");
 	}
 	return row;
 }
 
 // The body the API expects: blanks become null, the table lines are cleaned the same way, read-only fields are left
 // out, and fields that only apply to a new row are dropped when editing.
+// Required fields left blank, table rows included ("tasks.0.startDate"), so the form can say so before saving.
+export function missingRequired(
+	fields: Field[],
+	values: Record<string, unknown>,
+	prefix = "",
+): { field: string; message: string }[] {
+	const empty = (value: unknown) => value === "" || value === null || value === undefined;
+	return fields.flatMap((field) => {
+		if (field.readOnly) return [];
+		const value = values[field.key];
+		if (field.type === "table")
+			return ((value as Record<string, unknown>[] | undefined) ?? []).flatMap((line, index) =>
+				missingRequired(field.columns ?? [], line, `${prefix}${field.key}.${index}.`),
+			);
+		return field.required && empty(value)
+			? [{ field: `${prefix}${field.key}`, message: "This field is required" }]
+			: [];
+	});
+}
+
 export function toBody(
 	fields: Field[],
 	values: Record<string, unknown>,

@@ -33,7 +33,7 @@ describe("application record routes", () => {
 		["Item", "item", "/app/stock/items/:id"],
 		["Job Card", "job-card", "/app/production/job-card-details/:name"],
 		["Journal Entry", "journal", "/app/finance/journals/:name"],
-		["Landed Cost Voucher", "landed-cost", "/app/buying/landed-costs/:name"],
+		["Landed Cost Voucher", "landed-cost", "/app/stock/landed-costs/:name"],
 		["Location", "location", "/app/assets/locations/:id"],
 		["Material Request", "MAT-MR-0001", "/app/buying/request-details/:name"],
 		["Packing Slip", "MAT-PAC-0001", "/app/stock/slips/:name"],

@@ -1,7 +1,6 @@
 import { pageDocuments, submitDocument, type DocumentRow } from "../../modules/documents/documents.api";
 
-// The API has no approvals/workflow inbox. Real items here are Sales Order drafts the user can submit; other design
-// cards are read-only samples behind the `inbox` flag.
+// Sales Order drafts the user can submit. Workflow approvals have their own page (WorkflowApprovals).
 export interface InboxItem {
 	id: string;
 	kind: string;
@@ -48,44 +47,3 @@ export function submitDraft(item: InboxItem) {
 	if (!item.real) throw new Error("Only a real draft can be submitted.");
 	return submitDocument(item.real.doctype, item.real.name);
 }
-
-// The design's sample items (Figma 20:5), shown only with the `inbox` flag.
-export const SAMPLE_ITEMS: InboxItem[] = [
-	{
-		id: "sample-mr-412",
-		kind: "Purchase request",
-		reference: "MR-2026-00412",
-		amount: "CA$5,650.00",
-		title: "120 bags Portland cement for Vaughan site",
-		meta: "Aisha · 7 Dec 2026, 08:14 · waiting 1 day",
-		budget: "Budget left after this: CA$14,350.00 of CA$20,000.00",
-		flag: { tone: "warning", label: "Needed 9 Dec 2026" },
-		openLabel: "Open request",
-	},
-	{
-		id: "sample-po-143",
-		kind: "Purchase order",
-		reference: "PO-2026-00143",
-		amount: "CA$31,500.00",
-		title: "Excavator rental, 3 weeks — Vaughan site",
-		meta: "Sophie · 9 Dec 2026, 11:20",
-		flag: { tone: "danger", label: "Over your limit (CA$25,000)" },
-		openLabel: "Open order",
-	},
-	{
-		id: "sample-time-week",
-		kind: "Time",
-		reference: "Week of 7 Dec 2026",
-		amount: "38 h",
-		title: "Site crew time, Vaughan townhomes (6 people)",
-		meta: "Olivia · 9 Dec 2026, 07:30 · delegated from Olivia",
-		openLabel: "Open time",
-	},
-];
-
-export const SAMPLE_AUTHORITY = [
-	{ label: "Purchase requests", value: "up to CA$25,000.00" },
-	{ label: "Purchase orders", value: "up to CA$25,000.00" },
-	{ label: "Time", value: "Vaughan projects" },
-	{ label: "Delegated to you", value: "Olivia, 8–12 Dec 2026" },
-];

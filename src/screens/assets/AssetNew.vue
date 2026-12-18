@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
+import CustomFieldsCard from "../../components/ui/CustomFieldsCard.vue";
+import { useCustomFields } from "../../modules/customization/useCustomFields";
 import { useRoute, useRouter } from "vue-router";
 import JobPage from "../../layouts/JobPage.vue";
 import NextStepBar from "../../layouts/NextStepBar.vue";
@@ -82,12 +84,15 @@ const start = useAction(async () => {
 	await router.replace({ query: { asset: made.name } });
 });
 
+// Custom fields (Customize Form): shown in their own card, saved as the body's custom.
+const custom = useCustomFields("Asset");
 const register = useAction(async () => {
 	const doc = draft.data.value!;
 	const keys = Object.keys(assetSchema.shape);
 	const body = Object.fromEntries(Object.entries(doc.payload ?? {}).filter(([k]) => keys.includes(k)));
 	await saveDraft("Asset", doc.name, {
 		...body,
+		custom: custom.body(),
 		assetName: form.value.assetName,
 		assetCategoryId: form.value.assetCategoryId,
 		locationId: form.value.locationId,
@@ -259,5 +264,6 @@ const chain = computed<ChainNode[] | undefined>(() =>
 				</p>
 			</MMoreDetails>
 		</MCard>
+		<CustomFieldsCard :state="custom" />
 	</JobPage>
 </template>

@@ -10,6 +10,8 @@ import AppAttachments from "../../components/ui/AppAttachments.vue";
 import AppAuditLog from "../../components/ui/AppAuditLog.vue";
 import PrintPreview from "../../components/ui/PrintPreview.vue";
 import { submitDocument } from "../../modules/documents/documents.api";
+import CustomFieldsCard from "../../components/ui/CustomFieldsCard.vue";
+import { useCustomFields } from "../../modules/customization/useCustomFields";
 import AppTransactionForm from "../../modules/transactions/AppTransactionForm.vue";
 import { SELLING_FORMS } from "../../modules/selling/selling";
 import { quotationSchema } from "../../shared/selling";
@@ -82,8 +84,14 @@ function validatedBody() {
 	return result.data;
 }
 
+// Custom fields (Customize Form): shown in their own card, saved as the body's custom.
+const custom = useCustomFields("Quotation");
+watch(
+	() => doc.value?.payload,
+	(payload) => custom.load(payload),
+);
 async function persist(body: Record<string, unknown>) {
-	const saved = await saveDoc("Quotation", doc.value?.name ?? null, body);
+	const saved = await saveDoc("Quotation", doc.value?.name ?? null, { ...body, custom: custom.body() });
 	doc.value = saved;
 	draft.value = { ...newQuote(), ...saved.payload };
 	if (route.params.id !== saved.name && route.query.id !== saved.name) {
@@ -163,6 +171,7 @@ const customerItems = computed(() => [
 			:disabled="!editable"
 			:field-errors="fieldErrors"
 		/>
+		<CustomFieldsCard :state="custom" :disabled="!editable" />
 		<template v-if="doc">
 			<MCard title="Print"><PrintPreview doctype="Quotation" :name="doc.name" /></MCard>
 			<MCard><AppAttachments doctype="Quotation" :doc-name="doc.name" /></MCard>

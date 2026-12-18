@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
+import CustomFieldsCard from "../../components/ui/CustomFieldsCard.vue";
+import { useCustomFields } from "../../modules/customization/useCustomFields";
 import JobPage from "../../layouts/JobPage.vue";
 import NextStepBar from "../../layouts/NextStepBar.vue";
 import { MButton, MCard, MField, MInput, MLinesTable, MLinkField, MStatusChip } from "../../components/morep";
@@ -119,8 +121,9 @@ async function run(send: boolean) {
 			};
 			return;
 		}
+		const customBody = custom.body();
 		const doc = await createDocument("Stock Entry");
-		await saveDraft("Stock Entry", doc.name, body);
+		await saveDraft("Stock Entry", doc.name, { ...body, custom: customBody });
 		if (send) {
 			await submitDocument("Stock Entry", doc.name);
 			moved.value = doc.name;
@@ -139,6 +142,8 @@ async function run(send: boolean) {
 const chain = computed<ChainNode[]>(() => [
 	{ job: "Move stock", number: moved.value ?? saved.value, state: moved.value ? "done" : "current" },
 ]);
+// Custom fields (Customize Form): shown in their own card, saved as the body's custom.
+const custom = useCustomFields("Stock Entry");
 </script>
 
 <template>
@@ -237,5 +242,6 @@ const chain = computed<ChainNode[]>(() => [
 				</template>
 			</MLinesTable>
 		</MCard>
+		<CustomFieldsCard :state="custom" />
 	</JobPage>
 </template>

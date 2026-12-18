@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, reactive, ref } from "vue";
+import CustomFieldsCard from "../../components/ui/CustomFieldsCard.vue";
+import { useCustomFields } from "../../modules/customization/useCustomFields";
 import { z } from "zod";
 import JobPage from "../../layouts/JobPage.vue";
 import NextStepBar from "../../layouts/NextStepBar.vue";
@@ -54,6 +56,8 @@ const today = new Date().toISOString().slice(0, 10);
 const localError = ref<Failure | null>(null);
 const localFields = ref<Record<string, string>>({});
 
+// Custom fields (Customize Form): shown in their own card, saved as the body's custom.
+const custom = useCustomFields("Expense Claim");
 const send = useAction(async () => {
 	localError.value = null;
 	localFields.value = {};
@@ -96,6 +100,7 @@ const send = useAction(async () => {
 		hst: form.hst,
 		projectId: form.projectId || null,
 		date: today,
+		custom: custom.body(),
 	};
 	if (!navigator.onLine) {
 		localStorage.setItem(QUEUE, JSON.stringify([...readQueue(), expense]));
@@ -199,6 +204,7 @@ const currency = computed(() => company.value?.currency ?? "CAD");
 				/>
 			</MField>
 		</MCard>
+		<CustomFieldsCard :state="custom" :disabled="!!sentName" />
 
 		<template #footer>
 			<MButton v-if="!sentName" variant="primary" class="w-full" :disabled="!canSend" @click="onSend">{{

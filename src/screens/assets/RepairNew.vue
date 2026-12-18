@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
+import CustomFieldsCard from "../../components/ui/CustomFieldsCard.vue";
+import { useCustomFields } from "../../modules/customization/useCustomFields";
 import { useRoute, useRouter } from "vue-router";
 import JobPage from "../../layouts/JobPage.vue";
 import NextStepBar from "../../layouts/NextStepBar.vue";
@@ -47,10 +49,13 @@ watch(
 	{ immediate: true },
 );
 
+// Custom fields (Customize Form): shown in their own card, saved as the body's custom.
+const custom = useCustomFields("Asset Repair");
 const log = useAction(async () => {
 	const f = form.value;
 	const hasPart = f.part.itemId && f.part.warehouseId;
 	const row = await logRepair({
+		custom: custom.body(),
 		assetId: f.assetId,
 		failureDate: f.failureDate,
 		description: f.description,
@@ -200,5 +205,6 @@ const details = computed(() => {
 				/>
 			</div>
 		</MCard>
+		<CustomFieldsCard :state="custom" />
 	</JobPage>
 </template>

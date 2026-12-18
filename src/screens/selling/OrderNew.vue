@@ -10,8 +10,16 @@ import MTimeline from "../../components/morep/MTimeline.vue";
 import AppAttachments from "../../components/ui/AppAttachments.vue";
 import AppAuditLog from "../../components/ui/AppAuditLog.vue";
 import PrintPreview from "../../components/ui/PrintPreview.vue";
-import { can } from "../../modules/access/access";
-import { documentAction, submitDocument } from "../../modules/documents/documents.api";
+import {
+	getWorkflow,
+	requestWorkflowApproval,
+	submitDocument,
+	type DocumentRow,
+	type WorkflowInfo,
+} from "../../modules/documents/documents.api";
+import WorkflowButtons from "../../components/ui/WorkflowButtons.vue";
+import CustomFieldsCard from "../../components/ui/CustomFieldsCard.vue";
+import { useCustomFields } from "../../modules/customization/useCustomFields";
 import AppTransactionForm from "../../modules/transactions/AppTransactionForm.vue";
 import { SELLING_FORMS } from "../../modules/selling/selling";
 import { salesOrderSchema } from "../../shared/selling";
@@ -100,12 +108,18 @@ function validatedBody() {
 }
 
 async function persist(body: Record<string, unknown>) {
-	const saved = await saveDoc("Sales Order", doc.value?.name ?? null, body);
+	const saved = await saveDoc("Sales Order", doc.value?.name ?? null, { ...body, custom: custom.body() });
 	doc.value = saved;
 	draft.value = { ...newOrder(), ...saved.payload };
 	if (route.query.id !== saved.name) await router.replace({ query: { id: saved.name } });
 	return saved;
 }
+// Custom fields (Customize Form): shown in their own card, saved as the body's custom.
+const custom = useCustomFields("Sales Order");
+watch(
+	() => doc.value?.payload,
+	(payload) => custom.load(payload),
+);
 const save = useAction(async () => {
 	const body = validatedBody();
 	if (body) await persist(body);
@@ -121,18 +135,32 @@ const askApproval = useAction(async () => {
 	const body = validatedBody();
 	if (!body) return;
 	const saved = await persist(body);
-	await documentAction("Sales Order", saved.name, "request-approval");
+	await requestWorkflowApproval("Sales Order", saved.name);
 	doc.value = await loadDoc("Sales Order", saved.name);
 	draft.value = { ...newOrder(), ...doc.value.payload };
+	workflow.value = await getWorkflow("Sales Order", saved.name).catch(() => null);
 });
-const approve = useAction(async () => {
-	if (!doc.value) return;
-	await documentAction("Sales Order", doc.value.name, "approve");
-	await router.push(`/app/sales/orders/${encodeURIComponent(doc.value.name)}`);
-});
+// Approval runs on the workflow engine: past its first state the order waits, and its actions are the buttons.
+const workflow = ref<WorkflowInfo | null>(null);
+const flowState = computed(() => workflow.value?.state?.name);
+watch(
+	() => doc.value?.name,
+	async (name) => {
+		workflow.value = name ? await getWorkflow("Sales Order", name).catch(() => null) : null;
+	},
+);
+async function stepped(_action: string, after: DocumentRow) {
+	if (after.docstatus === 1) return router.push(`/app/sales/orders/${encodeURIComponent(after.name)}`);
+	doc.value = await loadDoc("Sales Order", after.name);
+	draft.value = { ...newOrder(), ...doc.value.payload };
+}
 
-const pending = computed(() => doc.value?.payload.approvalState === "Pending Approval");
-const actions = [save, confirm, askApproval, approve];
+const pending = computed(
+	() =>
+		doc.value?.payload.approvalState === "Pending Approval" ||
+		(Boolean(flowState.value) && flowState.value !== "Draft"),
+);
+const actions = [save, confirm, askApproval];
 const fieldErrors = computed(() =>
 	Object.fromEntries([
 		...actions.flatMap((action) =>
@@ -151,9 +179,7 @@ const state = computed(() => {
 	return "default" as const;
 });
 
-const status = computed(() =>
-	chipFor(doc.value?.payload.approvalState === "Pending Approval" ? "Pending Approval" : "Draft"),
-);
+const status = computed(() => chipFor(pending.value ? (flowState.value ?? "Pending Approval") : "Draft"));
 const title = computed(() =>
 	customerName.value ? `Sales order for ${customerName.value}` : "New sales order",
 );
@@ -195,14 +221,21 @@ const route_steps = computed(() => [
 		<template #status><MStatusChip :tone="status.tone" :label="status.label" /></template>
 		<template #actions>
 			<MButton :loading="save.pending.value" @click="save.run()">Save for later</MButton>
+			<WorkflowButtons
+				v-if="doc && pending"
+				doctype="Sales Order"
+				:name="doc.name"
+				@loaded="workflow = $event"
+				@done="stepped"
+			/>
 			<MButton
-				v-if="pending && can('selling', 'approve')"
+				v-else-if="workflow?.submitByWorkflow"
 				variant="primary"
-				:loading="approve.pending.value"
-				@click="approve.run()"
-				>Approve order</MButton
+				:loading="askApproval.pending.value"
+				@click="askApproval.run()"
+				>Ask for approval</MButton
 			>
-			<MButton v-else-if="!pending" variant="primary" :loading="confirm.pending.value" @click="confirm.run()"
+			<MButton v-else variant="primary" :loading="confirm.pending.value" @click="confirm.run()"
 				>Confirm order</MButton
 			>
 		</template>
@@ -216,6 +249,7 @@ const route_steps = computed(() => [
 			:disabled="pending"
 			:field-errors="fieldErrors"
 		/>
+		<CustomFieldsCard :state="custom" :disabled="pending" />
 		<template v-if="doc">
 			<MCard title="Print"><PrintPreview doctype="Sales Order" :name="doc.name" /></MCard>
 			<MCard><AppAttachments doctype="Sales Order" :doc-name="doc.name" /></MCard>

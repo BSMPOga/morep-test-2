@@ -8,27 +8,24 @@ import { formatDate } from "../../shared/format";
 import { can } from "../../modules/access/access";
 import { useLoad } from "../../layouts/states";
 import { openLogs, type OpenLog } from "./assets.api";
-import { isoToday, logStatusView, weekOf } from "./assets";
+import { logStatusView } from "./assets";
 
-// MNT.1.1 Plan maintenance: the open maintenance tasks that are overdue or due this week, who does them, and a
-// one-click start on the next one.
+// MNT.1.1 Plan maintenance: every task of every maintenance plan, whatever its date (overdue first), who does it,
+// and a one-click start on the next one. Each row opens "Record a maintenance visit".
 const router = useRouter();
-const week = weekOf(isoToday());
 const logs = useLoad(openLogs);
 onMounted(() => void logs.reload());
 
 type Line = Record<string, unknown> & OpenLog & { dueText: string };
 const rows = computed<Line[]>(() =>
-	(logs.data.value ?? [])
-		.filter((l) => l.due <= week.end)
-		.map((l): Line => ({ ...l, dueText: formatDate(l.due) })),
+	(logs.data.value ?? []).map((l): Line => ({ ...l, dueText: formatDate(l.due) })),
 );
 const overdue = computed(() => rows.value.filter((l) => l.status === "Overdue").length);
 const next = computed(() => rows.value[0]);
 const startLabel = computed(() =>
 	next.value ? `Start ${next.value.assetName} ${next.value.task}`.trim() : "",
 );
-const visit = (name: string) => `/app/assets/maintenance/visits/new?log=${encodeURIComponent(name)}`;
+const visit = (key: string) => `/app/assets/maintenance/visits/new?task=${encodeURIComponent(key)}`;
 
 const columns: TableColumn<Line>[] = [
 	{ key: "dueText", label: "Due", width: "w-36" },
@@ -41,26 +38,26 @@ const columns: TableColumn<Line>[] = [
 
 <template>
 	<ListPage
-		title="Maintenance this week"
+		title="Maintenance"
 		noun="maintenance tasks"
 		:columns="columns"
 		:rows="rows"
 		:state="logs.state.value"
 		:failure="logs.failure.value"
-		empty-title="Nothing to maintain this week"
-		empty-reason="Overdue tasks and tasks due before the end of the week show here."
-		row-key="name"
+		empty-title="No maintenance planned"
+		empty-reason="Add a maintenance plan for an asset; each of its tasks shows here."
+		row-key="key"
 		@retry="logs.reload()"
-		@row-click="(r: Line) => router.push(visit(r.name))"
+		@row-click="(r: Line) => router.push(visit(r.key))"
 	>
 		<template #actions>
-			<MButton v-if="next && can('assets', 'submit')" variant="primary" :to="visit(next.name)">{{
+			<MButton v-if="can('assets', 'create')" to="/app/assets/maintenance-plans/new">New plan</MButton>
+			<MButton v-if="next && can('assets', 'submit')" variant="primary" :to="visit(next.key)">{{
 				startLabel
 			}}</MButton>
 		</template>
 		<template v-if="logs.state.value !== 'denied'" #filters>
 			<MStatusChip v-if="overdue" tone="warning" :label="`${overdue} overdue`" />
-			<p class="text-label text-muted">Week of {{ formatDate(week.start) }}</p>
 		</template>
 		<template #cell-status="{ row }">
 			<MStatusChip :tone="logStatusView(row.status).tone" :label="logStatusView(row.status).label" />

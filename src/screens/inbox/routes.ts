@@ -7,4 +7,9 @@ export const routes: RouteRecordRaw[] = [
 		component: () => import("./InboxApprovals.vue"),
 		meta: { title: "Drafts to submit" },
 	},
+	{
+		path: "home/workflow-approvals",
+		component: () => import("./WorkflowApprovals.vue"),
+		meta: { title: "Approvals" },
+	},
 ];

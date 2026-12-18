@@ -8,7 +8,7 @@ import {
 	submitDocument,
 	type DocumentRow,
 } from "../../modules/documents/documents.api";
-import { getMaster, optionsByIds } from "../../modules/masters/masters.api";
+import { getMaster, optionsByIds, pageMasters } from "../../modules/masters/masters.api";
 
 // Asset list rows carry the computed fields the register shows.
 export interface AssetRow extends DocumentRow {
@@ -57,8 +57,12 @@ export interface MaintenanceTask {
 	assignToId: string | null;
 	nextDueDate: string | null;
 }
+// One task of a maintenance plan still to do: its open log when the API has opened one (`name`), else none yet.
 export interface OpenLog {
+	key: string;
 	name: string;
+	planId: string;
+	taskId: string;
 	assetName: string;
 	due: string;
 	status: string;
@@ -66,38 +70,76 @@ export interface OpenLog {
 	who: string;
 }
 
-// Maintenance logs still to do (drafts), with the task and who it is assigned to, from the asset's plan.
+// Every task of every maintenance plan, whatever its date, each with its open (draft) log when there is one. A task
+// with no log yet still shows: recording the visit opens its log. Cancelled tasks and ended ones are left out.
 export async function openLogs(): Promise<OpenLog[]> {
-	const page = await pageDocuments("Asset Maintenance Log", { limit: 200 });
-	const drafts = (page.rows as LogRow[]).filter((r) => r.docstatus === 0);
-	const full = await Promise.all(drafts.map((r) => getDocument(r.doctype, r.name)));
-	const plans = [...new Set(full.map((d) => String(d.payload?.assetMaintenanceId ?? "")).filter(Boolean))];
-	const planTasks = new Map<string, MaintenanceTask[]>();
-	await Promise.all(
-		plans.map(async (id) => {
-			const plan = await getMaster("Asset Maintenance", id).catch(() => null);
-			planTasks.set(id, (plan?.tasks as MaintenanceTask[] | undefined) ?? []);
-		}),
+	const [planPage, logPage] = await Promise.all([
+		pageMasters("Asset Maintenance", { limit: 200 }),
+		pageDocuments("Asset Maintenance Log", { limit: 200 }),
+	]);
+	const plans = (
+		await Promise.all(planPage.rows.map((row) => getMaster("Asset Maintenance", row.id).catch(() => null)))
+	).filter((plan) => plan !== null);
+	const drafts = (logPage.rows as LogRow[]).filter((r) => r.docstatus === 0);
+	const logs = await Promise.all(drafts.map((r) => getDocument(r.doctype, r.name).catch(() => null)));
+	const logByTask = new Map<string, { name: string; payload: Record<string, unknown> }>();
+	for (const log of logs)
+		if (log?.payload?.taskId)
+			logByTask.set(String(log.payload.taskId), { name: log.name, payload: log.payload });
+
+	const tasks = plans.flatMap((plan) =>
+		((plan.tasks as (MaintenanceTask & Record<string, unknown>)[] | undefined) ?? []).map((task) => ({
+			plan,
+			task,
+		})),
 	);
-	const users = await optionsByIds(
-		"User",
-		[...planTasks.values()].flat().map((t) => t.assignToId ?? ""),
-	).catch(() => []);
+	const [assets, users] = await Promise.all([
+		optionsByIds(
+			"Asset",
+			plans.map((plan) => String(plan.assetId ?? "")),
+		).catch(() => []),
+		optionsByIds(
+			"User",
+			tasks.map(({ task }) => task.assignToId ?? ""),
+		).catch(() => []),
+	]);
+	const assetName = new Map(assets.map((a) => [a.id, a.name]));
 	const userName = new Map(users.map((u) => [u.id, u.name]));
-	return drafts
-		.map((row, i) => {
-			const payload = full[i]?.payload ?? {};
-			const task = planTasks.get(String(payload.assetMaintenanceId))?.find((t) => t.id === payload.taskId);
+	const today = new Date().toLocaleDateString("en-CA");
+
+	return tasks
+		.filter(
+			({ task }) => task.maintenanceStatus !== "Cancelled" && !(task.endDate && String(task.endDate) < today),
+		)
+		.map(({ plan, task }) => {
+			const log = logByTask.get(task.id);
+			const due = String(log?.payload.dueDate ?? task.nextDueDate ?? task.startDate ?? "");
 			return {
-				name: row.name,
-				assetName: row.assetName ?? "",
-				due: String(payload.dueDate ?? row.date ?? ""),
-				status: String(payload.status ?? row.status),
-				task: task?.maintenanceTask ?? "",
-				who: task?.assignToId ? (userName.get(task.assignToId) ?? "") : "",
+				key: task.id,
+				name: log?.name ?? "",
+				planId: plan.id,
+				taskId: task.id,
+				assetName: assetName.get(String(plan.assetId)) ?? String(plan.name ?? ""),
+				due,
+				status: due && due < today ? "Overdue" : String(log?.payload.maintenanceStatus ?? "Planned"),
+				task: task.maintenanceTask,
+				who: task.assignToId ? (userName.get(task.assignToId) ?? "") : "",
 			};
 		})
 		.sort((a, b) => a.due.localeCompare(b.due));
+}
+
+// Record a visit: complete the task's open log, or open one for it first, then submit it.
+export async function completeTask(task: OpenLog, completionDate: string, actionsPerformed: string) {
+	const name = task.name || (await createDocument("Asset Maintenance Log")).name;
+	await saveDraft("Asset Maintenance Log", name, {
+		assetMaintenanceId: task.planId,
+		taskId: task.taskId,
+		maintenanceStatus: "Completed",
+		completionDate,
+		actionsPerformed,
+	});
+	return submitDocument("Asset Maintenance Log", name);
 }
 
 // ---- Repairs and stops ----
@@ -158,6 +200,8 @@ const repairBody = (payload: Record<string, unknown>) => {
 };
 
 export interface NewRepair {
+	// Custom field values (Customize Form).
+	custom?: Record<string, unknown>;
 	assetId: string;
 	failureDate: string;
 	description: string;

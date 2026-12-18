@@ -146,4 +146,26 @@ export const routes: RouteRecordRaw[] = [
 		component: () => import("../../pages/documents/AppDocumentForm.vue"),
 		meta: count,
 	},
+	{
+		path: "stock/landed-costs",
+		component: () => import("../../pages/documents/AppDocumentList.vue"),
+		meta: {
+			title: "Landed costs",
+			documentLabel: "Landed cost voucher",
+			doctype: "Landed Cost Voucher",
+			listPath: "/app/stock/landed-costs",
+			detailPath: "/app/stock/landed-costs",
+		},
+	},
+	{
+		path: "stock/landed-costs/:name",
+		component: () => import("../../pages/documents/AppDocumentForm.vue"),
+		meta: {
+			title: "Landed cost voucher",
+			documentLabel: "Landed cost voucher",
+			doctype: "Landed Cost Voucher",
+			listPath: "/app/stock/landed-costs",
+			detailPath: "/app/stock/landed-costs",
+		},
+	},
 ];
