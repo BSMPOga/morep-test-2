@@ -114,12 +114,12 @@ function choose(to: string) {
 							><MIcon name="chevron_right" :size="20" class="text-muted" />
 						</button>
 						<button
-							v-if="can('manufacturing', 'create')"
+							v-if="can('assets', 'create')"
 							type="button"
 							class="flex min-h-16 w-full items-center gap-4 rounded-md border border-line bg-surface-0 px-4 text-left text-label text-ink hover:bg-brand-tint"
-							@click="choose('/app/production/stops/new')"
+							@click="choose('/app/assets/maintenance-plans/new')"
 						>
-							<span class="flex-1">Report a stop</span
+							<span class="flex-1">Maintenance request</span
 							><MIcon name="chevron_right" :size="20" class="text-muted" />
 						</button>
 						<button
@@ -148,7 +148,7 @@ function choose(to: string) {
 						</button>
 					</nav>
 					<p
-						v-if="!can('stock', 'create') && !can('manufacturing', 'create') && !can('projects', 'create')"
+						v-if="!can('stock', 'create') && !can('assets', 'create') && !can('projects', 'create')"
 						class="text-caption text-muted"
 					>
 						No new requests are available to your role.

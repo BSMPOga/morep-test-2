@@ -311,6 +311,43 @@ watch(
 	},
 );
 
+// The header's warehouse (Set Warehouse) fills every item row that has none, as ERPNext does; a stock item needs one.
+watch(
+	() => [
+		model.value.setWarehouseId,
+		rows("items")
+			.map((row) => row.warehouseId ?? "")
+			.join("|"),
+	],
+	() => {
+		const warehouse = model.value.setWarehouseId;
+		if (
+			!warehouse ||
+			props.disabled ||
+			!form.value.tables.some((t) => t.key === "items" && t.columns.some((c) => c.key === "warehouseId"))
+		)
+			return;
+		const items = rows("items");
+		if (items.some((row) => !row.warehouseId))
+			update({ items: items.map((row) => (row.warehouseId ? row : { ...row, warehouseId: warehouse })) });
+	},
+);
+
+// A payment through a bank account needs its reference number and date (the API refuses it otherwise).
+const bankInvolved = ref(false);
+watch(
+	() =>
+		props.doctype === "Payment Entry" ? [model.value.paidFromId, model.value.paidToId].map(String) : null,
+	async (ids) => {
+		if (!ids) return;
+		const rows = await Promise.all(
+			ids.filter((id) => id && id !== "undefined").map((id) => getMaster("Account", id).catch(() => null)),
+		);
+		bankInvolved.value = rows.some((row) => row?.accountType === "Bank");
+	},
+	{ immediate: true },
+);
+
 onMounted(() => {
 	previousItems = rows("items").map((line) => line.itemId);
 	if (Object.keys(model.value).length === 0 && !props.disabled) update(form.value.defaults());
@@ -324,13 +361,13 @@ onMounted(() => {
 		:message="`${itemDetailsFailure.message} You can still enter the item details manually.`"
 	/>
 	<MCard v-for="(section, index) in sections" :key="`section-${index}`" :title="section.title">
-		<div class="grid gap-4 md:grid-cols-2">
+		<div :class="doctype === 'Material Request' ? 'grid gap-4 lg:grid-cols-[minmax(20rem,1fr)_10rem_10rem_minmax(14rem,1fr)] lg:items-end' : 'grid gap-4 md:grid-cols-2'">
 			<MField
 				v-for="field in section.fields"
 				:key="field.key"
 				v-slot="f"
 				:label="field.label"
-				:required="field.required"
+				:required="field.required || field.requiredWhen?.(model, { bank: bankInvolved })"
 				:error="errors[field.key]"
 				:disabled="disabled || field.readOnly"
 			>

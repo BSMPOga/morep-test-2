@@ -89,6 +89,17 @@ const inputKind = computed(() => {
 		:disabled="disabled"
 		:described-by="describedBy"
 	/>
+	<div v-else-if="field.type === 'radio'" class="flex flex-wrap gap-x-5 gap-y-2">
+		<label
+			v-for="option in options"
+			:key="option.value"
+			class="flex items-center gap-2 text-body"
+			:class="disabled ? 'cursor-not-allowed text-muted' : 'cursor-pointer text-ink'"
+		>
+			<input :id="option.value === text ? id : undefined" v-model="text" type="radio" :value="option.value" :disabled="disabled" :aria-invalid="invalid || undefined" :aria-describedby="describedBy" />
+			{{ option.label }}
+		</label>
+	</div>
 	<MDateInput
 		v-else-if="field.type === 'date'"
 		:id="id"
