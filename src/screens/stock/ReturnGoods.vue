@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
+import CustomFieldsCard from "../../components/ui/CustomFieldsCard.vue";
+import { useCustomFields } from "../../modules/customization/useCustomFields";
 import { RouterLink, useRoute } from "vue-router";
 import JobPage from "../../layouts/JobPage.vue";
 import NextStepBar from "../../layouts/NextStepBar.vue";
@@ -105,6 +107,7 @@ async function run(send: boolean) {
 			};
 			return;
 		}
+		const customBody = custom.body();
 		const draft = await makeFrom("Purchase Receipt", "Purchase Receipt", receipt.value);
 		const items = rowsOf(draft)
 			.filter((row) => going.has(String(row.returnAgainstItemId)))
@@ -122,7 +125,7 @@ async function run(send: boolean) {
 			};
 			return;
 		}
-		await saveDraft("Purchase Receipt", draft.name, body);
+		await saveDraft("Purchase Receipt", draft.name, { ...body, custom: customBody });
 		if (send) {
 			await submitDocument("Purchase Receipt", draft.name);
 			returned.value = draft.name;
@@ -158,6 +161,8 @@ const columns: LineColumn[] = [
 	},
 	{ key: "returning", label: "Returning", kind: "quantity", width: "w-36" },
 ];
+// Custom fields (Customize Form): shown in their own card, saved as the body's custom.
+const custom = useCustomFields("Purchase Receipt");
 </script>
 
 <template>
@@ -193,7 +198,7 @@ const columns: LineColumn[] = [
 		</template>
 
 		<MCard v-if="!data" title="Which delivery goes back?">
-			<MField label="Goods received">
+			<MField required label="Goods received">
 				<template #default="f">
 					<MLinkField
 						v-model="picked"
@@ -224,5 +229,6 @@ const columns: LineColumn[] = [
 				</template>
 			</MField>
 		</MCard>
+		<CustomFieldsCard :state="custom" />
 	</JobPage>
 </template>

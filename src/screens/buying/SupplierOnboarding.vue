@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from "vue";
+import CustomFieldsCard from "../../components/ui/CustomFieldsCard.vue";
+import { useCustomFields } from "../../modules/customization/useCustomFields";
 import { useRouter } from "vue-router";
 import JobPage from "../../layouts/JobPage.vue";
 import {
@@ -59,7 +61,10 @@ async function save() {
 	busy.value = true;
 	error.value = "";
 	try {
-		const supplier = await createMaster("Supplier", toBody(fields, values, true));
+		const supplier = await createMaster("Supplier", {
+			...toBody(fields, values, true),
+			custom: custom.body(),
+		});
 		showToast(`Supplier ${supplier.name} created.`);
 		await router.push("/app/buying/suppliers");
 	} catch (cause) {
@@ -68,6 +73,8 @@ async function save() {
 		busy.value = false;
 	}
 }
+// Custom fields (Customize Form): shown in their own card, saved as the body's custom.
+const custom = useCustomFields("Supplier");
 </script>
 
 <template>
@@ -183,5 +190,6 @@ async function save() {
 				</MField>
 			</div>
 		</MCard>
+		<CustomFieldsCard :state="custom" />
 	</JobPage>
 </template>

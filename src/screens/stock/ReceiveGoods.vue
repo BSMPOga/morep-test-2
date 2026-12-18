@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from "vue";
+import CustomFieldsCard from "../../components/ui/CustomFieldsCard.vue";
+import { useCustomFields } from "../../modules/customization/useCustomFields";
 import { useRoute, useRouter } from "vue-router";
 import JobPage from "../../layouts/JobPage.vue";
 import {
@@ -150,6 +152,7 @@ const receiptRemarks = computed(() =>
 
 // Make (or reopen) the draft receipt with the counted quantities.
 async function persist(): Promise<string | undefined> {
+	const customBody = custom.body();
 	const counted = lines.value.filter((line) => Number(line.received) > 0);
 	if (!counted.length) {
 		actionFailure.value = {
@@ -179,7 +182,7 @@ async function persist(): Promise<string | undefined> {
 		};
 		return undefined;
 	}
-	await saveDraft("Purchase Receipt", draft.name, body);
+	await saveDraft("Purchase Receipt", draft.name, { ...body, custom: customBody });
 	return draft.name;
 }
 
@@ -215,6 +218,8 @@ const title = computed(() =>
 	phone.value === "phone" ? orderName.value : `Receive from ${data.value?.supplier || orderName.value}`,
 );
 const fmt = (value: string) => formatNumber(value, 0);
+// Custom fields (Customize Form): shown in their own card, saved as the body's custom.
+const custom = useCustomFields("Purchase Receipt");
 </script>
 
 <template>
@@ -344,5 +349,6 @@ const fmt = (value: string) => formatNumber(value, 0);
 				>
 			</div>
 		</template>
+		<CustomFieldsCard :state="custom" />
 	</JobPage>
 </template>

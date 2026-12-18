@@ -17,6 +17,7 @@ export interface LineColumn {
 	kind?: "text" | "amount" | "quantity" | "readonly";
 	width?: string; // a Tailwind width class, e.g. "w-32"
 	value?: (line: never) => string; // shown for kind "readonly"
+	required?: boolean; // marked * in the header
 }
 const props = withDefaults(
 	defineProps<{
@@ -93,7 +94,8 @@ function remove(index: number) {
 							:class="[col.width, numeric(col) ? 'text-right' : 'text-left']"
 							:style="{ minWidth: minWidth(col) }"
 						>
-							{{ col.label }}
+							{{ col.label
+							}}<span v-if="col.required && !readonly" class="text-danger" aria-hidden="true"> *</span>
 						</th>
 						<th v-if="!readonly && !fixed" class="w-12 px-2 py-2">
 							<span class="sr-only">Remove</span>

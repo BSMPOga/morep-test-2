@@ -3,12 +3,20 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createMemoryHistory, createRouter } from "vue-router";
 import { grants } from "../../modules/access/access";
 import { pinnedPersona } from "../../shell/me";
-import { pageDocuments } from "../../modules/documents/documents.api";
+import {
+	getDocument,
+	getWorkflow,
+	pageDocuments,
+	pendingWorkflow,
+} from "../../modules/documents/documents.api";
 import HomePage from "./HomePage.vue";
 
 vi.mock("../../modules/documents/documents.api", async (original) => ({
 	...(await original<object>()),
 	pageDocuments: vi.fn(),
+	pendingWorkflow: vi.fn(),
+	getWorkflow: vi.fn(),
+	getDocument: vi.fn(),
 }));
 
 const router = createRouter({
@@ -43,24 +51,39 @@ describe("home waiting on you", () => {
 		vi.clearAllMocks();
 	});
 
-	it("shows real approvals with working buttons, overdue flagged", async () => {
-		vi.mocked(pageDocuments).mockImplementation(async (doctype) =>
-			doctype === "Purchase Order" ? { rows: [pending], total: 1 } : { rows: [], total: 0 },
-		);
-		render(HomePage, { global: { plugins: [router] } });
-		const section = await screen.findByRole("region", { name: "Waiting on you" });
-		expect(await within(section).findByText("Approve purchase order for Acme")).toBeTruthy();
-		expect(within(section).getByText("Overdue")).toBeTruthy();
-		expect(within(section).getByRole("button", { name: "Approve" }).hasAttribute("disabled")).toBe(false);
-	});
-
-	it("falls back to the sample cards, actions disabled, when nothing is waiting", async () => {
+	it("shows workflow approvals with their own working buttons, overdue flagged", async () => {
+		vi.mocked(pendingWorkflow).mockResolvedValue([
+			{
+				doctype: "Purchase Order",
+				name: "PO-0001",
+				state: "Pending Approval",
+				style: null,
+				since: "2026-01-01T00:00:00Z",
+			},
+		]);
+		vi.mocked(getDocument).mockResolvedValue(pending);
+		vi.mocked(getWorkflow).mockResolvedValue({
+			state: null,
+			actions: [
+				{ action: "Approve", nextState: "Approved" },
+				{ action: "Reject", nextState: "Rejected" },
+			],
+		});
 		vi.mocked(pageDocuments).mockResolvedValue({ rows: [], total: 0 });
 		render(HomePage, { global: { plugins: [router] } });
 		const section = await screen.findByRole("region", { name: "Waiting on you" });
-		expect(within(section).getByText("120 bags Portland cement for Vaughan site")).toBeTruthy();
-		for (const card of within(section).getAllByRole("article"))
-			for (const button of within(card).getAllByRole("button"))
-				expect(button.hasAttribute("disabled")).toBe(true);
+		expect(await within(section).findByText("Purchase Order for Acme is waiting on you")).toBeTruthy();
+		expect(within(section).getByText("Overdue")).toBeTruthy();
+		expect(within(section).getByRole("button", { name: "Approve" }).hasAttribute("disabled")).toBe(false);
+		expect(within(section).getByRole("button", { name: "Reject" })).toBeTruthy();
+	});
+
+	it("says nothing is waiting, with no sample cards, when nothing is", async () => {
+		vi.mocked(pendingWorkflow).mockResolvedValue([]);
+		vi.mocked(pageDocuments).mockResolvedValue({ rows: [], total: 0 });
+		render(HomePage, { global: { plugins: [router] } });
+		const section = await screen.findByRole("region", { name: "Waiting on you" });
+		expect(await within(section).findByText("Nothing waiting on you")).toBeTruthy();
+		expect(within(section).queryAllByRole("article")).toHaveLength(0);
 	});
 });

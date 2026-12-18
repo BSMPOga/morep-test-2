@@ -74,7 +74,7 @@ const message = computed(() => {
 		</template>
 		<MCard v-if="!done" title="Post up to">
 			<div class="max-w-sm">
-				<MField v-slot="f" label="Date" :error="post.fieldError('date')">
+				<MField required v-slot="f" label="Date" :error="post.fieldError('date')">
 					<MDateInput
 						v-model="date"
 						:max="isoToday()"

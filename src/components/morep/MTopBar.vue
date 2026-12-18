@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import MIcon from "./MIcon.vue";
+import NotificationBell from "../ui/NotificationBell.vue";
 import MMenu from "./MMenu.vue";
 import MMenuItem from "./MMenuItem.vue";
 import MMenuLabel from "./MMenuLabel.vue";
 import MMenuSeparator from "./MMenuSeparator.vue";
 
-defineProps<{ crumbs: { label: string; to?: string }[]; notifications?: number; companyLabel?: string }>();
+defineProps<{ crumbs: { label: string; to?: string }[]; companyLabel?: string }>();
 const emit = defineEmits<{ goTo: [] }>();
 </script>
 
@@ -56,14 +57,7 @@ const emit = defineEmits<{ goTo: [] }>();
 				<MMenuSeparator />
 				<p class="px-2 py-1 text-caption text-muted">Only companies you have access to are listed.</p>
 			</MMenu>
-			<RouterLink
-				to="/app/home"
-				class="flex h-control shrink-0 items-center gap-1 text-label text-brand"
-				:aria-label="`Notifications, ${notifications ?? 0} waiting`"
-			>
-				<MIcon name="bell" :size="20" class="text-ink" />
-				<span v-if="notifications">{{ notifications }}</span>
-			</RouterLink>
+			<NotificationBell />
 		</div>
 	</header>
 </template>

@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
+import CustomFieldsCard from "../../components/ui/CustomFieldsCard.vue";
+import { useCustomFields } from "../../modules/customization/useCustomFields";
 import { useRoute, useRouter } from "vue-router";
 import JobPage from "../../layouts/JobPage.vue";
 import {
@@ -43,6 +45,15 @@ const billDate = ref("");
 const { data, state, failure, reload } = useLoad(async () => {
 	const doc = await getDocument("Purchase Invoice", name);
 	const p = doc.payload ?? {};
+	// A draft missing its supplier, posting date or lines cannot be booked here: finish it on the full form.
+	if (
+		doc.docstatus === 0 &&
+		(!p.supplierId || !p.postingDate || !(p.items as unknown[] | undefined)?.length)
+	) {
+		void router.replace(`/app/finance/supplier-invoices/${encodeURIComponent(name)}/edit`);
+		return null;
+	}
+	custom.load(p);
 	const items = (p.items ?? []) as Record<string, unknown>[];
 	const [supplier, names] = await Promise.all([
 		p.supplierId ? getMaster("Supplier", String(p.supplierId)) : Promise.resolve(null),
@@ -69,7 +80,7 @@ const lines = computed<Line[]>(() =>
 const columns = computed<TableColumn<Line>[]>(() => [
 	{ key: "item", label: "Item" },
 	{ key: "qty", label: "Qty", kind: "number" },
-	{ key: "rate", label: "Rate", kind: "number" },
+	{ key: "rate", label: "Rate (per unit)", kind: "number" },
 	{ key: "amount", label: "Amount", kind: "number" },
 	...(isOn("threeWayMatch") ? [{ key: "result", label: "Result", kind: "status" as const }] : []),
 ]);
@@ -96,7 +107,7 @@ const book = useAction(async () => {
 			body.error.issues.map((i) => ({ field: String(i.path.at(-1) ?? ""), message: i.message })),
 		);
 	}
-	await saveDraft("Purchase Invoice", name, body.data);
+	await saveDraft("Purchase Invoice", name, { ...body.data, custom: custom.body() });
 	await submitDocument("Purchase Invoice", name);
 });
 async function bookInvoice() {
@@ -117,6 +128,9 @@ onMounted(async () => {
 	if (doc.value && doc.value.docstatus !== 0)
 		await router.replace(`/app/finance/supplier-invoices/${encodeURIComponent(name)}`);
 });
+// Custom fields (Customize Form): shown in their own card, saved as the body's custom.
+const custom = useCustomFields("Purchase Invoice");
+import WorkflowButtons from "../../components/ui/WorkflowButtons.vue";
 </script>
 
 <template>
@@ -130,8 +144,7 @@ onMounted(async () => {
 	>
 		<template #status><MStatusChip v-if="doc" tone="neutral" label="Draft" /></template>
 		<template #actions>
-			<MButton v-if="isOn('threeWayMatch')" disabled>Hold</MButton>
-			<MButton v-if="isOn('threeWayMatch')" disabled>Send to Claire</MButton>
+			<WorkflowButtons v-if="doc" doctype="Purchase Invoice" :name="doc.name" @done="reload" />
 			<MButton variant="primary" :disabled="!doc || book.pending.value" @click="bookInvoice"
 				>Book invoice</MButton
 			>
@@ -164,5 +177,6 @@ onMounted(async () => {
 				</MMoreDetails>
 			</MCard>
 		</template>
+		<CustomFieldsCard :state="custom" />
 	</JobPage>
 </template>

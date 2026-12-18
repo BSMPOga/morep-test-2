@@ -6,7 +6,7 @@ import { clearSession, setSession } from "../../session";
 import { grants } from "../access/access";
 import { statusTheme } from "../buying/buying";
 import type { DocumentRow } from "../documents/documents.api";
-import { masterFor, toBody } from "../masters/definitions";
+import { blank, masterFor, missingRequired, toBody } from "../masters/definitions";
 import { optionsByIds, searchOptions } from "../masters/masters.api";
 import { TRANSACTION_FORMS } from "../transactions/forms";
 import AssetActions from "./AssetActions.vue";
@@ -239,5 +239,16 @@ describe("asset form picks", () => {
 			expenseAccountId: "Repairs",
 			repairCost: "120.0000",
 		});
+	});
+});
+
+describe("maintenance plan form", () => {
+	it("starts a task on today and names a blank required cell before saving", () => {
+		const plan = masterFor("Asset Maintenance")!;
+		const tasks = plan.fields.find((field) => field.key === "tasks")!;
+		const row = blank(tasks.columns ?? []);
+		expect(row.startDate).toBe(new Date().toLocaleDateString("en-CA"));
+		const missing = missingRequired(plan.fields, { assetId: "a", assetMaintenanceTeamId: "t", tasks: [row] });
+		expect(missing.map((m) => m.field)).toEqual(["tasks.0.maintenanceTask", "tasks.0.assignToId"]);
 	});
 });

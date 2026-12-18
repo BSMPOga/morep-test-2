@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
+import CustomFieldsCard from "../../components/ui/CustomFieldsCard.vue";
+import { useCustomFields } from "../../modules/customization/useCustomFields";
 import { useRoute, useRouter } from "vue-router";
 import JobPage from "../../layouts/JobPage.vue";
 import NextStepBar from "../../layouts/NextStepBar.vue";
@@ -18,7 +20,13 @@ import type { ChainNode } from "../../components/morep/MDocumentChain.vue";
 import { formatDate } from "../../shared/format";
 import { isOn } from "../../shared/flags";
 import { can } from "../../modules/access/access";
-import { getDocument, makeFrom, saveDraft, submitDocument } from "../../modules/documents/documents.api";
+import {
+	createDocument,
+	getDocument,
+	makeFrom,
+	saveDraft,
+	submitDocument,
+} from "../../modules/documents/documents.api";
 import { optionsByIds } from "../../modules/masters/masters.api";
 import { company, me } from "../../shell/me";
 import { useAction, useLoad } from "../../layouts/states";
@@ -31,6 +39,12 @@ import { isoToday } from "./assets";
 // Held back (CAP-59, flag assetFinanceBooks): several finance books per asset.
 const route = useRoute();
 const router = useRouter();
+// An asset not bought on a supplier invoice here (owned before Morep, a gift, a build): the full asset form, with
+// every field and the custom fields, as classic.
+const manual = useAction(async () => {
+	const doc = await createDocument("Asset");
+	await router.push(`/app/assets/${encodeURIComponent(doc.name)}`);
+});
 const currency = computed(() => company.value?.currency ?? "CAD");
 const assetName = computed(() => String(route.query.asset ?? ""));
 
@@ -82,12 +96,15 @@ const start = useAction(async () => {
 	await router.replace({ query: { asset: made.name } });
 });
 
+// Custom fields (Customize Form): shown in their own card, saved as the body's custom.
+const custom = useCustomFields("Asset");
 const register = useAction(async () => {
 	const doc = draft.data.value!;
 	const keys = Object.keys(assetSchema.shape);
 	const body = Object.fromEntries(Object.entries(doc.payload ?? {}).filter(([k]) => keys.includes(k)));
 	await saveDraft("Asset", doc.name, {
 		...body,
+		custom: custom.body(),
 		assetName: form.value.assetName,
 		assetCategoryId: form.value.assetCategoryId,
 		locationId: form.value.locationId,
@@ -102,9 +119,12 @@ const register = useAction(async () => {
 
 const picking = computed(() => !assetName.value);
 const doc = computed(() => draft.data.value);
-const failure = computed(() => register.failure.value ?? start.failure.value ?? draft.failure.value);
+const failure = computed(
+	() => register.failure.value ?? manual.failure.value ?? start.failure.value ?? draft.failure.value,
+);
 const state = computed(() => {
 	if (register.failure.value) return register.failure.value.state;
+	if (manual.failure.value) return manual.failure.value.state;
 	if (start.failure.value) return start.failure.value.state;
 	if (assetName.value && (draft.state.value === "loading" || draft.failure.value)) return draft.state.value;
 	return "default" as const;
@@ -150,6 +170,13 @@ const chain = computed<ChainNode[] | undefined>(() =>
 		<template #actions>
 			<MButton
 				v-if="picking"
+				:loading="manual.pending.value"
+				:disabled="!can('assets', 'create')"
+				@click="manual.run()"
+				>Register without an invoice</MButton
+			>
+			<MButton
+				v-if="picking"
 				variant="primary"
 				:disabled="!invoiceId || start.pending.value || !can('assets', 'create')"
 				@click="start.run()"
@@ -192,7 +219,7 @@ const chain = computed<ChainNode[] | undefined>(() =>
 		</MCard>
 		<MCard v-else-if="doc && !registered" title="Asset">
 			<div class="grid gap-4 md:grid-cols-3">
-				<MField v-slot="f" label="Category" :error="register.fieldError('assetCategoryId')">
+				<MField required v-slot="f" label="Category" :error="register.fieldError('assetCategoryId')">
 					<MLinkField
 						v-model="form.assetCategoryId"
 						doctype="Asset Category"
@@ -237,7 +264,7 @@ const chain = computed<ChainNode[] | undefined>(() =>
 			</div>
 			<MMoreDetails>
 				<div class="grid gap-4 md:grid-cols-3">
-					<MField v-slot="f" label="Asset name" :error="register.fieldError('assetName')">
+					<MField required v-slot="f" label="Asset name" :error="register.fieldError('assetName')">
 						<MInput v-model="form.assetName" :id="f.id" :described-by="f.describedBy" :invalid="f.invalid" />
 					</MField>
 					<MField v-slot="f" label="Cost centre" :error="register.fieldError('costCenterId')">
@@ -259,5 +286,6 @@ const chain = computed<ChainNode[] | undefined>(() =>
 				</p>
 			</MMoreDetails>
 		</MCard>
+		<CustomFieldsCard :state="custom" />
 	</JobPage>
 </template>

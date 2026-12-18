@@ -33,6 +33,18 @@ export const MANUFACTURING_DOCUMENTS = [
 		label: "Blanket order",
 	},
 	{
+		path: "production/material-requests",
+		doctype: "Material Request",
+		title: "Material requests",
+		label: "Material request",
+	},
+	{
+		path: "production/plans",
+		doctype: "Production Plan",
+		title: "Production plans",
+		label: "Production plan",
+	},
+	{
 		path: "production/sales-forecasts",
 		doctype: "Sales Forecast",
 		title: "Sales forecasts",
@@ -76,17 +88,6 @@ const reportRoutes: RouteRecordRaw[] = MANUFACTURING_REPORTS.map(({ slug, title 
 }));
 
 export const routes: RouteRecordRaw[] = [
-	{
-		path: "production/plans/:name",
-		component: () => import("../../pages/documents/AppDocumentForm.vue"),
-		meta: {
-			title: "Production plans",
-			documentLabel: "Production plan",
-			doctype: "Production Plan",
-			listPath: "/app/production/plan",
-			detailPath: "/app/production/plans",
-		},
-	},
 	{
 		path: "production/bom-update-tool",
 		component: () => import("./BomUpdate.vue"),

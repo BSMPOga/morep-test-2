@@ -9,7 +9,20 @@ import type { ScreenState } from "./states";
 // oldest first. Card actions are Secondary; the screen's Primary stays top right.
 // The count is a neutral chip next to the title ("3 items"); the status line says how old the oldest item is and the
 // sort order ("Oldest waiting since 7 Dec 2026, 08:14 · sorted by need date").
-defineProps<{ title: string; count?: number; statusLine?: string; state?: ScreenState }>();
+withDefaults(
+	defineProps<{
+		title: string;
+		count?: number;
+		statusLine?: string;
+		state?: ScreenState;
+		emptyTitle?: string;
+		emptyReason?: string;
+	}>(),
+	{
+		emptyTitle: "No drafts to submit",
+		emptyReason: "Sales Order drafts appear here until they are submitted.",
+	},
+);
 </script>
 
 <template>
@@ -30,8 +43,8 @@ defineProps<{ title: string; count?: number; statusLine?: string; state?: Screen
 		<MStateView
 			v-else-if="state === 'empty'"
 			state="empty"
-			empty-title="No drafts to submit"
-			empty-reason="Sales Order drafts appear here until they are submitted."
+			:empty-title="emptyTitle"
+			:empty-reason="emptyReason"
 		/>
 		<div v-else-if="state === 'loading'" class="flex flex-col gap-4">
 			<MSkeleton v-for="n in 3" :key="n" class="h-32 w-full rounded-md" />

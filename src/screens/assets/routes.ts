@@ -7,7 +7,12 @@ export const ASSETS_MASTERS = [
 	{ path: "assets/categories", doctype: "Asset Category", title: "Asset categories" },
 	{ path: "assets/maintenance-teams", doctype: "Asset Maintenance Team", title: "Maintenance teams" },
 	// The plan for an asset: its recurring tasks, each opening a maintenance log when due.
-	{ path: "assets/maintenance-plans", doctype: "Asset Maintenance", title: "Maintenance plans" },
+	{
+		path: "assets/maintenance-plans",
+		doctype: "Asset Maintenance",
+		title: "Maintenance plans",
+		afterSave: "/app/assets/maintenance",
+	},
 	{ path: "assets/employees", doctype: "Employee", title: "Employees" },
 ] as const;
 
@@ -37,13 +42,19 @@ export const ASSETS_DOCUMENTS = [
 		doctype: "Asset Maintenance Log",
 		title: "Maintenance logs",
 		label: "Asset maintenance log",
-		// The maintenance plan opens each log; one made by hand has no plan or task to save against.
-		createEnabled: false,
+		// A log belongs to a plan's task: New picks an open task and records the visit.
+		createPath: "/app/assets/maintenance/visits/new",
 	},
 ] as const;
 
-const masterRoutes: RouteRecordRaw[] = ASSETS_MASTERS.flatMap(({ path, doctype, title }) => {
-	const meta = { title, doctype, listPath: `/app/${path}` };
+const masterRoutes: RouteRecordRaw[] = ASSETS_MASTERS.flatMap((master) => {
+	const { path, doctype, title } = master;
+	const meta = {
+		title,
+		doctype,
+		listPath: `/app/${path}`,
+		...("afterSave" in master ? { afterSave: master.afterSave } : {}),
+	};
 	return [
 		{ path, component: () => import("../../pages/masters/MasterList.vue"), meta },
 		{ path: `${path}/new`, component: () => import("../../pages/masters/MasterForm.vue"), meta },
@@ -110,8 +121,13 @@ export const routes: RouteRecordRaw[] = [
 	},
 	{
 		path: "assets/repairs/new",
-		component: () => import("./RepairNew.vue"),
-		meta: { title: "Log a repair" },
+		component: () => import("../../pages/documents/NewDocument.vue"),
+		meta: {
+			title: "Repairs",
+			doctype: "Asset Repair",
+			documentLabel: "Asset repair",
+			detailPath: "/app/assets/repairs",
+		},
 	},
 	{ path: "assets/stops/:id", component: () => import("./StopFix.vue"), meta: { title: "Fix a stop" } },
 	{

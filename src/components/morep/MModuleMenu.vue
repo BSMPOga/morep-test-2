@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { reactive } from "vue";
+import { onMounted, reactive } from "vue";
 import MIcon from "./MIcon.vue";
 import MMenu from "./MMenu.vue";
 import MMenuItem from "./MMenuItem.vue";
@@ -25,10 +25,55 @@ defineProps<{
 }>();
 const emit = defineEmits<{ signOut: [] }>();
 const folded = reactive<Record<string, boolean>>({});
+
+// The menu's width can be dragged (or set with the arrow keys) between 232 and 400 px, and is remembered.
+const MIN = 232;
+const MAX = 400;
+const KEY = "morep.menuWidth";
+const setWidth = (px: number) => {
+	const width = Math.round(Math.min(MAX, Math.max(MIN, px)));
+	document.documentElement.style.setProperty("--size-menu", `${width}px`);
+	localStorage.setItem(KEY, String(width));
+	return width;
+};
+const current = () =>
+	parseInt(getComputedStyle(document.documentElement).getPropertyValue("--size-menu")) || 272;
+onMounted(() => {
+	const saved = Number(localStorage.getItem(KEY));
+	if (saved) setWidth(saved);
+});
+function drag(start: PointerEvent) {
+	const from = current();
+	const move = (e: PointerEvent) => setWidth(from + e.clientX - start.clientX);
+	const stop = () => {
+		window.removeEventListener("pointermove", move);
+		window.removeEventListener("pointerup", stop);
+		document.body.style.removeProperty("user-select");
+	};
+	document.body.style.userSelect = "none";
+	window.addEventListener("pointermove", move);
+	window.addEventListener("pointerup", stop);
+}
+const nudge = (by: number) => setWidth(current() + by);
 </script>
 
 <template>
-	<nav :aria-label="title" class="flex h-full w-menu shrink-0 flex-col border-r border-line bg-surface-0 p-4">
+	<nav
+		:aria-label="title"
+		class="relative flex h-full w-menu shrink-0 flex-col border-r border-line bg-surface-0 p-4"
+	>
+		<div
+			v-if="!flyout"
+			role="separator"
+			aria-orientation="vertical"
+			aria-label="Resize the menu"
+			tabindex="0"
+			class="absolute inset-y-0 -right-1 z-10 w-2 cursor-col-resize hover:bg-brand/20 focus:bg-brand/20 focus:outline-none"
+			@pointerdown.prevent="drag"
+			@dblclick="setWidth(272)"
+			@keydown.left.prevent="nudge(-16)"
+			@keydown.right.prevent="nudge(16)"
+		/>
 		<MMenu v-if="!flyout" align="start" width="sm">
 			<template #trigger>
 				<button

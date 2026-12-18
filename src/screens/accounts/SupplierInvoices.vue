@@ -2,18 +2,22 @@
 import { computed, onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
 import ListPage from "../../layouts/ListPage.vue";
-import { MButton, MStatusChip } from "../../components/morep";
+import { MButton, MSelect, MStatusChip } from "../../components/morep";
 import type { TableColumn } from "../../components/morep/MTable.vue";
-import { pageDocuments } from "../../modules/documents/documents.api";
+import { createDocument, pageDocuments } from "../../modules/documents/documents.api";
+import { useAction } from "../../layouts/states";
+import { can } from "../../modules/access/access";
 import { useLoad } from "../../layouts/states";
 import { formatDate, formatMoney } from "../../shared/format";
-import { isOn } from "../../shared/flags";
 
-// P2P.4.1 Supplier invoices to process: draft Purchase Invoices waiting to be checked and booked.
-// Held back (CAP-21): the e-mail inbox, upload, "Read by AI" and the match result column (flags below).
+// P2P.4.1 Supplier invoices: every Purchase Invoice, drafts first by default (to process). A draft opens Match to check
+// and book it; a booked or cancelled one opens its page. New makes a draft and opens every field.
+const STATUS = ["Draft", "Submitted", "Cancelled"] as const;
 const router = useRouter();
 const limit = 20;
 const offset = ref(0);
+const status = ref<string>("Draft");
+const statusOptions = STATUS.map((value) => ({ value, label: value === "Submitted" ? "Booked" : value }));
 interface InvoiceRow extends Record<string, unknown> {
 	id: string;
 	name: string;
@@ -21,12 +25,13 @@ interface InvoiceRow extends Record<string, unknown> {
 	supplier: string;
 	total: string;
 	status: string;
+	docstatus: number;
 }
 
 const { data, state, failure, reload } = useLoad(
 	async () => {
 		const page = await pageDocuments("Purchase Invoice", {
-			docstatus: 0,
+			docstatus: status.value ? STATUS.indexOf(status.value as (typeof STATUS)[number]) : undefined,
 			limit,
 			offset: offset.value,
 			order: "newest",
@@ -39,7 +44,8 @@ const { data, state, failure, reload } = useLoad(
 				received: formatDate(row.createdAt),
 				supplier: row.supplier ?? "",
 				total: formatMoney(row.grandTotal, row.currency ?? undefined),
-				status: row.status ?? "Draft",
+				status: row.status ?? ["Draft", "Booked", "Cancelled"][row.docstatus] ?? "Draft",
+				docstatus: row.docstatus,
 			})),
 		};
 	},
@@ -49,18 +55,31 @@ const { data, state, failure, reload } = useLoad(
 const columns = computed<TableColumn<InvoiceRow>[]>(() => [
 	{ key: "received", label: "Received", width: "w-32" },
 	{ key: "supplier", label: "Supplier" },
-	{ key: "name", label: "Invoice no.", kind: "code", to: (r) => matchRoute(r.name) },
+	{ key: "name", label: "Invoice no.", kind: "code", to: (r) => openRoute(r) },
 	{ key: "total", label: "Total", kind: "number" },
 	{ key: "status", label: "Status", kind: "status" },
-	...(isOn("aiInvoiceReading") ? [{ key: "ai", label: "Read by AI", value: () => "—" }] : []),
-	...(isOn("threeWayMatch") ? [{ key: "match", label: "Match", value: () => "—" }] : []),
 ]);
 const rows = computed(() => data.value?.rows ?? []);
 const matchRoute = (name: string) => `/app/finance/supplier-invoices/${encodeURIComponent(name)}/match`;
+const openRoute = (row: InvoiceRow) =>
+	row.docstatus === 0
+		? matchRoute(row.name)
+		: `/app/finance/supplier-invoices/${encodeURIComponent(row.name)}`;
+const drafts = computed(() => rows.value.filter((row) => row.docstatus === 0));
 const openNext = () => {
-	const last = [...rows.value].pop();
+	const last = [...drafts.value].pop();
 	if (last) void router.push(matchRoute(last.name));
 };
+const filter = (value: string) => {
+	status.value = value;
+	offset.value = 0;
+	void reload();
+};
+const create = useAction(async () => {
+	const doc = await createDocument("Purchase Invoice");
+	await router.push(`/app/finance/supplier-invoices/${encodeURIComponent(doc.name)}/edit`);
+	return doc;
+});
 const page = (next: number) => {
 	offset.value = next;
 	void reload();
@@ -79,25 +98,47 @@ onMounted(reload);
 		:state="state"
 		:failure="failure"
 		row-key="id"
-		noun="invoices to process"
-		empty-title="No invoices to process"
-		empty-reason="Draft supplier invoices appear here until they are booked."
+		:noun="status === 'Draft' ? 'invoices to process' : 'invoices'"
+		:empty-title="status === 'Draft' ? 'No invoices to process' : 'No invoices'"
+		:empty-reason="
+			status === 'Draft'
+				? 'Draft supplier invoices appear here until they are booked.'
+				: 'Change the status to see others.'
+		"
 		@page="page"
 		@retry="reload"
-		@row-click="(row) => router.push(matchRoute(row.name))"
+		@row-click="(row) => router.push(openRoute(row))"
 	>
 		<template #actions>
-			<template v-if="isOn('aiInvoiceReading')">
-				<MButton disabled>Upload invoices</MButton>
-				<MButton disabled>Forward e-mail address</MButton>
-			</template>
-			<MButton variant="primary" :disabled="!rows.length" @click="openNext">Open next</MButton>
+			<MButton
+				v-if="can('accounts', 'create')"
+				icon="plus"
+				:loading="create.pending.value"
+				@click="create.run()"
+				>New invoice</MButton
+			>
+			<MButton variant="primary" :disabled="!drafts.length" @click="openNext">Open next</MButton>
 		</template>
 		<template #filters>
-			<MStatusChip v-if="data?.total" tone="info" :label="`${data.total} to process`" />
+			<MSelect
+				class="w-40"
+				aria-label="Status"
+				:model-value="status"
+				:options="statusOptions"
+				placeholder="All"
+				@update:model-value="filter"
+			/>
+			<MStatusChip
+				v-if="data?.total"
+				tone="info"
+				:label="status === 'Draft' ? `${data.total} to process` : `${data.total} invoices`"
+			/>
 		</template>
 		<template #cell-status="{ row }">
-			<MStatusChip tone="neutral" :label="String(row.status)" />
+			<MStatusChip
+				:tone="row.docstatus === 1 ? 'success' : row.docstatus === 2 ? 'danger' : 'neutral'"
+				:label="String(row.status)"
+			/>
 		</template>
 	</ListPage>
 </template>

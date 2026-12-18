@@ -151,6 +151,18 @@ export const routes: RouteRecordRaw[] = [
 		component: () => import("./SupplierInvoices.vue"),
 		meta: { title: "Supplier invoices" },
 	},
+	// Every field of a draft invoice, for one missing its supplier, dates or lines (Match only checks and books).
+	{
+		path: "finance/supplier-invoices/:name/edit",
+		component: () => import("../../pages/documents/AppDocumentForm.vue"),
+		meta: {
+			title: "Supplier invoices",
+			documentLabel: "Supplier invoice",
+			doctype: "Purchase Invoice",
+			listPath: "/app/finance/supplier-invoices",
+			detailPath: "/app/finance/supplier-invoices",
+		},
+	},
 	{
 		path: "finance/supplier-invoices/:id/match",
 		component: () => import("./MatchInvoice.vue"),

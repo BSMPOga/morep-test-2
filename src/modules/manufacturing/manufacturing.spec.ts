@@ -125,7 +125,7 @@ describe("manufacturing actions", () => {
 				dirty: false,
 			},
 		});
-		expect(buttons()).toEqual(["Create Purchase Order"]);
+		expect(buttons()).toEqual(["Create Purchase Order", "View purchase orders"]);
 		request.unmount();
 		render(ManufacturingActions, {
 			props: {
@@ -133,7 +133,7 @@ describe("manufacturing actions", () => {
 				dirty: false,
 			},
 		});
-		expect(buttons()).toEqual([]);
+		expect(buttons()).toEqual(["View purchase orders"]);
 	});
 
 	it("offer the extended documents: a request's stock entry or work order, subcontracting, blanket and schedule", () => {

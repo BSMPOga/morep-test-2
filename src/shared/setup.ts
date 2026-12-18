@@ -2,6 +2,10 @@ import { z } from "zod";
 import { bankAccountSchema, bankSchema } from "./banking";
 import { paymentTermSchema, paymentTermsTemplateSchema } from "./payment-terms";
 import type { Resource } from "./permissions";
+import { userPermissionSchema } from "./user-permissions";
+import { customDocTypeSchema, customFieldSchema } from "./customization";
+import { notificationSchema } from "./notifications";
+import { workflowActionSchema, workflowSchema, workflowStateSchema } from "./workflow";
 
 // Masters built by the setup module. Each doctype keeps ERPNext's name and the module that owns it in ERPNext, and
 // that module is the permission resource (an Item needs stock rights, a Customer selling rights).
@@ -30,6 +34,17 @@ export const MASTER_DOCTYPES = {
 	"Asset Category": { resource: "assets", slug: "asset-category" },
 	Location: { resource: "assets", slug: "location" },
 	Employee: { resource: "setup", slug: "employee" },
+	// The records a user may work with (docs/modules/user-permissions.md).
+	// Workflow masters, administered with the users and roles.
+	Workflow: { resource: "core", slug: "workflow" },
+	"Workflow State": { resource: "core", slug: "workflow-state" },
+	"Workflow Action": { resource: "core", slug: "workflow-action" },
+	"User Permission": { resource: "core", slug: "user-permission" },
+	// Notifications (docs/modules/notifications.md).
+	Notification: { resource: "core", slug: "notification" },
+	// Customization (docs/modules/customization.md).
+	"Custom Field": { resource: "core", slug: "custom-field" },
+	"Custom DocType": { resource: "core", slug: "custom-doctype" },
 	"Asset Maintenance Team": { resource: "assets", slug: "asset-maintenance-team" },
 	"Asset Maintenance": { resource: "assets", slug: "asset-maintenance" },
 	Batch: { resource: "stock", slug: "batch" },
@@ -813,6 +828,13 @@ export const masterSchemas = {
 	"Asset Category": assetCategorySchema,
 	Location: locationSchema,
 	Employee: employeeSchema,
+	Workflow: workflowSchema,
+	"Workflow State": workflowStateSchema,
+	"Workflow Action": workflowActionSchema,
+	"User Permission": userPermissionSchema,
+	Notification: notificationSchema,
+	"Custom Field": customFieldSchema,
+	"Custom DocType": customDocTypeSchema,
 	"Asset Maintenance Team": assetMaintenanceTeamSchema,
 	"Asset Maintenance": assetMaintenanceSchema,
 	Batch: batchSchema,

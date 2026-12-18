@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { reactive } from "vue";
+import CustomFieldsCard from "../../components/ui/CustomFieldsCard.vue";
+import { useCustomFields } from "../../modules/customization/useCustomFields";
 import { useRouter } from "vue-router";
 import JobPage from "../../layouts/JobPage.vue";
 import {
@@ -47,11 +49,13 @@ const addItem = () =>
 		scheduleDate: null,
 		description: "",
 	});
+// Custom fields (Customize Form): shown in their own card, saved as the body's custom.
+const custom = useCustomFields("Request for Quotation");
 const save = useAction(async () => {
 	const parsed = buyingSchemas["Request for Quotation"].safeParse(form);
 	if (!parsed.success) throw new Error(parsed.error.issues[0]?.message ?? "Check the required fields.");
 	const draft = await createDocument("Request for Quotation");
-	await saveDraft("Request for Quotation", draft.name, parsed.data);
+	await saveDraft("Request for Quotation", draft.name, { ...parsed.data, custom: custom.body() });
 	return submitDocument("Request for Quotation", draft.name);
 });
 async function send() {
@@ -69,8 +73,12 @@ async function send() {
 		</template>
 		<MCard title="Request">
 			<div class="grid gap-4 md:grid-cols-2">
-				<MField v-slot="f" label="Date"><MDateInput v-model="form.transactionDate" :id="f.id" /></MField>
-				<MField v-slot="f" label="Required by"><MDateInput v-model="form.scheduleDate" :id="f.id" /></MField>
+				<MField required v-slot="f" label="Date"
+					><MDateInput v-model="form.transactionDate" :id="f.id"
+				/></MField>
+				<MField required v-slot="f" label="Required by"
+					><MDateInput v-model="form.scheduleDate" :id="f.id"
+				/></MField>
 			</div>
 			<MMoreDetails label="More details">
 				<MField v-slot="f" label="Message for supplier"
@@ -80,7 +88,7 @@ async function send() {
 		</MCard>
 		<MCard title="Suppliers">
 			<div v-for="(supplier, index) in form.suppliers" :key="index" class="grid gap-4 md:grid-cols-2">
-				<MField v-slot="f" label="Supplier"
+				<MField required v-slot="f" label="Supplier"
 					><MLinkField
 						v-model="supplier.supplierId"
 						doctype="Supplier"
@@ -93,16 +101,19 @@ async function send() {
 		</MCard>
 		<MCard title="Lines">
 			<div v-for="(item, index) in form.items" :key="index" class="grid gap-4 md:grid-cols-2">
-				<MField v-slot="f" label="Item"
+				<MField required v-slot="f" label="Item"
 					><MLinkField
 						v-model="item.itemId"
 						doctype="Item"
 						:pick="(o) => !o.disabled && o.enabled !== false"
 						:id="f.id"
 				/></MField>
-				<MField v-slot="f" label="Quantity"><MInput v-model="item.qty" kind="quantity" :id="f.id" /></MField>
+				<MField required v-slot="f" label="Quantity"
+					><MInput v-model="item.qty" kind="quantity" :id="f.id"
+				/></MField>
 			</div>
 			<MButton variant="tertiary" @click="addItem">Add line</MButton>
 		</MCard>
+		<CustomFieldsCard :state="custom" />
 	</JobPage>
 </template>

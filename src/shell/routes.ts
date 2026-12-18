@@ -1,3 +1,5 @@
+import { customSlug } from "../shared/customization";
+import { customDocumentsPath } from "../modules/customization/customization";
 import type { RouteRecordRaw } from "vue-router";
 import { MODULES } from "./nav";
 import { SCREEN_ROUTES } from "./screen-routes";
@@ -68,7 +70,7 @@ const appRecordRoutes: Record<string, (name: string) => string> = {
 	"Customer Group": (name) => `/app/sales/customer-groups/${encodeURIComponent(name)}`,
 	"Job Card": (name) => `/app/production/job-card-details/${encodeURIComponent(name)}`,
 	"Journal Entry": (name) => `/app/finance/journals/${encodeURIComponent(name)}`,
-	"Landed Cost Voucher": (name) => `/app/buying/landed-costs/${encodeURIComponent(name)}`,
+	"Landed Cost Voucher": (name) => `/app/stock/landed-costs/${encodeURIComponent(name)}`,
 	Location: (name) => `/app/assets/locations/${encodeURIComponent(name)}`,
 	"Payment Entry": (name) => `/app/finance/collect/${encodeURIComponent(name)}`,
 	"Pick List": (name) => `/app/stock/pick/${encodeURIComponent(name)}`,
@@ -129,7 +131,10 @@ const recordRoute: RouteRecordRaw = {
 		const name = String(to.params.name);
 		const appRoute = appRecordRoutes[doctype];
 		// Never the classic desk: an app user must stay in the app (records.spec checks every doctype has a page).
-		return appRoute ? appRoute(name) : "/app/home";
+		// Any other doctype is a custom DocType: its record under Custom documents.
+		return appRoute
+			? appRoute(name)
+			: `${customDocumentsPath}/${customSlug(doctype)}/${encodeURIComponent(name)}`;
 	},
 };
 

@@ -9,13 +9,15 @@ import MTable, { type TableColumn } from "../../components/morep/MTable.vue";
 import NextStepBar from "../../layouts/NextStepBar.vue";
 import { can } from "../../modules/access/access";
 import { formatDate, formatNumber } from "../../shared/format";
-import { draftWorkOrders, releaseWorkOrder, type WorkOrder } from "./manufacturing.api";
+import { draftWorkOrders, missingOf, releaseWorkOrder, type WorkOrder } from "./manufacturing.api";
 
 // MFG.1.1 Plan what to make: the draft work orders of the week with a material check; Release sends the ready ones.
 const { data, state, failure, reload } = useLoad(draftWorkOrders, (orders) => orders.length === 0);
 onMounted(reload);
 
-const ready = computed(() => (data.value ?? []).filter((order) => order.shortCount === 0));
+const ready = computed(() =>
+	(data.value ?? []).filter((order) => order.shortCount === 0 && !missingOf(order).length),
+);
 const shortOrders = computed(() => (data.value ?? []).filter((order) => order.shortCount > 0));
 const week = computed(() => {
 	const monday = new Date();

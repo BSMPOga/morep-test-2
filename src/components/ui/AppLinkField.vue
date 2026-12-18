@@ -3,6 +3,7 @@ import { Combobox } from "frappe-ui";
 import { computed, onBeforeUnmount, ref, watch } from "vue";
 import type { LinkDoctype } from "../../modules/masters/definitions";
 import { optionsByIds, searchOptions, type MasterOption } from "../../modules/masters/masters.api";
+import { useUserDefault } from "../morep/useUserDefault";
 
 // A link field: type to search the linked doctype on the server, then pick a row by name. The value is the row's id.
 // `pick` narrows what may be chosen (leaf accounts, enabled items); the saved value stays shown even when the rule
@@ -17,6 +18,12 @@ const props = defineProps<{
 	required?: boolean;
 }>();
 const model = defineModel<string>({ default: "" });
+useUserDefault(
+	() => props.doctype,
+	() => props.required,
+	() => props.disabled,
+	model,
+);
 
 const PAGE = 50;
 // A search reads pages until this many rows pass `pick`, or MAX_PAGES pages; Load more reads further.

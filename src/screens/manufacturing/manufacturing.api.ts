@@ -148,6 +148,18 @@ export async function workOrderById(id: string): Promise<WorkOrder | null> {
 	return workOrderByName(page.rows[0].name);
 }
 
+// What a draft still lacks before it can be released (the API refuses it otherwise).
+export function missingOf(order: WorkOrder): string[] {
+	const p = payloadOf(order.doc);
+	return [
+		!order.itemId && "item to manufacture",
+		!order.bomId && "BOM",
+		!(order.qty > 0) && "quantity",
+		!str(p.plannedStartDate) && "planned start date",
+		!order.materials.length && "materials",
+	].filter((x): x is string => Boolean(x));
+}
+
 export const releaseWorkOrder = (name: string) => submitDocument("Work Order", name);
 
 // Manufacture for a quantity: a stock entry made from the work order, then posted.
@@ -425,3 +437,45 @@ export const reportStop = (report: StopReport) =>
 		stopReason: report.stopReason,
 		remarks: report.remarks,
 	});
+
+// ---- Production plan raw materials ------------------------------------------------------------------------------
+
+// A plan's raw materials from each assembly row's BOM: BOM qty per unit × planned qty, summed by item, with stock
+// on hand as the projected qty and the shortfall as the quantity to request. The API recalculates on save.
+const bomCache = new Map<string, Promise<Payload>>();
+function bomPayload(id: string): Promise<Payload> {
+	if (!bomCache.has(id))
+		bomCache.set(
+			id,
+			pageDocuments("BOM", { ids: [id], limit: 1 }).then((page) =>
+				page.rows[0] ? getDocument("BOM", page.rows[0].name).then(payloadOf) : {},
+			),
+		);
+	return bomCache.get(id)!;
+}
+export async function planRawMaterials(
+	assemblies: Record<string, unknown>[],
+): Promise<Record<string, unknown>[]> {
+	const lines = assemblies.filter((row) => str(row.bomId) && num(row.plannedQty) > 0);
+	if (!lines.length) return [];
+	const [stock, boms] = await Promise.all([
+		stockOnHand(),
+		Promise.all(lines.map((row) => bomPayload(str(row.bomId)))),
+	]);
+	const needed = new Map<string, number>();
+	lines.forEach((row, i) => {
+		const bom = boms[i];
+		const per = num(row.plannedQty) / (num(bom.quantity) || 1);
+		for (const part of rows(bom.items))
+			needed.set(str(part.itemId), (needed.get(str(part.itemId)) ?? 0) + num(part.qty) * per);
+	});
+	return [...needed].map(([itemId, required]) => {
+		const projected = stock.get(itemId) ?? 0;
+		return {
+			itemId,
+			requiredQty: String(required),
+			projectedQty: String(projected),
+			quantity: String(Math.max(required - projected, 0)),
+		};
+	});
+}

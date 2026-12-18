@@ -1,7 +1,8 @@
+import { can } from "../../modules/access/access";
+import type { Resource } from "../../shared";
 import { pageDocuments, submitDocument, type DocumentRow } from "../../modules/documents/documents.api";
 
-// The API has no approvals/workflow inbox. Real items here are Sales Order drafts the user can submit; other design
-// cards are read-only samples behind the `inbox` flag.
+// Drafts the user may submit, of every module they work in. Workflow approvals have their own page (WorkflowApprovals).
 export interface InboxItem {
 	id: string;
 	kind: string;
@@ -14,22 +15,35 @@ export interface InboxItem {
 	flag?: { tone: "warning" | "danger"; label: string };
 	openLabel: string;
 	openTo?: string;
-	real?: { doctype: "Sales Order"; name: string };
+	real?: { doctype: DraftDoctype; name: string };
 }
 
 // Purchase Orders use request-approval and approve on their own detail screen; they are not submit-to-inbox drafts.
-export const DRAFT_DOCTYPES = ["Sales Order"] as const;
+// Each draft type with the module whose submit right it needs.
+export const DRAFT_MODULES = {
+	"Sales Order": "selling",
+	"Sales Invoice": "selling",
+	"Delivery Note": "stock",
+	"Purchase Receipt": "stock",
+	"Purchase Invoice": "accounts",
+	"Payment Entry": "accounts",
+	"Journal Entry": "accounts",
+} as const satisfies Record<string, Resource>;
+export type DraftDoctype = keyof typeof DRAFT_MODULES;
+export const DRAFT_DOCTYPES = Object.keys(DRAFT_MODULES) as DraftDoctype[];
+export const canSubmitDraft = (doctype: DraftDoctype) => can(DRAFT_MODULES[doctype], "submit");
 
 export function draftToItem(row: DocumentRow): InboxItem {
-	if (row.doctype !== DRAFT_DOCTYPES[0]) throw new Error(`Unsupported inbox draft type: ${row.doctype}`);
-	const doctype = row.doctype;
+	if (!(row.doctype in DRAFT_MODULES)) throw new Error(`Unsupported inbox draft type: ${row.doctype}`);
+	const doctype = row.doctype as DraftDoctype;
+	const party = row.supplier ?? (row.payload?.customer as string | undefined) ?? null;
 	return {
 		id: `${doctype}/${row.name}`,
 		kind: doctype,
 		reference: row.name,
 		amount: row.grandTotal ?? undefined,
 		currency: row.currency ?? undefined,
-		title: row.supplier ? `${doctype} for ${row.supplier}` : `${doctype} not submitted yet`,
+		title: party ? `${doctype} for ${party}` : `${doctype} not submitted yet`,
 		meta: "Draft, waiting for you to submit it",
 		openLabel: "Open",
 		openTo: `/app/r/${encodeURIComponent(doctype)}/${encodeURIComponent(row.name)}`,
@@ -39,7 +53,9 @@ export function draftToItem(row: DocumentRow): InboxItem {
 
 export async function loadDrafts(): Promise<InboxItem[]> {
 	const pages = await Promise.all(
-		DRAFT_DOCTYPES.map((doctype) => pageDocuments(doctype, { limit: 20, docstatus: 0 })),
+		DRAFT_DOCTYPES.filter(canSubmitDraft).map((doctype) =>
+			pageDocuments(doctype, { limit: 20, docstatus: 0 }).catch(() => ({ rows: [] as DocumentRow[] })),
+		),
 	);
 	return pages.flatMap((page) => page.rows.map(draftToItem));
 }
@@ -48,44 +64,3 @@ export function submitDraft(item: InboxItem) {
 	if (!item.real) throw new Error("Only a real draft can be submitted.");
 	return submitDocument(item.real.doctype, item.real.name);
 }
-
-// The design's sample items (Figma 20:5), shown only with the `inbox` flag.
-export const SAMPLE_ITEMS: InboxItem[] = [
-	{
-		id: "sample-mr-412",
-		kind: "Purchase request",
-		reference: "MR-2026-00412",
-		amount: "CA$5,650.00",
-		title: "120 bags Portland cement for Vaughan site",
-		meta: "Aisha · 7 Dec 2026, 08:14 · waiting 1 day",
-		budget: "Budget left after this: CA$14,350.00 of CA$20,000.00",
-		flag: { tone: "warning", label: "Needed 9 Dec 2026" },
-		openLabel: "Open request",
-	},
-	{
-		id: "sample-po-143",
-		kind: "Purchase order",
-		reference: "PO-2026-00143",
-		amount: "CA$31,500.00",
-		title: "Excavator rental, 3 weeks — Vaughan site",
-		meta: "Sophie · 9 Dec 2026, 11:20",
-		flag: { tone: "danger", label: "Over your limit (CA$25,000)" },
-		openLabel: "Open order",
-	},
-	{
-		id: "sample-time-week",
-		kind: "Time",
-		reference: "Week of 7 Dec 2026",
-		amount: "38 h",
-		title: "Site crew time, Vaughan townhomes (6 people)",
-		meta: "Olivia · 9 Dec 2026, 07:30 · delegated from Olivia",
-		openLabel: "Open time",
-	},
-];
-
-export const SAMPLE_AUTHORITY = [
-	{ label: "Purchase requests", value: "up to CA$25,000.00" },
-	{ label: "Purchase orders", value: "up to CA$25,000.00" },
-	{ label: "Time", value: "Vaughan projects" },
-	{ label: "Delegated to you", value: "Olivia, 8–12 Dec 2026" },
-];

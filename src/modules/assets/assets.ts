@@ -70,7 +70,7 @@ export const ASSET_FORMS: Record<AssetDoctype, BuyingForm> = {
 			{ key: "assetName", label: "Asset Name", type: "data" },
 			{ key: "assetCategoryId", label: "Asset Category", type: "link", link: "Asset Category" },
 			location("locationId", "Location", { required: true }),
-			{ key: "custodianId", label: "Custodian", type: "link", link: "Employee", readOnly: true },
+			{ key: "custodianId", label: "Custodian (assigned to)", type: "link", link: "Employee" },
 			{ ...costCenter, label: "Cost Center" },
 			{ key: "isExistingAsset", label: "Is Existing Asset", type: "check", section: "Purchase Details" },
 			{

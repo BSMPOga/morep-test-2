@@ -230,7 +230,7 @@ const chip = computed(() => {
 		<MCard v-if="data" title="Record">
 			<div class="flex flex-wrap gap-4">
 				<div class="w-side">
-					<MField v-slot="f" label="Good" :error="recordNow.fieldError('completedQty')">
+					<MField required v-slot="f" label="Good" :error="recordNow.fieldError('completedQty')">
 						<MInput
 							:id="f.id"
 							v-model="good"

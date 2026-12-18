@@ -18,6 +18,12 @@
 		"to": "/app/home/approvals"
 	},
 	{
+		"module": "Home",
+		"group": "Me",
+		"label": "Approvals",
+		"to": "/app/home/workflow-approvals"
+	},
+	{
 		"module": "Buying",
 		"group": "Buy",
 		"label": "Requests",
@@ -237,7 +243,7 @@
 		"module": "Stock",
 		"group": "Setup",
 		"label": "Landed costs",
-		"to": "/app/buying/landed-costs"
+		"to": "/app/stock/landed-costs"
 	},
 	{
 		"module": "Sales",
@@ -453,6 +459,12 @@
 		"module": "Production",
 		"group": "Plan",
 		"label": "Production plans",
+		"to": "/app/production/plans"
+	},
+	{
+		"module": "Production",
+		"group": "Plan",
+		"label": "Release work orders",
 		"to": "/app/production/plan"
 	},
 	{
@@ -768,6 +780,18 @@
 		"to": "/app/reports"
 	},
 	{
+		"module": "Reports",
+		"group": "Find",
+		"label": "Report builder",
+		"to": "/app/reports/builder"
+	},
+	{
+		"module": "Reports",
+		"group": "Find",
+		"label": "Saved reports",
+		"to": "/app/reports/saved"
+	},
+	{
 		"module": "Settings",
 		"group": "Company",
 		"label": "Company setup",
@@ -787,6 +811,60 @@
 	},
 	{
 		"module": "Settings",
+		"group": "Data",
+		"label": "Data import",
+		"to": "/app/settings/data-import"
+	},
+	{
+		"module": "Settings",
+		"group": "Workflow and alerts",
+		"label": "Workflows",
+		"to": "/app/settings/records/workflow"
+	},
+	{
+		"module": "Settings",
+		"group": "Workflow and alerts",
+		"label": "Workflow states",
+		"to": "/app/settings/records/workflow-state"
+	},
+	{
+		"module": "Settings",
+		"group": "Workflow and alerts",
+		"label": "Workflow actions",
+		"to": "/app/settings/records/workflow-action"
+	},
+	{
+		"module": "Settings",
+		"group": "Workflow and alerts",
+		"label": "Notifications",
+		"to": "/app/settings/records/notification"
+	},
+	{
+		"module": "Settings",
+		"group": "Customization",
+		"label": "Customize form",
+		"to": "/app/settings/customize-form"
+	},
+	{
+		"module": "Settings",
+		"group": "Customization",
+		"label": "Custom fields",
+		"to": "/app/settings/records/custom-field"
+	},
+	{
+		"module": "Settings",
+		"group": "Customization",
+		"label": "Custom document types",
+		"to": "/app/settings/records/custom-doctype"
+	},
+	{
+		"module": "Settings",
+		"group": "Customization",
+		"label": "Custom documents",
+		"to": "/app/settings/custom-documents"
+	},
+	{
+		"module": "Settings",
 		"group": "Connections",
 		"label": "Module settings",
 		"to": "/app/settings/modules"
@@ -801,7 +879,7 @@
 		"module": "Production",
 		"group": "Plan",
 		"label": "Material requests",
-		"to": "/app/buying/requests"
+		"to": "/app/production/material-requests"
 	},
 	{
 		"module": "Production",
@@ -838,6 +916,12 @@
 		"group": "Company",
 		"label": "Role permissions",
 		"to": "/app/settings/role-permissions"
+	},
+	{
+		"module": "Settings",
+		"group": "Company",
+		"label": "User permissions",
+		"to": "/app/settings/records/user-permission"
 	},
 	{
 		"module": "Settings",

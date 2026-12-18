@@ -23,7 +23,7 @@ const remove = (i: number) => lines.value.splice(i, 1);
 	<div class="flex flex-col gap-4" data-testid="lines-editor">
 		<div v-for="(line, i) in lines" :key="i" class="grid grid-cols-12 items-start gap-2">
 			<div class="col-span-6">
-				<MField v-slot="f" :label="`Item ${i + 1}`" :error="errorFor(i, 'itemId')">
+				<MField required v-slot="f" :label="`Item ${i + 1}`" :error="errorFor(i, 'itemId')">
 					<MLinkField
 						v-model="line.itemId"
 						doctype="Item"
@@ -35,7 +35,7 @@ const remove = (i: number) => lines.value.splice(i, 1);
 				</MField>
 			</div>
 			<div class="col-span-2">
-				<MField v-slot="f" :label="`Qty ${i + 1}`" :error="errorFor(i, 'qty')">
+				<MField required v-slot="f" :label="`Qty ${i + 1}`" :error="errorFor(i, 'qty')">
 					<MInput
 						v-model="line.qty"
 						kind="quantity"
@@ -46,7 +46,7 @@ const remove = (i: number) => lines.value.splice(i, 1);
 				</MField>
 			</div>
 			<div class="col-span-3">
-				<MField v-slot="f" :label="`Rate ${i + 1}`" :error="errorFor(i, 'rate')">
+				<MField v-slot="f" :label="`Rate per unit ${i + 1}`" :error="errorFor(i, 'rate')">
 					<MInput
 						v-model="line.rate"
 						kind="amount"

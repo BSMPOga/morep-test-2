@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from "vue";
+import CustomFieldsCard from "../../components/ui/CustomFieldsCard.vue";
+import { useCustomFields } from "../../modules/customization/useCustomFields";
 import { useRoute, useRouter } from "vue-router";
 import JobPage from "../../layouts/JobPage.vue";
 import {
@@ -238,7 +240,7 @@ const saveAndPick = useAction(async () => {
 			})),
 		);
 	}
-	await saveDraft("Pick List", doc.name, parsed.data);
+	await saveDraft("Pick List", doc.name, { ...parsed.data, custom: custom.body() });
 	await router.push(`/app/stock/pick/${encodeURIComponent(doc.name)}`);
 });
 const canSave = computed(() => can("stock", "write") || can("stock", "create"));
@@ -249,6 +251,13 @@ const lineErrors = computed(() =>
 	Object.fromEntries(
 		(saveAndPick.failure.value?.fieldErrors ?? []).map((error) => [error.field, error.message]),
 	),
+);
+// Custom fields (Customize Form): shown in their own card, saved as the body's custom.
+const custom = useCustomFields("Pick List");
+watch(
+	() => data.value?.doc?.payload,
+	(payload) => custom.load(payload),
+	{ immediate: true },
 );
 </script>
 
@@ -276,7 +285,7 @@ const lineErrors = computed(() =>
 
 		<MCard title="Pick list details">
 			<div class="grid gap-4 md:grid-cols-2">
-				<MField v-slot="f" label="Purpose">
+				<MField required v-slot="f" label="Purpose">
 					<MSelect
 						v-model="purpose"
 						:id="f.id"
@@ -365,5 +374,6 @@ const lineErrors = computed(() =>
 				Delivery by {{ savedPayload.deliveryDate }}
 			</p>
 		</MCard>
+		<CustomFieldsCard :state="custom" />
 	</JobPage>
 </template>

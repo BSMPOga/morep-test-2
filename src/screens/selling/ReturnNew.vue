@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
+import CustomFieldsCard from "../../components/ui/CustomFieldsCard.vue";
+import { useCustomFields } from "../../modules/customization/useCustomFields";
 import { useRoute, useRouter } from "vue-router";
 import JobPage from "../../layouts/JobPage.vue";
 import MButton from "../../components/morep/MButton.vue";
@@ -71,7 +73,10 @@ const columns: LineColumn[] = [
 	{ key: "returned", label: "Returned", kind: "quantity", width: "w-side" },
 ];
 
+// Custom fields (Customize Form): shown in their own card, saved as the body's custom.
+const custom = useCustomFields("Sales Invoice");
 const accept = useAction(async () => {
+	const customBody = custom.body();
 	const source = invoice.value;
 	if (!source) return;
 	const back = returned.value.map((q) => (q !== "" && Number(q) > 0 ? q : null));
@@ -93,6 +98,7 @@ const accept = useAction(async () => {
 			: [];
 	});
 	await saveDraft("Sales Invoice", draft.name, {
+		custom: customBody,
 		customerId: made.customerId,
 		postingDate: new Date().toISOString().slice(0, 10),
 		isReturn: true,
@@ -131,7 +137,7 @@ const chain = computed<ChainNode[]>(() => [
 			>
 		</template>
 		<MCard title="Returned">
-			<MField v-slot="f" label="Customer invoice">
+			<MField required v-slot="f" label="Customer invoice">
 				<MLinkField
 					v-model="invoiceId"
 					doctype="Sales Invoice"
@@ -158,5 +164,6 @@ const chain = computed<ChainNode[]>(() => [
 				</template>
 			</MLinesTable>
 		</MCard>
+		<CustomFieldsCard :state="custom" />
 	</JobPage>
 </template>

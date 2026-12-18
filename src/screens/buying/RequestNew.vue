@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from "vue";
+import CustomFieldsCard from "../../components/ui/CustomFieldsCard.vue";
+import { useCustomFields } from "../../modules/customization/useCustomFields";
 import JobPage from "../../layouts/JobPage.vue";
 import NextStepBar from "../../layouts/NextStepBar.vue";
 import { MButton, MCard, MDateInput, MField, MInput, MLinkField, MStatusChip } from "../../components/morep";
@@ -23,7 +25,9 @@ const body = computed(() => ({
 	setWarehouseId: form.setWarehouseId || null,
 	items: form.items.map((row) => ({ itemId: row.itemId, qty: row.qty })),
 }));
-const send = useAction(async () => sendPurchaseRequest(body.value));
+// Custom fields (Customize Form): shown in their own card, saved as the body's custom.
+const custom = useCustomFields("Material Request");
+const send = useAction(async () => sendPurchaseRequest({ ...body.value, custom: custom.body() }));
 const sent = ref("");
 
 async function submit() {
@@ -87,7 +91,7 @@ const state = computed(() => {
 		<MCard title="What do you need?">
 			<div v-for="(row, index) in form.items" :key="index" class="flex flex-wrap items-end gap-4 py-2">
 				<div class="min-w-0 flex-1">
-					<MField v-slot="field" label="Item" :error="err('itemId')">
+					<MField required v-slot="field" label="Item" :error="err('itemId')">
 						<MLinkField
 							v-model="row.itemId"
 							doctype="Item"
@@ -99,7 +103,7 @@ const state = computed(() => {
 					</MField>
 				</div>
 				<div class="w-32">
-					<MField v-slot="field" label="Quantity" :error="err('qty')">
+					<MField required v-slot="field" label="Quantity" :error="err('qty')">
 						<MInput
 							v-model="row.qty"
 							kind="quantity"
@@ -117,7 +121,7 @@ const state = computed(() => {
 			<MButton variant="tertiary" icon="plus" @click="form.items.push({ itemId: '', qty: '1' })">
 				Add another item
 			</MButton>
-			<MField v-slot="field" label="Needed by" :error="err('scheduleDate')">
+			<MField required v-slot="field" label="Needed by" :error="err('scheduleDate')">
 				<MDateInput
 					v-model="form.scheduleDate"
 					:id="field.id"
@@ -136,5 +140,6 @@ const state = computed(() => {
 				/>
 			</MField>
 		</MCard>
+		<CustomFieldsCard :state="custom" />
 	</JobPage>
 </template>

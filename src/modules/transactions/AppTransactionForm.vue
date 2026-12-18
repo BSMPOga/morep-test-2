@@ -21,6 +21,7 @@ import {
 	type Fill,
 } from "../assets/fills";
 import AppTransactionField from "./AppTransactionField.vue";
+import { planRawMaterials } from "../../screens/manufacturing/manufacturing.api";
 
 const props = defineProps<{
 	doctype: string;
@@ -57,14 +58,52 @@ const currency = computed(() =>
 );
 const money = (value: { toFixed(places: number): string } | undefined) => value?.toFixed(2) ?? "0.00";
 const itemDetailsFailure = ref<Failure | null>(null);
-const display = (table: string, index: number, key: string) =>
-	table === "items" && key === "amount" && totals.value
-		? money(totals.value.items[index]?.amount)
-		: groupDigits(rows(table)[index]?.[key]);
+// Worked out, not typed: a tax row's amount (unless its type is Actual) and a payment row's amount from its portion.
+const computedCell = (table: string, key: string, line: Line) =>
+	(table === "items" && key === "amount") ||
+	(table === "taxes" && key === "taxAmount" && line.chargeType !== "Actual") ||
+	(table === "paymentSchedule" && key === "paymentAmount" && Boolean(totals.value));
+const validTaxIndex = (index: number) =>
+	rows("taxes")
+		.slice(0, index)
+		.filter((tax) => tax.chargeType && tax.accountHeadId).length;
+const display = (table: string, index: number, key: string) => {
+	const t = totals.value;
+	if (t && table === "items" && key === "amount") return money(t.items[index]?.amount);
+	if (t && table === "taxes" && key === "taxAmount") return money(t.taxes[validTaxIndex(index)]?.taxAmount);
+	return groupDigits(rows(table)[index]?.[key]);
+};
+// Each payment row's amount follows its invoice portion (%) of the grand total.
+watch(
+	() => [
+		totals.value?.grandTotal?.toFixed(2),
+		JSON.stringify(rows("paymentSchedule").map((row) => row.invoicePortion)),
+	],
+	() => {
+		const t = totals.value;
+		const schedule = rows("paymentSchedule");
+		if (!t || props.disabled || !schedule.length) return;
+		const next = schedule.map((row) => {
+			const portion = Number(row.invoicePortion);
+			const amount =
+				Number.isFinite(portion) && row.invoicePortion !== "" && row.invoicePortion != null
+					? ((Number(t.grandTotal.toFixed(2)) * portion) / 100).toFixed(2)
+					: row.paymentAmount;
+			return amount === row.paymentAmount ? row : { ...row, paymentAmount: amount };
+		});
+		if (next.some((row, i) => row !== schedule[i])) update({ paymentSchedule: next });
+	},
+);
 const columns = (table: { key: string; columns: Field[] }): LineColumn[] =>
 	table.columns.map((field) => ({
 		key: field.key,
-		label: field.label,
+		label: table.key === "items" && field.key === "rate" ? "Rate (per unit)" : field.label,
+		required: Boolean(field.required) && !field.readOnly,
+		// Read-only tables show a link's name, not its id.
+		value:
+			(field.readOnly || (table as { readOnly?: boolean }).readOnly) && field.type === "link"
+				? (line: Line) => linkNames.value[String(line[field.key] ?? "")] ?? String(line[field.key] ?? "")
+				: undefined,
 		kind:
 			field.readOnly || (table.key === "items" && field.key === "amount")
 				? "readonly"
@@ -183,6 +222,52 @@ watch(
 	},
 );
 
+// Names for the links in read-only tables (a production plan's raw materials).
+const linkNames = ref<Record<string, string>>({});
+watch(
+	() =>
+		form.value.tables
+			.filter((table) => table.readOnly)
+			.flatMap((table) =>
+				table.columns
+					.filter((field) => field.type === "link" && field.link)
+					.flatMap((field) =>
+						rows(table.key).map((line) => [String(field.link), String(line[field.key] ?? "")]),
+					),
+			)
+			.filter(([, id]) => id && !(id in linkNames.value)),
+	async (wanted) => {
+		const found = await Promise.all(
+			wanted.map(([doctype, id]) =>
+				getMaster(doctype as Parameters<typeof getMaster>[0], id)
+					.then((m) => [id, String(m.name ?? m.itemName ?? id)] as const)
+					.catch(() => [id, id] as const),
+			),
+		);
+		if (found.length) linkNames.value = { ...linkNames.value, ...Object.fromEntries(found) };
+	},
+	{ immediate: true },
+);
+
+// A production plan's raw materials follow its assembly rows' BOMs and planned quantities while it is edited.
+let planRun = 0;
+watch(
+	() =>
+		props.doctype === "Production Plan"
+			? JSON.stringify(rows("items").map((row) => [row.bomId, row.plannedQty]))
+			: null,
+	async (key, previous) => {
+		if (key === null || previous === undefined || props.disabled) return;
+		const run = ++planRun;
+		try {
+			const materialItems = await planRawMaterials(rows("items"));
+			if (run === planRun) update({ materialItems });
+		} catch {
+			// The API fills them on save.
+		}
+	},
+);
+
 onMounted(() => {
 	previousItems = rows("items").map((line) => line.itemId);
 	if (Object.keys(model.value).length === 0 && !props.disabled) update(form.value.defaults());
@@ -237,7 +322,7 @@ onMounted(() => {
 		>
 			<template v-for="column in table.columns" #[`cell-${column.key}`]="cell">
 				<span
-					v-if="column.readOnly || (table.key === 'items' && column.key === 'amount')"
+					v-if="column.readOnly || computedCell(table.key, column.key, cell.line)"
 					class="block py-1 text-right tabular text-muted"
 				>
 					{{ display(table.key, cell.index, column.key) }}

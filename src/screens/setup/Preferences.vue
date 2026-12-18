@@ -5,28 +5,15 @@ import { MBanner, MButton, MCard } from "../../components/morep";
 import { apiRequest } from "../../api/client";
 import { can } from "../../modules/access/access";
 import { toFailure, type Failure } from "../../layouts/states";
-import { EXCHANGE_RATE_SOURCES, SALES_ORDER_APPROVAL } from "../../shared";
+import { EXCHANGE_RATE_SOURCES } from "../../shared";
 import type { Field } from "../../modules/masters/definitions";
 import AppMasterField from "../../pages/masters/AppMasterField.vue";
 
-// The company's preferences: sales order approval, credit limits and where exchange rates come from. A manager of
+// The company's preferences: credit limits and where exchange rates come from (sales order approval is now a
+// workflow, under Settings › Workflow and alerts). A manager of
 // the module a preference governs may change it (System Manager may change all of them).
 type Values = Record<string, unknown>;
 const SECTIONS: { title: string; resource: "selling" | "accounts"; fields: Field[] }[] = [
-	{
-		title: "Sales order approval",
-		resource: "selling",
-		fields: [
-			{
-				key: "salesOrderApproval",
-				label: "Sales orders need approval",
-				type: "select",
-				options: SALES_ORDER_APPROVAL,
-				required: true,
-			},
-			{ key: "salesOrderApprovalAmount", label: "Approval needed above (base grand total)", type: "decimal" },
-		],
-	},
 	{
 		title: "Credit limits",
 		resource: "selling",

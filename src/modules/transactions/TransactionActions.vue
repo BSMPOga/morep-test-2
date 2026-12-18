@@ -3,25 +3,43 @@ import { recordLink } from "../../shell/links";
 import type { Resource } from "../../shared";
 import ActButton from "../../components/ui/ActButton.vue";
 import ActMenu from "../../components/ui/ActMenu.vue";
-import { computed, onMounted, ref } from "vue";
+import { computed, onMounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { ApiError, apiRequest } from "../../api/client";
 import { can } from "../access/access";
-import { documentAction, makeFrom, saveDraft, type DocumentRow } from "../documents/documents.api";
+import {
+	applyWorkflow,
+	documentAction,
+	getWorkflow,
+	isSendBack,
+	makeFrom,
+	saveDraft,
+	type DocumentRow,
+	type WorkflowInfo,
+} from "../documents/documents.api";
 import { doctypeFor } from "../documents/doctypes";
 import { optionsByIds } from "../masters/masters.api";
 
 // The actions beyond save, submit and cancel on buying, selling and stock documents: an order's approval, hold and
 // close, and making the next document (an order from a quotation, an invoice from an order, a receipt or delivery note
 // and their invoices and returns, a credit or debit note, an asset from a purchase invoice or receipt).
-const props = defineProps<{ doc: DocumentRow; dirty: boolean }>();
+// `ownWorkflow`: the form shows the workflow itself (the app document form), so these leave its actions out.
+const props = defineProps<{ doc: DocumentRow; dirty: boolean; ownWorkflow?: boolean }>();
 const emit = defineEmits<{ changed: [doc: DocumentRow]; error: [message: string] }>();
 const route = useRoute();
 const router = useRouter();
 const busy = ref(false);
 const supplierNames = ref(new Map<string, string>());
-// A sales order asks for approval only when the company's preference says so; a purchase order always does.
-const salesApproval = ref("None");
+// Approval runs on the workflow engine: its actions (Request Approval, Approve, Reject, ...) are the buttons.
+const workflow = ref<WorkflowInfo | null>(null);
+const loadWorkflow = async () => {
+	if (props.ownWorkflow) return;
+	workflow.value = await getWorkflow(props.doc.doctype, props.doc.name).catch(() => null);
+};
+watch(() => [props.doc.name, props.doc.docstatus, props.doc.workflowState?.name], loadWorkflow, {
+	immediate: true,
+});
+const mainStep = computed(() => workflow.value?.actions?.find((a) => !isSendBack(a.action))?.action);
 // Fixed asset items, so a purchase invoice that bought one offers to make the asset.
 const fixedAssetItems = ref(new Set<string>());
 
@@ -145,14 +163,6 @@ const submitted = computed(() => props.doc.docstatus === 1);
 const writable = computed(() => Boolean(order.value && can(order.value.resource, "write")));
 
 const show = computed(() => ({
-	requestApproval:
-		Boolean(order.value) &&
-		props.doc.docstatus === 0 &&
-		payload.value.approvalState !== "Pending Approval" &&
-		(props.doc.doctype === "Purchase Order" || salesApproval.value !== "None") &&
-		writable.value,
-	approve:
-		Boolean(order.value) && status.value === "Pending Approval" && can(order.value.resource, "approve"),
 	hold: writable.value && submitted.value && !["On Hold", "Closed", "Completed"].includes(status.value),
 	resume: writable.value && status.value === "On Hold",
 	close: writable.value && submitted.value && !["Closed", "On Hold"].includes(status.value),
@@ -210,6 +220,15 @@ async function run(action: () => Promise<DocumentRow>, then: (doc: DocumentRow) 
 	}
 }
 
+const step = (action: string) =>
+	run(
+		() => applyWorkflow(props.doc.doctype, props.doc.name, action),
+		async (doc) => {
+			await loadWorkflow();
+			emit("changed", doc);
+		},
+	);
+
 const act = (action: string) =>
 	run(
 		() => documentAction(props.doc.doctype, props.doc.name, action),
@@ -262,11 +281,6 @@ const make = (target: string, body: Record<string, unknown> = {}) => {
 
 onMounted(async () => {
 	try {
-		if (props.doc.doctype === "Sales Order") {
-			salesApproval.value = (
-				await apiRequest<{ salesOrderApproval: string }>("/preferences", { auth: true })
-			).salesOrderApproval;
-		}
 		// Only the rows this document names are read.
 		if (["Purchase Invoice", "Purchase Receipt"].includes(props.doc.doctype)) {
 			const itemIds = ((payload.value.items as { itemId: string }[] | undefined) ?? []).map(
@@ -294,17 +308,15 @@ onMounted(async () => {
 
 <template>
 	<ActButton
-		v-if="show.requestApproval"
-		variant="solid"
-		:loading="busy"
-		:disabled="dirty"
-		@click="act('request-approval')"
-		>Request Approval</ActButton
+		v-for="option in workflow?.actions ?? []"
+		:key="option.action"
+		:variant="option.action === mainStep ? 'solid' : 'subtle'"
+		:theme="isSendBack(option.action) ? 'red' : undefined"
+		:loading="busy && option.action === mainStep"
+		:disabled="busy || dirty"
+		@click="step(option.action)"
+		>{{ option.action }}</ActButton
 	>
-	<template v-if="show.approve">
-		<ActButton variant="subtle" theme="red" :disabled="busy" @click="act('reject')">Reject</ActButton>
-		<ActButton variant="solid" :loading="busy" @click="act('approve')">Approve</ActButton>
-	</template>
 	<ActButton v-if="show.hold" variant="subtle" :disabled="busy" @click="act('hold')">Hold</ActButton>
 	<ActButton v-if="show.resume" variant="subtle" :disabled="busy" @click="act('resume')">Resume</ActButton>
 	<ActButton v-if="show.close" variant="subtle" :disabled="busy" @click="act('close')">Close</ActButton>

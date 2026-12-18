@@ -153,7 +153,7 @@ const items = computed(() => [
 						:invalid="f.invalid"
 					/>
 				</MField>
-				<MField v-slot="f" label="Date" :error="submit.fieldError('date')">
+				<MField required v-slot="f" label="Date" :error="submit.fieldError('date')">
 					<MDateInput
 						v-model="date"
 						:id="f.id"

@@ -141,12 +141,12 @@ export async function claimsToApprove(): Promise<ExpenseClaimDoc[]> {
 	const docs = await Promise.all(
 		page.rows.map(async (row) => {
 			const doc = await getDocument("Expense Claim", row.name);
-			return { row: doc, payload: doc.payload as unknown as ExpenseClaimDoc["payload"] };
+			return { row: doc, payload: (doc.payload ?? {}) as unknown as ExpenseClaimDoc["payload"] };
 		}),
 	);
 	const names = await personNames(docs.map((d) => d.payload));
 	return docs
-		.filter((doc) => doc.payload.approvalStatus === "Draft")
+		.filter((doc) => (doc.payload.approvalStatus ?? "Draft") === "Draft")
 		.map((d) => ({ ...d, person: names(d.payload) }));
 }
 
@@ -184,6 +184,8 @@ export interface NewExpense {
 	hst: string;
 	projectId: string | null;
 	date: string;
+	// Custom field values (Customize Form).
+	custom?: Record<string, unknown>;
 }
 
 export async function sendExpense(input: NewExpense) {
@@ -194,6 +196,7 @@ export async function sendExpense(input: NewExpense) {
 		approvalStatus: "Draft",
 		projectId: input.projectId || null,
 		remark: input.hst ? `HST ${input.hst} included` : null,
+		custom: input.custom ?? {},
 		expenses: [
 			{
 				expenseDate: input.date,
@@ -207,13 +210,22 @@ export async function sendExpense(input: NewExpense) {
 	return saveDraft("Expense Claim", draft.name, body);
 }
 
-export async function newDayTimesheet(userId: string, log: Omit<TimeLog, "id" | "billingHours" | "hours">) {
+export async function newDayTimesheet(
+	userId: string,
+	log: Omit<TimeLog, "id" | "billingHours" | "hours">,
+	custom: Record<string, unknown> = {},
+) {
 	const draft = await createDocument("Timesheet");
-	return saveDraft("Timesheet", draft.name, { userId, timeLogs: [log] });
+	return saveDraft("Timesheet", draft.name, { userId, timeLogs: [log], custom });
 }
 
-export const addLog = (doc: TimesheetDoc, log: Omit<TimeLog, "id" | "billingHours" | "hours">) =>
+export const addLog = (
+	doc: TimesheetDoc,
+	log: Omit<TimeLog, "id" | "billingHours" | "hours">,
+	custom: Record<string, unknown> = {},
+) =>
 	saveDraft("Timesheet", doc.row.name, {
+		custom,
 		employeeId: doc.payload.employeeId,
 		userId: doc.payload.userId,
 		timeLogs: [

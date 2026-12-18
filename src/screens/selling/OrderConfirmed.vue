@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from "vue";
+import { computed, onMounted, ref, watch } from "vue";
+import CustomFieldsCard from "../../components/ui/CustomFieldsCard.vue";
+import { useCustomFields } from "../../modules/customization/useCustomFields";
 import { useRoute, useRouter } from "vue-router";
 import JobPage from "../../layouts/JobPage.vue";
 import MButton from "../../components/morep/MButton.vue";
@@ -83,6 +85,13 @@ const steps = computed(() => {
 	];
 });
 const details = computed<Record<string, unknown>>(() => ({ ...(doc.value?.payload ?? {}) }));
+// Custom fields (Customize Form), read-only on a confirmed order.
+const custom = useCustomFields("Sales Order");
+watch(
+	() => doc.value?.payload,
+	(payload) => custom.load(payload as Record<string, unknown> | undefined),
+	{ immediate: true },
+);
 </script>
 
 <template>
@@ -103,6 +112,7 @@ const details = computed<Record<string, unknown>>(() => ({ ...(doc.value?.payloa
 		</template>
 		<MCard title="Where it is"><MTimeline :steps="steps" /></MCard>
 		<AppTransactionForm v-if="doc" :model-value="details" doctype="Sales Order" disabled />
+		<CustomFieldsCard v-if="doc" :state="custom" disabled />
 		<MCard v-if="doc" title="Print"><PrintPreview doctype="Sales Order" :name="doc.name" /></MCard>
 		<MCard v-if="doc"><AppAttachments doctype="Sales Order" :doc-name="doc.name" /></MCard>
 		<MCard v-if="doc"><AppAuditLog doctype="Sales Order" :doc-name="doc.name" /></MCard>

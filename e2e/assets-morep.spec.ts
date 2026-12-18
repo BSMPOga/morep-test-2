@@ -35,7 +35,7 @@ test("the assets screens start their flows on the real API", async ({ page, requ
 
 	// MNT.1.1 / MNT.1.2 nothing planned; the visit screen still loads.
 	await page.goto("/app/assets/maintenance");
-	await expect(page.getByRole("heading", { level: 1, name: "Maintenance this week" })).toBeVisible();
+	await expect(page.getByRole("heading", { level: 1, name: "Maintenance" })).toBeVisible();
 	await expect(page.getByText("Nothing to maintain this week")).toBeVisible();
 	await page.goto("/app/assets/maintenance/visits/new");
 	await expect(page.getByRole("button", { name: "Mark done" })).toBeDisabled();

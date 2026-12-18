@@ -105,7 +105,7 @@ const blockedNow = computed(() => receive.failure.value?.state === "blocked");
 		<template v-else>
 			<SubcontractSummary :order="order" />
 			<div v-if="order && !receipt && left > 0" class="w-side">
-				<MField v-slot="f" label="Quantity received" :error="receive.fieldError('qty')">
+				<MField required v-slot="f" label="Quantity received" :error="receive.fieldError('qty')">
 					<MInput
 						:id="f.id"
 						v-model="qty"

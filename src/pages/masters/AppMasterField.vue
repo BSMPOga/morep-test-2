@@ -31,6 +31,16 @@ const date = computed({
 	get: () => (model.value == null ? "" : String(model.value)),
 	set: (value: string) => (model.value = value),
 });
+// A date and time: the browser's picker in local time, kept as an ISO instant.
+const moment = computed({
+	get: () => {
+		if (!model.value) return "";
+		const value = new Date(String(model.value));
+		if (Number.isNaN(value.getTime())) return String(model.value).slice(0, 16);
+		return new Date(value.getTime() - value.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+	},
+	set: (value: string) => (model.value = value ? new Date(value).toISOString() : ""),
+});
 const options = computed(() => (props.field.options ?? []).map((value) => ({ value, label: value })));
 const tableColumns = computed<LineColumn[]>(() =>
 	(props.field.columns ?? []).map((column) => ({
@@ -81,6 +91,7 @@ function setLine(line: Record<string, unknown>, key: string, value: unknown) {
 			:doctype="field.link"
 			:pick="field.pick"
 			:id="cellId"
+			:required="field.required"
 			:disabled="disabled || field.readOnly"
 		/>
 		<MSelect
@@ -90,6 +101,13 @@ function setLine(line: Record<string, unknown>, key: string, value: unknown) {
 			:options="options"
 			placeholder="Choose"
 			:required="field.required"
+			:disabled="disabled || field.readOnly"
+		/>
+		<MInput
+			v-else-if="field.type === 'datetime'"
+			v-model="moment"
+			:id="cellId"
+			kind="datetime"
 			:disabled="disabled || field.readOnly"
 		/>
 		<MDateInput
@@ -123,6 +141,15 @@ function setLine(line: Record<string, unknown>, key: string, value: unknown) {
 			:options="options"
 			placeholder="Choose"
 			:required="field.required"
+			:described-by="f.describedBy"
+			:disabled="disabled || field.readOnly"
+		/>
+		<MInput
+			v-else-if="field.type === 'datetime'"
+			v-model="moment"
+			:id="f.id"
+			kind="datetime"
+			:invalid="f.invalid"
 			:described-by="f.describedBy"
 			:disabled="disabled || field.readOnly"
 		/>
