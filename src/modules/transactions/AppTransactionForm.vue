@@ -361,15 +361,32 @@ onMounted(() => {
 		:message="`${itemDetailsFailure.message} You can still enter the item details manually.`"
 	/>
 	<MCard v-for="(section, index) in sections" :key="`section-${index}`" :title="section.title">
-		<div :class="doctype === 'Material Request' ? 'grid gap-4 lg:grid-cols-[minmax(20rem,1fr)_10rem_10rem_minmax(14rem,1fr)] lg:items-end' : 'grid gap-4 md:grid-cols-2'">
+		<div
+			:class="[
+				'grid gap-4',
+				doctype === 'Material Request'
+					? 'lg:grid-cols-[minmax(20rem,1fr)_10rem_10rem_minmax(14rem,1fr)] lg:items-end'
+					: doctype === 'Journal Entry'
+						? 'md:grid-cols-2 lg:grid-cols-[12rem_10rem_10rem_minmax(12rem,1fr)]'
+						: 'md:grid-cols-2',
+			]"
+		>
 			<MField
-				v-for="field in section.fields"
+				v-for="field in section.fields.filter((field) => !['totalDebit', 'totalCredit'].includes(field.key))"
 				:key="field.key"
 				v-slot="f"
 				:label="field.label"
 				:required="field.required || field.requiredWhen?.(model, { bank: bankInvolved })"
 				:error="errors[field.key]"
 				:disabled="disabled || field.readOnly"
+				:class="{
+					'lg:col-start-1 lg:row-start-1': doctype === 'Journal Entry' && field.key === 'voucherType',
+					'lg:col-start-2 lg:row-start-1': doctype === 'Journal Entry' && field.key === 'postingDate',
+					'lg:col-start-3 lg:row-start-1': doctype === 'Journal Entry' && field.key === 'chequeDate',
+					'lg:col-start-4 lg:row-start-1': doctype === 'Journal Entry' && field.key === 'chequeNo',
+					'lg:col-start-1 lg:col-span-2 lg:row-start-2':
+						doctype === 'Journal Entry' && field.key === 'userRemark',
+				}"
 			>
 				<AppTransactionField
 					v-model="model[field.key]"
@@ -381,6 +398,29 @@ onMounted(() => {
 					:currency="currency"
 				/>
 			</MField>
+			<div
+				v-if="doctype === 'Journal Entry' && section.fields.some((field) => field.key === 'totalDebit')"
+				class="grid gap-4 md:grid-cols-2 lg:col-span-full"
+			>
+				<MField
+					v-for="field in section.fields.filter((field) => ['totalDebit', 'totalCredit'].includes(field.key))"
+					:key="field.key"
+					v-slot="f"
+					:label="field.label"
+					:error="errors[field.key]"
+					:disabled="disabled || field.readOnly"
+				>
+					<AppTransactionField
+						v-model="model[field.key]"
+						:field="withChoices(withLink(field, model))"
+						:id="f.id"
+						:invalid="f.invalid"
+						:described-by="f.describedBy"
+						:disabled="disabled || field.readOnly"
+						:currency="currency"
+					/>
+				</MField>
+			</div>
 		</div>
 	</MCard>
 

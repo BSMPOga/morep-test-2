@@ -86,7 +86,8 @@
 }
 
 .top-search {
-	width: var(--size-search-tablet);
+	width: 100%;
+	max-width: var(--size-search-tablet);
 }
 
 .request-panel {
@@ -94,18 +95,18 @@
 }
 
 .top-bar-grid {
-	grid-template-columns: 1fr var(--size-search) 1fr;
+	grid-template-columns: minmax(0, 1fr) minmax(0, var(--size-search)) minmax(0, 1fr);
 }
 
 @media (max-width: 1439px) {
 	.top-bar-grid {
-		grid-template-columns: 1fr var(--size-search-tablet) 1fr;
+		grid-template-columns: minmax(0, 1fr) minmax(0, var(--size-search-tablet)) minmax(0, 1fr);
 	}
 }
 
 @media (min-width: 1440px) {
 	.top-search {
-		width: var(--size-search);
+		max-width: var(--size-search);
 	}
 }
 

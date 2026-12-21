@@ -124,10 +124,10 @@ const inputClass = "h-7 rounded border border-outline-gray-2 bg-surface-base px-
 			/>
 			<template v-if="tool === 'clearance'">
 				<label class="flex flex-col gap-1 text-sm text-ink-gray-6"
-					>From Date <input v-model="fromDate" type="date" aria-label="From Date" :class="inputClass"
+					>From Date <input v-model="fromDate" type="date" aria-label="From Date" :class="`${inputClass} w-40`"
 				/></label>
 				<label class="flex flex-col gap-1 text-sm text-ink-gray-6"
-					>To Date <input v-model="toDate" type="date" aria-label="To Date" :class="inputClass"
+					>To Date <input v-model="toDate" type="date" aria-label="To Date" :class="`${inputClass} w-40`"
 				/></label>
 				<Button variant="subtle" :loading="busy" :disabled="!bankAccountId" @click="load"
 					>Get Payment Entries</Button
@@ -184,7 +184,7 @@ const inputClass = "h-7 rounded border border-outline-gray-2 bg-surface-base px-
 									v-model="dates[row.paymentEntryId]"
 									type="date"
 									:aria-label="`Clearance Date of ${row.name}`"
-									:class="inputClass"
+					:class="`${inputClass} w-40`"
 								/>
 							</td>
 						</tr>

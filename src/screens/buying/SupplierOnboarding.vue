@@ -89,14 +89,14 @@ const custom = useCustomFields("Supplier");
 		</template>
 
 		<MCard title="Supplier details">
-			<div class="grid gap-4 md:grid-cols-2">
-				<MField v-slot="f" label="Supplier name" required>
+			<div class="flex flex-wrap items-start gap-4">
+				<MField v-slot="f" label="Supplier name" required class="w-full md:w-80">
 					<MInput v-model="values.supplierName" :id="f.id" :described-by="f.describedBy" />
 				</MField>
-				<MField v-slot="f" label="Supplier type">
+				<MField v-slot="f" label="Supplier type" class="w-full md:w-48">
 					<MSelect v-model="values.supplierType" :id="f.id" :options="options('supplierType')" />
 				</MField>
-				<MField v-slot="f" label="Supplier group">
+				<MField v-slot="f" label="Supplier group" class="w-full md:w-64">
 					<MLinkField
 						v-model="values.supplierGroupId"
 						doctype="Supplier Group"
@@ -104,7 +104,8 @@ const custom = useCustomFields("Supplier");
 						:id="f.id"
 					/>
 				</MField>
-				<MField v-slot="f" label="Country">
+				<div class="hidden w-full md:block" />
+				<MField v-slot="f" label="Country" class="w-full md:w-86">
 					<MSelect
 						v-model="values.country"
 						:id="f.id"
@@ -112,15 +113,15 @@ const custom = useCustomFields("Supplier");
 						placeholder="Choose a country"
 					/>
 				</MField>
-				<div class="md:col-span-2">
+				<div class="flex h-control w-full items-center md:mt-6 md:w-auto">
 					<MCheckbox v-model="values.disabled" label="Disabled" />
 				</div>
 			</div>
 		</MCard>
 
 		<MCard title="Defaults">
-			<div class="grid gap-4 md:grid-cols-2">
-				<MField v-slot="f" label="Billing currency">
+			<div class="flex flex-wrap items-start gap-4">
+				<MField v-slot="f" label="Billing currency" class="w-full md:w-48">
 					<MSelect
 						v-model="values.defaultCurrency"
 						:id="f.id"
@@ -128,7 +129,7 @@ const custom = useCustomFields("Supplier");
 						placeholder="Choose a currency"
 					/>
 				</MField>
-				<MField v-slot="f" label="Default price list">
+				<MField v-slot="f" label="Default price list" class="w-full md:w-64">
 					<MLinkField
 						v-model="values.defaultPriceListId"
 						doctype="Price List"
@@ -136,10 +137,10 @@ const custom = useCustomFields("Supplier");
 						:id="f.id"
 					/>
 				</MField>
-				<MField v-slot="f" label="Tax ID">
+				<MField v-slot="f" label="Tax ID" class="w-full md:w-48">
 					<MInput v-model="values.taxId" :id="f.id" />
 				</MField>
-				<MField v-slot="f" label="Default payment terms template">
+				<MField v-slot="f" label="Default payment terms template" class="w-full md:min-w-64 md:flex-1">
 					<MLinkField
 						v-model="values.paymentTermsTemplateId"
 						doctype="Payment Terms Template"
@@ -151,19 +152,19 @@ const custom = useCustomFields("Supplier");
 		</MCard>
 
 		<MCard title="Contact">
-			<div class="grid gap-4 md:grid-cols-2">
-				<MField v-slot="f" label="Email">
+			<div class="flex flex-wrap items-start gap-4">
+				<MField v-slot="f" label="Email" class="w-full md:w-64">
 					<MInput v-model="values.email" kind="email" :id="f.id" />
 				</MField>
-				<MField v-slot="f" label="Phone">
+				<MField v-slot="f" label="Phone" class="w-full md:w-48">
 					<MInput v-model="values.phone" :id="f.id" />
 				</MField>
 			</div>
 		</MCard>
 
 		<MCard title="Accounting">
-			<div class="grid gap-4 md:grid-cols-2">
-				<MField v-slot="f" label="Payable account">
+			<div class="flex flex-wrap items-start gap-4">
+				<MField v-slot="f" label="Payable account" class="w-full md:w-64">
 					<MLinkField
 						v-model="values.payableAccountId"
 						doctype="Account"
@@ -175,9 +176,11 @@ const custom = useCustomFields("Supplier");
 		</MCard>
 
 		<MCard title="Hold">
-			<div class="grid gap-4 md:grid-cols-2">
-				<div class="md:col-span-2"><MCheckbox v-model="values.onHold" label="Block supplier" /></div>
-				<MField v-slot="f" label="Hold type">
+			<div class="flex flex-wrap items-start gap-4">
+				<div class="flex h-control w-full items-center md:w-36">
+					<MCheckbox v-model="values.onHold" label="Block supplier" />
+				</div>
+				<MField v-slot="f" label="Hold type" class="w-full md:w-56">
 					<MSelect
 						v-model="values.holdType"
 						:id="f.id"
@@ -185,7 +188,7 @@ const custom = useCustomFields("Supplier");
 						placeholder="Choose a hold type"
 					/>
 				</MField>
-				<MField v-slot="f" label="Release date">
+				<MField v-slot="f" label="Release date" class="w-full md:w-40">
 					<MDateInput v-model="values.releaseDate" :id="f.id" />
 				</MField>
 			</div>

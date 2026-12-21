@@ -63,7 +63,7 @@ export const STOCK_FORMS: Record<StockDoctype, BuyingForm> = {
 			{
 				key: "purpose",
 				label: "Purpose",
-				type: "select",
+				type: "radio",
 				options: STOCK_ENTRY_PURPOSES,
 				required: true,
 			},
@@ -142,7 +142,7 @@ export const STOCK_FORMS: Record<StockDoctype, BuyingForm> = {
 			{
 				key: "purpose",
 				label: "Purpose",
-				type: "select",
+				type: "radio",
 				options: STOCK_RECONCILIATION_PURPOSES,
 				required: true,
 			},

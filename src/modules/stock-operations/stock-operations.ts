@@ -184,7 +184,7 @@ export const STOCK_OPERATIONS_FORMS: Record<StockOperationsDoctype, BuyingForm> 
 	},
 	"Pick List": {
 		header: [
-			{ key: "purpose", label: "Purpose", type: "select", options: PICK_LIST_PURPOSES, required: true },
+			{ key: "purpose", label: "Purpose", type: "radio", options: PICK_LIST_PURPOSES, required: true },
 			{ key: "customerId", label: "Customer", type: "link", link: "Customer" },
 			{ ...warehouse("parentWarehouseId", "Warehouse"), pick: undefined },
 			{ key: "pickManually", label: "Pick Manually", type: "check" },

@@ -46,7 +46,7 @@ function openPicker() {
 </script>
 
 <template>
-	<div :class="controlClasses({ invalid: invalid || bad, disabled })">
+	<div :class="['relative w-full max-w-40', controlClasses({ invalid: invalid || bad, disabled })]">
 		<input
 			:id="id"
 			v-model="text"
@@ -63,7 +63,7 @@ function openPicker() {
 			ref="picker"
 			v-model="model"
 			type="date"
-			class="sr-only"
+			class="absolute right-0 top-0 h-full w-8 opacity-0"
 			tabindex="-1"
 			aria-hidden="true"
 			:min="min"
