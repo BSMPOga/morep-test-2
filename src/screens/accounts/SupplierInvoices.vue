@@ -120,14 +120,15 @@ onMounted(reload);
 			<MButton variant="primary" :disabled="!drafts.length" @click="openNext">Open next</MButton>
 		</template>
 		<template #filters>
-			<MSelect
-				class="w-40"
-				aria-label="Status"
-				:model-value="status"
-				:options="statusOptions"
-				placeholder="All"
-				@update:model-value="filter"
-			/>
+			<div class="w-40">
+				<MSelect
+					aria-label="Status"
+					:model-value="status"
+					:options="statusOptions"
+					placeholder="All"
+					@update:model-value="filter"
+				/>
+			</div>
 			<MStatusChip
 				v-if="data?.total"
 				tone="info"

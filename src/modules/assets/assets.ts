@@ -203,7 +203,7 @@ export const ASSET_FORMS: Record<AssetDoctype, BuyingForm> = {
 	},
 	"Asset Movement": {
 		header: [
-			{ key: "purpose", label: "Purpose", type: "select", options: ASSET_MOVEMENT_PURPOSES, required: true },
+			{ key: "purpose", label: "Purpose", type: "radio", options: ASSET_MOVEMENT_PURPOSES, required: true },
 			{ key: "transactionDate", label: "Transaction Date", type: "date", required: true },
 		],
 		tables: [

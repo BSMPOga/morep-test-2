@@ -238,7 +238,6 @@ export const MANUFACTURING_FORMS: Record<string, BuyingForm> = {
 					uomColumn,
 					warehouse("warehouseId", "Warehouse"),
 					{ key: "scheduleDate", label: "Required By", type: "date" },
-					{ key: "orderedQty", label: "Ordered Qty", type: "decimal", readOnly: true },
 				],
 			},
 		],

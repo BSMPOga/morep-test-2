@@ -47,7 +47,7 @@ const inputClass = "h-7 rounded border border-outline-gray-2 bg-surface-base px-
 <template>
 	<template v-if="show">
 		<template v-if="paying">
-			<input v-model="postingDate" type="date" aria-label="Payment Date" :class="inputClass" />
+			<input v-model="postingDate" type="date" aria-label="Payment Date" :class="`${inputClass} w-40`" />
 			<AppLinkField
 				v-model="paidFromId"
 				doctype="Account"
