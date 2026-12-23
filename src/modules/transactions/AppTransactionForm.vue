@@ -182,6 +182,18 @@ function onPick(table: string | null, key: string, fill: (id: string, line: Line
 		}
 	});
 }
+// A supplier brings its own currency (set when the supplier was made; the company's when it has none). The same
+// currency as the company's needs no rate (1); another one leaves the rate empty, so the API reads it from
+// Currency exchange on save instead of keeping an old rate from the previous currency.
+const hasHeader = (key: string) => form.value.header.some((field) => field.key === key);
+if (hasHeader("supplierId") && hasHeader("currency"))
+	onPick(null, "supplierId", async (id) => {
+		const supplier = await getMaster("Supplier", id);
+		const home = company.value?.currency ?? "";
+		const chosen = String(supplier.defaultCurrency ?? "") || home;
+		if (!chosen || chosen === model.value.currency) return {};
+		return { currency: chosen, conversionRate: chosen === home ? 1 : null };
+	});
 if (props.doctype === "Asset Movement") onPick("assets", "assetId", movementRow);
 if (props.doctype === "Asset Capitalization") {
 	onPick(null, "targetAssetId", capitalizationTarget);
@@ -382,7 +394,10 @@ onMounted(() => {
 									? 'flex flex-wrap items-start lg:flex-nowrap'
 									: doctype === 'Supplier Quotation' && section.title === 'Currency and Price List'
 										? 'flex flex-wrap items-start lg:flex-nowrap'
-										: 'grid md:grid-cols-2',
+										: doctype === 'Purchase Order' &&
+											  (!section.title || section.title === 'Currency and Price List')
+											? 'flex flex-wrap items-start lg:flex-nowrap'
+											: 'grid md:grid-cols-2',
 			]"
 		>
 			<MField
@@ -395,19 +410,25 @@ onMounted(() => {
 				:disabled="disabled || field.readOnly"
 				:class="{
 					'w-full md:w-40':
-						(doctype === 'Request for Quotation' || doctype === 'Supplier Quotation') &&
+						(doctype === 'Request for Quotation' ||
+							doctype === 'Supplier Quotation' ||
+							doctype === 'Purchase Order') &&
 						field.type === 'date',
+					'w-full md:w-1/2 md:flex-none': doctype === 'Purchase Order' && field.key === 'supplierId',
 					'w-full md:min-w-64 md:flex-1':
 						(doctype === 'Supplier Quotation' && ['supplierId', 'quotationNumber'].includes(field.key)) ||
 						(doctype === 'Supplier Quotation' &&
 							section.title === 'Currency and Price List' &&
+							field.key === 'buyingPriceListId') ||
+						(doctype === 'Purchase Order' &&
+							section.title === 'Currency and Price List' &&
 							field.key === 'buyingPriceListId'),
 					'w-full md:w-48 md:flex-none':
-						doctype === 'Supplier Quotation' &&
+						(doctype === 'Supplier Quotation' || doctype === 'Purchase Order') &&
 						section.title === 'Currency and Price List' &&
 						field.key === 'currency',
 					'w-full md:w-40 md:flex-none':
-						doctype === 'Supplier Quotation' &&
+						(doctype === 'Supplier Quotation' || doctype === 'Purchase Order') &&
 						section.title === 'Currency and Price List' &&
 						field.key === 'conversionRate',
 					'lg:col-start-1 lg:row-start-1': doctype === 'Journal Entry' && field.key === 'voucherType',
