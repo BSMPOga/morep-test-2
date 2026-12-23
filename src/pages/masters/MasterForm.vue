@@ -296,7 +296,13 @@ onMounted(show);
 		</template>
 		<template v-if="isNew || saved">
 			<MCard v-for="(section, index) in sections" :key="index" :title="section.title">
-				<div class="grid gap-4 md:grid-cols-2">
+				<div
+					:class="
+						definition.doctype === 'Currency Exchange'
+							? 'grid gap-4 md:grid-cols-2 lg:grid-cols-[10rem_12rem_12rem_12rem]'
+							: 'grid gap-4 md:grid-cols-2'
+					"
+				>
 					<template v-for="field in section.fields" :key="field.key">
 						<AppMasterField
 							v-if="field.custom"

@@ -16,7 +16,8 @@ const STATUS = ["Draft", "Submitted", "Cancelled"] as const;
 const router = useRouter();
 const limit = 20;
 const offset = ref(0);
-const status = ref<string>("Draft");
+const status = ref<string>("");
+// Opens on "All" (the select's placeholder, value ""), as the classic list does: drafts, booked and cancelled together.
 const statusOptions = STATUS.map((value) => ({ value, label: value === "Submitted" ? "Booked" : value }));
 interface InvoiceRow extends Record<string, unknown> {
 	id: string;

@@ -88,6 +88,13 @@ export const warehouseColumn: Field = {
 };
 export const amountColumn: Field = { key: "amount", label: "Amount", type: "decimal", readOnly: true };
 
+const TAX_ACCOUNT_TYPES = [
+	"Tax",
+	"Chargeable",
+	"Income Account",
+	"Expense Account",
+	"Expenses Included In Valuation",
+];
 export const TAX_COLUMNS: Field[] = [
 	{
 		key: "chargeType",
@@ -97,7 +104,15 @@ export const TAX_COLUMNS: Field[] = [
 		required: true,
 		default: "On Net Total",
 	},
-	{ key: "accountHeadId", label: "Account Head", type: "link", link: "Account", pick: leaf, required: true },
+	{
+		key: "accountHeadId",
+		label: "Account Head",
+		type: "link",
+		link: "Account",
+		// Only accounts a tax row can post to (ERPNext's rule, the same for every charge type), so no pick is refused.
+		pick: (option) => leaf(option) && TAX_ACCOUNT_TYPES.includes(String(option.accountType)),
+		required: true,
+	},
 	{ key: "rate", label: "Rate", type: "decimal" },
 	{ key: "taxAmount", label: "Amount", type: "decimal" },
 	{ key: "rowId", label: "Reference Row #", type: "int" },
