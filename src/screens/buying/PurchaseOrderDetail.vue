@@ -21,6 +21,7 @@ const router = useRouter();
 const name = computed(() => String(route.params.id));
 const supplierName = ref("");
 const itemNames = ref<Record<string, string>>({});
+const hasStockItems = ref(true);
 const { data, state, failure, reload } = useLoad(async () => {
 	const doc = await getOrder(name.value);
 	const p = (doc.payload ?? {}) as Record<string, unknown>;
@@ -34,6 +35,8 @@ const { data, state, failure, reload } = useLoad(async () => {
 	]);
 	supplierName.value = supplier[0]?.name ?? "";
 	itemNames.value = Object.fromEntries(found.map((o) => [o.id, o.name]));
+	// An item whose stock flag is not given counts as stock, so Receive goods is never hidden by a missing field.
+	hasStockItems.value = found.length === 0 || found.some((o) => o.isStockItem !== false);
 	return doc;
 });
 onMounted(reload);
@@ -53,7 +56,7 @@ const pendingApproval = computed(
 );
 const decided = ref("");
 async function stepped(action: string) {
-	decided.value = `${action}: done.`;
+	decided.value = action;
 	await reload();
 }
 const invoice = useAction(async () => makeFrom("Purchase Invoice", "Purchase Order", name.value));
@@ -68,11 +71,13 @@ const isDraft = computed(() => data.value?.docstatus === 0 && !pendingApproval.v
 const canReceive = computed(() => submitted.value && received.value < 100 && can("stock", "create"));
 const canBill = computed(() => submitted.value && billed.value < 100 && can("accounts", "create"));
 const progress = (done: number) => (done >= 100 ? "Done" : done > 0 ? `${done}% done` : "Not created yet");
+// No item on the order keeps stock (Maintain Stock off): the API counts it as received, there is nothing to receive.
+const nothingToReceive = computed(() => submitted.value && !hasStockItems.value);
 const chain = computed<ChainNode[]>(() => [
 	{ job: "Purchase order", number: name.value, state: received.value > 0 ? "done" : "current" },
 	{
 		job: "Goods received",
-		number: progress(received.value),
+		number: nothingToReceive.value ? "Not needed" : progress(received.value),
 		state: received.value >= 100 ? "done" : received.value > 0 ? "current" : "next",
 	},
 	{ job: "Supplier invoice", number: progress(billed.value), state: billed.value >= 100 ? "done" : "next" },
@@ -81,6 +86,10 @@ const nextStep = computed(() => {
 	if (pendingApproval.value) return "Waiting for a purchase manager to approve.";
 	if (isDraft.value) return "Not sent yet. Continue the order, then send it for approval.";
 	if (data.value?.docstatus === 2) return "This order was cancelled.";
+	if (nothingToReceive.value)
+		return billed.value < 100
+			? "Nothing to receive: no item on this order keeps stock. Next: create the supplier invoice."
+			: "Billed. Nothing to receive: no item on this order keeps stock.";
 	if (received.value < 100 && billed.value < 100) return "Approved. Receive the goods, then bill.";
 	if (received.value < 100) return "Billed. Receive the rest of the goods.";
 	if (billed.value < 100) return "Goods received. Create the supplier invoice.";
@@ -128,7 +137,7 @@ const pageFailure = failure;
 				>Create supplier invoice</MButton
 			>
 		</template>
-		<template #banner><NextStepBar v-if="decided" :message="decided" /></template>
+		<template #banner><NextStepBar v-if="decided" :message="`${decided}: done. ${nextStep}`" /></template>
 
 		<MCard title="Order">
 			<MKeyValue

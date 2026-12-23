@@ -64,6 +64,7 @@ export const MODULES: NavModule[] = [
 			g(
 				"Buy",
 				j("Requests", "/app/buying/requests"),
+				j("Ready to order", "/app/buying/ready-to-order"),
 				j("Ask suppliers for prices", "/app/buying/rfq"),
 				j("Supplier quotes", "/app/buying/supplier-quotes"),
 				j("Compare supplier quotes", "/app/buying/supplier-quotes/compare"),

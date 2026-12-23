@@ -85,13 +85,15 @@ const minWidth = (col: TableColumn<Row>) =>
 			</caption>
 			<thead>
 				<tr class="h-list-row bg-surface-100">
-					<th v-if="selectable" scope="col" class="w-10 px-2">
-						<MCheckbox
-							:model-value="allSelected"
-							:indeterminate="someSelected"
-							aria-label="Select all rows"
-							@update:model-value="toggleAll"
-						/>
+					<th v-if="selectable" scope="col" class="w-10 px-2 text-center">
+						<div class="flex justify-center">
+							<MCheckbox
+								:model-value="allSelected"
+								:indeterminate="someSelected"
+								aria-label="Select all rows"
+								@update:model-value="toggleAll"
+							/>
+						</div>
 					</th>
 					<th
 						v-for="col in columns"
@@ -113,7 +115,7 @@ const minWidth = (col: TableColumn<Row>) =>
 						class="h-list-row border-t border-line"
 						aria-hidden="true"
 					>
-						<td v-if="selectable" class="px-2" />
+						<td v-if="selectable" class="w-10 px-2" />
 						<td v-for="col in columns" :key="col.key" class="px-2"><MSkeleton class="h-3 w-3/4" /></td>
 					</tr>
 				</template>
@@ -132,12 +134,14 @@ const minWidth = (col: TableColumn<Row>) =>
 					:aria-selected="selectable ? selected.includes(keyOf(row)) : undefined"
 					@click="emit('rowClick', row)"
 				>
-					<td v-if="selectable" class="px-2" @click.stop>
-						<MCheckbox
-							:model-value="selected.includes(keyOf(row))"
-							:aria-label="rowLabel ? `Select ${rowLabel(row)}` : 'Select row'"
-							@update:model-value="(v: boolean) => toggle(row, v)"
-						/>
+					<td v-if="selectable" class="w-10 px-2 text-center" @click.stop>
+						<div class="flex justify-center">
+							<MCheckbox
+								:model-value="selected.includes(keyOf(row))"
+								:aria-label="rowLabel ? `Select ${rowLabel(row)}` : 'Select row'"
+								@update:model-value="(v: boolean) => toggle(row, v)"
+							/>
+						</div>
 					</td>
 					<td
 						v-for="col in columns"

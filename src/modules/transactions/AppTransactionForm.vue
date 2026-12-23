@@ -363,12 +363,26 @@ onMounted(() => {
 	<MCard v-for="(section, index) in sections" :key="`section-${index}`" :title="section.title">
 		<div
 			:class="[
-				'grid gap-4',
+				'gap-4',
 				doctype === 'Material Request'
-					? 'lg:grid-cols-[minmax(20rem,1fr)_10rem_10rem_minmax(14rem,1fr)] lg:items-end'
+					? 'grid lg:grid-cols-[minmax(20rem,1fr)_10rem_10rem_minmax(14rem,1fr)] lg:items-end'
 					: doctype === 'Journal Entry'
-						? 'md:grid-cols-2 lg:grid-cols-[12rem_10rem_10rem_minmax(12rem,1fr)]'
-						: 'md:grid-cols-2',
+						? 'grid md:grid-cols-2 lg:grid-cols-[12rem_10rem_10rem_minmax(12rem,1fr)]'
+						: doctype === 'Sales Order'
+							? section.title
+								? ['Items', 'Taxes and Charges', 'Payment Terms'].includes(section.title)
+									? 'grid grid-cols-1 md:grid-cols-[minmax(0,32rem)]'
+									: section.title === 'More Info'
+										? 'grid grid-cols-1 md:grid-cols-2'
+										: 'flex flex-wrap items-start'
+								: 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[minmax(12rem,1.2fr)_10rem_10rem_minmax(12rem,1fr)]'
+							: doctype === 'Request for Quotation' && !section.title
+								? 'flex flex-wrap items-start'
+								: doctype === 'Supplier Quotation' && !section.title
+									? 'flex flex-wrap items-start lg:flex-nowrap'
+									: doctype === 'Supplier Quotation' && section.title === 'Currency and Price List'
+										? 'flex flex-wrap items-start lg:flex-nowrap'
+										: 'grid md:grid-cols-2',
 			]"
 		>
 			<MField
@@ -380,6 +394,22 @@ onMounted(() => {
 				:error="errors[field.key]"
 				:disabled="disabled || field.readOnly"
 				:class="{
+					'w-full md:w-40':
+						(doctype === 'Request for Quotation' || doctype === 'Supplier Quotation') &&
+						field.type === 'date',
+					'w-full md:min-w-64 md:flex-1':
+						(doctype === 'Supplier Quotation' && ['supplierId', 'quotationNumber'].includes(field.key)) ||
+						(doctype === 'Supplier Quotation' &&
+							section.title === 'Currency and Price List' &&
+							field.key === 'buyingPriceListId'),
+					'w-full md:w-48 md:flex-none':
+						doctype === 'Supplier Quotation' &&
+						section.title === 'Currency and Price List' &&
+						field.key === 'currency',
+					'w-full md:w-40 md:flex-none':
+						doctype === 'Supplier Quotation' &&
+						section.title === 'Currency and Price List' &&
+						field.key === 'conversionRate',
 					'lg:col-start-1 lg:row-start-1': doctype === 'Journal Entry' && field.key === 'voucherType',
 					'lg:col-start-2 lg:row-start-1': doctype === 'Journal Entry' && field.key === 'postingDate',
 					'lg:col-start-3 lg:row-start-1': doctype === 'Journal Entry' && field.key === 'chequeDate',
@@ -424,7 +454,12 @@ onMounted(() => {
 		</div>
 	</MCard>
 
-	<GetItemsFrom v-if="doctype === 'Purchase Order' && !disabled" :model="model" @update="update" />
+	<GetItemsFrom
+		v-if="['Purchase Order', 'Purchase Receipt', 'Purchase Invoice'].includes(doctype) && !disabled"
+		:doctype="doctype"
+		:model="model"
+		@update="update"
+	/>
 	<MCard v-for="table in form.tables" :key="table.key" :title="table.label">
 		<p v-if="fieldErrors?.[table.key]" class="text-label text-danger">{{ fieldErrors[table.key] }}</p>
 		<MLinesTable
