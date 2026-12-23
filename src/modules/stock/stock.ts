@@ -63,7 +63,7 @@ export const STOCK_FORMS: Record<StockDoctype, BuyingForm> = {
 			{
 				key: "purpose",
 				label: "Purpose",
-				type: "radio",
+				type: "select",
 				options: STOCK_ENTRY_PURPOSES,
 				required: true,
 			},

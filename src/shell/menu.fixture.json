@@ -32,6 +32,12 @@
 	{
 		"module": "Buying",
 		"group": "Buy",
+		"label": "Ready to order",
+		"to": "/app/buying/ready-to-order"
+	},
+	{
+		"module": "Buying",
+		"group": "Buy",
 		"label": "Ask suppliers for prices",
 		"to": "/app/buying/rfq"
 	},

@@ -11,6 +11,8 @@ export const routes: RouteRecordRaw[] = [
 			doctype: "Purchase Order",
 			listPath: "/app/buying/purchase-orders",
 			detailPath: "/app/buying/purchase-orders",
+			// Submitted or approved: the order's page (Receive goods, Create supplier invoice, progress).
+			submittedPath: "/app/buying/purchase-orders",
 		},
 	},
 	{
@@ -124,6 +126,8 @@ export const routes: RouteRecordRaw[] = [
 			detailPath: "/app/buying/purchase-orders",
 			formSuffix: "/edit",
 			sources: { request: "Material Request", quote: "Supplier Quotation" },
+			// The API makes an order from a request only with its supplier (as the classic desk asks first).
+			needs: { source: "request", key: "supplierId", doctype: "Supplier", label: "Supplier" },
 		},
 	},
 	{

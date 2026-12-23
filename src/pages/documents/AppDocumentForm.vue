@@ -152,6 +152,7 @@ async function run(action: () => Promise<DocumentRow>, success: string) {
 			await router.push(`${detailPath.value}/${encodeURIComponent(result.name)}`);
 			return;
 		}
+		if (await openSubmitted(result)) return;
 		doc.value = result;
 		draft.value = { ...(result.payload ?? {}) };
 		await flow.value?.reload();
@@ -207,7 +208,8 @@ const submit = () => run(() => submitDocument(definition.value.doctype, name.val
 const cancel = () => run(() => cancelDocument(definition.value.doctype, name.value), "Cancelled.");
 const amend = () => run(() => amendDocument(definition.value.doctype, name.value), "Amended.");
 
-const changed = (updated: DocumentRow) => {
+const changed = async (updated: DocumentRow) => {
+	if (await openSubmitted(updated)) return;
 	doc.value = updated;
 	draft.value = { ...(updated.payload ?? {}) };
 	void flow.value?.reload();
@@ -216,10 +218,18 @@ const changed = (updated: DocumentRow) => {
 	refresh.value += 1;
 };
 // A workflow action: the buttons confirm it in a toast.
-const stepped = (_action: string, updated: DocumentRow) => {
-	changed(updated);
+const stepped = async (_action: string, updated: DocumentRow) => {
+	await changed(updated);
 	message.value = "";
 };
+// meta.submittedPath: once a draft is submitted (Submit, or a workflow's Approve), its own page shows what comes
+// next (a purchase order: Receive goods, Create supplier invoice), so the form hands over to it.
+async function openSubmitted(result: DocumentRow) {
+	const to = route.meta.submittedPath as string | undefined;
+	if (!to || doc.value?.docstatus !== 0 || result.docstatus !== 1) return false;
+	await router.push(`${to}/${encodeURIComponent(result.name)}`);
+	return true;
+}
 const actionError = (text: string) => {
 	operationFailure.value = { state: "error", message: text, fieldErrors: [] };
 };

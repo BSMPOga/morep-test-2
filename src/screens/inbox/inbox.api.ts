@@ -9,6 +9,7 @@ export interface InboxItem {
 	reference: string;
 	amount?: string;
 	currency?: string;
+	party?: string;
 	title: string;
 	meta: string;
 	budget?: string;
@@ -43,6 +44,7 @@ export function draftToItem(row: DocumentRow): InboxItem {
 		reference: row.name,
 		amount: row.grandTotal ?? undefined,
 		currency: row.currency ?? undefined,
+		party: party ?? undefined,
 		title: party ? `${doctype} for ${party}` : `${doctype} not submitted yet`,
 		meta: "Draft, waiting for you to submit it",
 		openLabel: "Open",
@@ -51,13 +53,34 @@ export function draftToItem(row: DocumentRow): InboxItem {
 	};
 }
 
-export async function loadDrafts(): Promise<InboxItem[]> {
+export async function loadDrafts(
+	offset = 0,
+	limit = 20,
+	search = "",
+	kind = "",
+): Promise<{ rows: InboxItem[]; total: number }> {
 	const pages = await Promise.all(
-		DRAFT_DOCTYPES.filter(canSubmitDraft).map((doctype) =>
-			pageDocuments(doctype, { limit: 20, docstatus: 0 }).catch(() => ({ rows: [] as DocumentRow[] })),
+		DRAFT_DOCTYPES.filter((doctype) => canSubmitDraft(doctype) && (!kind || doctype === kind)).map(
+			(doctype) =>
+				pageDocuments(doctype, {
+					limit: offset + limit,
+					name: search.trim() || undefined,
+					docstatus: 0,
+					order: "oldest",
+				}).catch(() => ({
+					rows: [] as DocumentRow[],
+					total: 0,
+				})),
 		),
 	);
-	return pages.flatMap((page) => page.rows.map(draftToItem));
+	const rows = pages
+		.flatMap((page) => page.rows)
+		.sort((a, b) => a.createdAt.localeCompare(b.createdAt))
+		.map(draftToItem);
+	return {
+		rows: rows.slice(offset, offset + limit),
+		total: pages.reduce((total, page) => total + page.total, 0),
+	};
 }
 
 export function submitDraft(item: InboxItem) {
